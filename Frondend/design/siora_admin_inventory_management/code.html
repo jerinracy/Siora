@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#fdd275",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "on-background": "#1b1c1c",
+                    "surface-container": "#efeded",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#795902",
+                    "on-surface": "#1b1c1c",
+                    "on-primary-container": "#858383",
+                    "ivory-cream": "#FAF7F2",
+                    "inverse-surface": "#303031",
+                    "primary": "#000000",
+                    "surface-bright": "#fbf9f9",
+                    "background": "#fbf9f9",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "pure-white": "#FFFFFF",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#1c1c19",
+                    "surface-container-highest": "#e3e2e2",
+                    "surface-variant": "#e3e2e2",
+                    "primary-container": "#1c1b1b",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "primary-fixed": "#e5e2e1",
+                    "outline": "#747878",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "surface-dim": "#dbdad9",
+                    "champagne-gold": "#C9A24B",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-low": "#f5f3f3",
+                    "surface": "#fbf9f9",
+                    "on-surface-variant": "#444748",
+                    "tertiary": "#000000",
+                    "on-tertiary-container": "#858480",
+                    "on-primary-fixed-variant": "#474646",
+                    "muted-gold": "#E2D1A8",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e9e8e7",
+                    "tertiary-fixed": "#e5e2dd",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "secondary-fixed": "#ffdf9e",
+                    "inverse-on-surface": "#f2f0f0",
+                    "secondary-fixed-dim": "#ebc166",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#775800",
+                    "on-primary-fixed": "#1c1b1b",
+                    "onyx-black": "#111111",
+                    "on-secondary-fixed": "#261a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "stack-md": "16px",
+                    "section-gap": "120px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "gutter": "32px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="bg-ivory-cream text-onyx-black min-h-screen flex overflow-hidden">
+<!-- SIDEBAR -->
+<aside class="w-64 bg-onyx-black h-screen flex flex-col shrink-0 text-pure-white z-50"><!-- Logo -->
+<div class="px-8 py-10">
+<h1 class="font-headline-lg text-[24px] tracking-widest uppercase text-pure-white">SIORA</h1>
+<p class="text-[10px] text-muted-gold tracking-[0.2em] font-label-sm uppercase mt-1">Perfumerie Admin</p>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded transition-all duration-300 text-on-surface-variant hover:bg-white/10 hover:text-pure-white" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-lg tracking-wide">Orders</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded transition-all duration-300 bg-white/5 border-l-4 border-champagne-gold text-pure-white" href="#">
+<span class="material-symbols-outlined text-champagne-gold">inventory_2</span>
+<span class="font-label-lg tracking-wide">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">web</span>
+<span class="font-label-lg tracking-wide">Manage Home Page</span>
+</a>
+</nav>
+<!-- Sidebar Bottom Actions -->
+<div class="px-4 py-8 border-t border-white/10 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg tracking-wide">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-error/20 hover:text-error transition-all duration-300" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-lg tracking-wide">Logout</span>
+</a>
+</div></aside>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-grow flex flex-col h-screen overflow-hidden">
+<!-- HEADER -->
+<header class="h-20 bg-pure-white border-b border-outline-variant/30 flex items-center justify-between px-margin-desktop flex-shrink-0">
+<h2 class="font-headline-md text-headline-md text-onyx-black">Inventory</h2>
+<div class="flex items-center gap-4">
+<button onclick="toggleModal('brand-modal')" class="px-6 py-2.5 border border-onyx-black text-onyx-black font-label-lg hover:bg-onyx-black hover:text-pure-white transition-all">
+                    Add New Brand
+                </button>
+<button onclick="togglePanel('product-panel')" class="px-6 py-2.5 bg-champagne-gold text-pure-white font-label-lg hover:bg-onyx-black transition-all shadow-md">
+                    Add New Product
+                </button>
+</div>
+</header>
+<!-- CONTENT SCROLLABLE -->
+<div class="flex-grow overflow-y-auto p-8 space-y-8">
+<!-- FILTER BAR -->
+<section class="bg-pure-white p-6 shadow-sm flex flex-wrap items-center gap-6">
+<div class="flex-grow max-w-md relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input type="text" placeholder="Search products, brands, or SKUs..." class="w-full pl-10 pr-4 py-2 bg-ivory-cream border border-outline-variant focus:border-champagne-gold focus:ring-0 text-body-md transition-all">
+</div>
+<div class="flex items-center gap-4 flex-wrap">
+<select class="bg-ivory-cream border border-outline-variant px-4 py-2 text-label-lg focus:border-champagne-gold focus:ring-0">
+<option>All Brands</option>
+<option>Siora Collection</option>
+<option>Oud &amp; Rose</option>
+<option>Nocturnal Lux</option>
+</select>
+<select class="bg-ivory-cream border border-outline-variant px-4 py-2 text-label-lg focus:border-champagne-gold focus:ring-0">
+<option>All Categories</option>
+<option>Parfum</option>
+<option>Eau de Parfum</option>
+<option>Home Fragrance</option>
+</select>
+<select class="bg-ivory-cream border border-outline-variant px-4 py-2 text-label-lg focus:border-champagne-gold focus:ring-0">
+<option>Stock Status</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+<button class="p-2 text-outline hover:text-onyx-black">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</section>
+<!-- INVENTORY TABLE -->
+<section class="bg-pure-white shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-ivory-cream border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider">Product</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider">Brand / Cat</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider">Qty</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider">Buying</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider">Selling</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider">Disc %</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider text-center">Status</th>
+<th class="px-6 py-4 font-label-lg text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1: Low Stock -->
+<tr class="hover:bg-ivory-cream/50 transition-colors border-l-4 border-transparent border-l-error">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 bg-ivory-cream flex-shrink-0 overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Close-up studio shot of a luxurious dark glass perfume bottle with a golden cap and elegant serif typography on the label. High-end lighting creates soft reflections on the glass. The product sits on a marble surface in a minimalist dark setting with a sophisticated, premium mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjYtIgF6SHZ8gQovTGJAoCojn2BqPIZm1cIIXyAJLvIMktEx3i6uOB879kApcdrWhbNgcfJG98w-vo_h7Ig4XiH0ByEopeb3iOZ-rHCuuHIQ9vs_ene9NtMCumlIbhi0U3fPIcFsTtVpTl7u5t_BWY4vycdt8PP5GJvZVxjHo8TmWFvCm9lLM9vqS4Zny3Pn0QHJxzV_NIDkkjQBkhGjf6Im3XFBbFysx3zdclR9vk-ZY-yiH3sP527VVElDWboCI3ZkVq1YXl2yhQ">
+</div>
+<div>
+<p class="font-headline-md text-[16px] text-onyx-black leading-tight">Midnight Oud</p>
+<p class="text-[12px] text-outline font-label-sm">SKU: SI-00124-MO</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md text-onyx-black">Siora Private</p>
+<p class="text-label-sm text-outline">Parfum</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error/10 text-error font-semibold text-[14px]">8 units</span>
+</td>
+<td class="px-6 py-4 font-label-lg">$85.00</td>
+<td class="px-6 py-4 font-label-lg">$195.00</td>
+<td class="px-6 py-4 text-label-sm text-outline">-</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<button class="w-10 h-5 bg-champagne-gold rounded-full relative transition-all">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-pure-white rounded-full"></div>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-outline">
+<button class="hover:text-champagne-gold transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: In Stock -->
+<tr class="hover:bg-ivory-cream/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 bg-ivory-cream flex-shrink-0 overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Elegant tall clear glass perfume bottle filled with a light amber liquid. The gold metallic pump is capped with a faceted glass stopper. The label is white with clean black typography. Soft-focus background of silk fabric in ivory cream, conveying a sense of airy luxury and ethereal beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA74I3EcrYyirH0LhY2NUpy3SNg18ItBLsONBArs_lwD5B0sQJOdpvrOtYda4BmhDU6-UM_BhB8lpdfA-rUlEq6n9NV8pi7Hg3BoqJHvKp4NuemxuJJFOEAsY3VvYlNXdLcp5SBiA4b3Z-CLnGC1Nv_BOLVVoeyurAkmO5gNPXr19gIIZcrl4xg1kWMkHq5BXzV_g6ajpqyvv7Ongv2sVNVRMxyXVsv6BozSArYfJQN0_Ioih_q1UEdmrI1fdm7nMPf4zsDtGgLb0uI">
+</div>
+<div>
+<p class="font-headline-md text-[16px] text-onyx-black leading-tight">Rose Absolute</p>
+<p class="text-[12px] text-outline font-label-sm">SKU: SI-00125-RA</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md text-onyx-black">Floral Essences</p>
+<p class="text-label-sm text-outline">Eau de Parfum</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-green-500/10 text-green-600 font-semibold text-[14px]">42 units</span>
+</td>
+<td class="px-6 py-4 font-label-lg">$45.00</td>
+<td class="px-6 py-4 font-label-lg">$110.00</td>
+<td class="px-6 py-4 text-label-sm text-green-600">10%</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<button class="w-10 h-5 bg-champagne-gold rounded-full relative transition-all">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-pure-white rounded-full"></div>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-outline">
+<button class="hover:text-champagne-gold transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Low Stock -->
+<tr class="hover:bg-ivory-cream/50 transition-colors border-l-4 border-transparent border-l-error">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 bg-ivory-cream flex-shrink-0 overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Sophisticated square glass bottle with a heavy base, containing a deep golden elixir. The cap is matte black with a textured pattern. Dramatic chiaroscuro lighting emphasizes the edges of the glass and the rich color of the perfume. Set against a dark charcoal background for a moody, masculine aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJa498skX12_itrNLNmPDAxcoQe8knv2iTs1lPQ-bsbmJTQHVeoEgmsrVvtYEIZ1s6fP5AKSpEQmtVeWjULdlx0ysYDLrGrXXMdAB2Uka0g7ZCINfNMaRGsrqvGX4sXF6DF48YjtvcdwotpagFRSKwkOtlS1L7jT8bo9s3Ax20DN9yVKOPrPTERa2S2oA47vLCJD0vKpQu6kzRUchPvP93yvUMpH0kmPVo3sKi9uRlaK57rZ4gdBsTlZSGyTJrtP_QWRfNNS1KxI7f">
+</div>
+<div>
+<p class="font-headline-md text-[16px] text-onyx-black leading-tight">Cedar &amp; Spice</p>
+<p class="text-[12px] text-outline font-label-sm">SKU: SI-00126-CS</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-body-md text-onyx-black">The Woodshop</p>
+<p class="text-label-sm text-outline">Cologne</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container/10 text-secondary font-semibold text-[14px]">12 units</span>
+</td>
+<td class="px-6 py-4 font-label-lg">$62.00</td>
+<td class="px-6 py-4 font-label-lg">$140.00</td>
+<td class="px-6 py-4 text-label-sm text-outline">-</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<button class="w-10 h-5 bg-champagne-gold rounded-full relative transition-all">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-pure-white rounded-full"></div>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-outline">
+<button class="hover:text-champagne-gold transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+</main>
+<!-- SLIDE-IN PANEL: ADD PRODUCT -->
+<div class="fixed inset-0 z-50 pointer-events-none overflow-hidden" id="product-panel">
+<div class="absolute inset-0 bg-onyx-black/40 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none" id="panel-overlay" onclick="togglePanel('product-panel')"></div>
+<div class="absolute right-0 top-0 h-full w-full max-w-lg bg-pure-white shadow-2xl translate-x-full transition-transform duration-500 ease-in-out pointer-events-auto flex flex-col">
+<div class="px-8 py-6 border-b border-outline-variant/30 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Add New Product</h3>
+<button class="p-2 hover:bg-ivory-cream rounded-full transition-colors" onclick="togglePanel('product-panel')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-grow overflow-y-auto p-8 space-y-6 scrollbar-hide">
+<!-- Image Upload Zone -->
+<div class="border-2 border-dashed border-outline-variant p-8 flex flex-col items-center justify-center text-center space-y-2 cursor-pointer hover:border-champagne-gold hover:bg-ivory-cream/30 transition-all">
+<span class="material-symbols-outlined text-4xl text-outline">cloud_upload</span>
+<p class="font-label-lg">Drop your image here</p>
+<p class="text-label-sm text-outline">JPG, PNG up to 5MB (Preferably 3:4 aspect ratio)</p>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Product Title</label>
+<input class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0 p-3" placeholder="e.g., Majestic Sandalwood" type="text">
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Description</label>
+<textarea class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0 p-3" placeholder="Describe the fragrance notes and character..." rows="3"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Brand</label>
+<select class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0">
+<option>Siora Collection</option>
+<option>Private Reserve</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Category</label>
+<select class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0">
+<option>Parfum</option>
+<option>Eau de Parfum</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Quantity</label>
+<input class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0" type="number">
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Buying Price</label>
+<input class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0" placeholder="$" type="text">
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Selling Price</label>
+<input class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0" placeholder="$" type="text">
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Discount %</label>
+<input class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0" placeholder="0" type="number">
+</div>
+</div>
+</div>
+<div class="p-8 border-t border-outline-variant/30 flex gap-4">
+<button class="flex-grow py-3 border border-onyx-black font-label-lg uppercase hover:bg-onyx-black hover:text-pure-white transition-all" onclick="togglePanel('product-panel')">Cancel</button>
+<button class="flex-grow py-3 bg-champagne-gold text-pure-white font-label-lg uppercase hover:shadow-lg transition-all">Save Product</button>
+</div>
+</div>
+</div>
+<!-- MODAL: ADD BRAND -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center pointer-events-none overflow-hidden p-6" id="brand-modal">
+<div class="absolute inset-0 bg-onyx-black/60 backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-none" id="modal-overlay" onclick="toggleModal('brand-modal')"></div>
+<div class="relative bg-pure-white w-full max-w-md p-8 shadow-2xl scale-90 opacity-0 transition-all duration-300 pointer-events-auto">
+<h3 class="font-headline-md text-headline-md mb-8">Add New Brand</h3>
+<div class="space-y-6">
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Brand Logo</label>
+<div class="w-24 h-24 border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-ivory-cream transition-colors relative group">
+<span class="material-symbols-outlined text-outline">add_a_photo</span>
+<div class="absolute inset-0 bg-onyx-black/0 group-hover:bg-onyx-black/5 transition-all"></div>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Brand Name</label>
+<input class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0 p-3" placeholder="e.g., L'Artisan Perfumerie" type="text">
+</div>
+<div>
+<label class="block font-label-sm text-outline uppercase mb-2">Brand Description</label>
+<textarea class="w-full border-outline-variant focus:border-champagne-gold focus:ring-0 p-3" placeholder="A brief story of the house..." rows="4"></textarea>
+</div>
+</div>
+<div class="mt-10 flex gap-4">
+<button class="flex-grow py-3 border border-onyx-black font-label-lg uppercase hover:bg-onyx-black hover:text-pure-white transition-all" onclick="toggleModal('brand-modal')">Cancel</button>
+<button class="flex-grow py-3 bg-champagne-gold text-pure-white font-label-lg uppercase hover:shadow-lg transition-all">Save Brand</button>
+</div>
+</div>
+</div>
+<script>
+        function togglePanel(id) {
+            const panel = document.getElementById(id);
+            const content = panel.querySelector('div:last-child');
+            const overlay = panel.querySelector('#panel-overlay');
+            
+            if (content.classList.contains('translate-x-full')) {
+                panel.classList.remove('pointer-events-none');
+                overlay.classList.remove('pointer-events-none', 'opacity-0');
+                overlay.classList.add('opacity-100');
+                content.classList.remove('translate-x-full');
+            } else {
+                panel.classList.add('pointer-events-none');
+                overlay.classList.add('pointer-events-none', 'opacity-0');
+                overlay.classList.remove('opacity-100');
+                content.classList.add('translate-x-full');
+            }
+        }
+
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            const content = modal.querySelector('div:last-child');
+            const overlay = modal.querySelector('#modal-overlay');
+            
+            if (content.classList.contains('scale-90')) {
+                modal.classList.remove('pointer-events-none');
+                overlay.classList.remove('pointer-events-none', 'opacity-0');
+                overlay.classList.add('opacity-100');
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            } else {
+                modal.classList.add('pointer-events-none');
+                overlay.classList.add('pointer-events-none', 'opacity-0');
+                overlay.classList.remove('opacity-100');
+                content.classList.add('scale-90', 'opacity-0');
+                content.classList.remove('scale-100', 'opacity-100');
+            }
+        }
+    </script>
+
+</body></html>

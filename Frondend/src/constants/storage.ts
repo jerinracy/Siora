@@ -1,0 +1,6 @@
+export const ACCESS_TOKEN_KEY = 'siora.accessToken'
+export const REFRESH_TOKEN_KEY = 'siora.refreshToken'
+export const CART_SESSION_KEY = 'siora.cartSession'
+export const CHECKOUT_DRAFT_KEY = 'siora.checkoutDraft'
+export const ADMIN_THEME_KEY = 'siora.adminTheme'
+export const ADMIN_SIDEBAR_COLLAPSED_KEY = 'siora.adminSidebarCollapsed'

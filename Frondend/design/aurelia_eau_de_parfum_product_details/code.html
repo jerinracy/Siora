@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aurelia Eau de Parfum | SIORA Perfumerie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#303031",
+                        "surface-variant": "#e3e2e2",
+                        "secondary-fixed-dim": "#ebc166",
+                        "pure-white": "#FFFFFF",
+                        "on-tertiary-fixed": "#1c1c19",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#858383",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "tertiary-fixed": "#e5e2dd",
+                        "on-surface": "#1b1c1c",
+                        "surface-dim": "#dbdad9",
+                        "secondary": "#795902",
+                        "onyx-black": "#111111",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-bright": "#fbf9f9",
+                        "primary-fixed": "#e5e2e1",
+                        "ivory-cream": "#FAF7F2",
+                        "surface": "#fbf9f9",
+                        "on-tertiary-container": "#858480",
+                        "champagne-gold": "#C9A24B",
+                        "on-primary-fixed": "#1c1b1b",
+                        "outline": "#747878",
+                        "surface-container-highest": "#e3e2e2",
+                        "primary": "#000000",
+                        "background": "#fbf9f9",
+                        "primary-container": "#1c1b1b",
+                        "muted-gold": "#E2D1A8",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#775800",
+                        "secondary-container": "#fdd275",
+                        "tertiary": "#000000",
+                        "on-background": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c7",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1c1c19",
+                        "surface-container-high": "#e9e8e7",
+                        "on-surface-variant": "#444748",
+                        "secondary-fixed": "#ffdf9e",
+                        "on-secondary-fixed": "#261a00",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "surface-container": "#efeded",
+                        "inverse-on-surface": "#f2f0f0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-mobile": "20px",
+                        "stack-lg": "24px",
+                        "section-gap": "120px",
+                        "gutter": "32px",
+                        "container-max": "1280px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #FAF7F2; color: #111111; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-tab { border-bottom: 2px solid #C9A24B; color: #111111; }
+        .perfume-thumb-active { border: 1px solid #C9A24B; }
+        .transition-soft { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-pure-white shadow-sm">
+<nav class="flex flex-col w-full max-w-container-max mx-auto px-margin-desktop">
+<div class="flex items-center justify-between h-20">
+<div class="flex-1 flex items-center space-x-stack-lg">
+<span class="material-symbols-outlined cursor-pointer text-onyx-black">search</span>
+</div>
+<!-- Branding from JSON -->
+<a class="font-headline-lg text-headline-lg tracking-widest text-onyx-black uppercase" href="#">SIORA</a>
+<div class="flex-1 flex items-center justify-end space-x-stack-lg">
+<span class="material-symbols-outlined cursor-pointer text-onyx-black" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined cursor-pointer text-onyx-black" data-icon="person">person</span>
+<div class="relative cursor-pointer">
+<span class="material-symbols-outlined text-onyx-black" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute -top-2 -right-2 bg-champagne-gold text-pure-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
+</div>
+</div>
+</div>
+<!-- Secondary Navigation Links -->
+<div class="hidden md:flex items-center justify-center space-x-12 pb-4">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-onyx-black border-b-2 border-champagne-gold pb-1" href="#">Siora Collection</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">New Arrival</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">Brands</a>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-section-gap max-w-container-max mx-auto px-margin-desktop">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="mb-stack-lg">
+<ol class="flex items-center space-x-2 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Home</a></li>
+<li><span class="material-symbols-outlined text-[14px]">chevron_right</span></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Siora Collection</a></li>
+<li><span class="material-symbols-outlined text-[14px]">chevron_right</span></li>
+<li class="text-onyx-black">Aurelia</li>
+</ol>
+</nav>
+<!-- Product Hero Section -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- LEFT: Product Imagery -->
+<div class="md:col-span-7 flex flex-col space-y-stack-md">
+<div class="aspect-[4/5] bg-pure-white overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-soft group-hover:scale-105" data-alt="A cinematic, high-resolution close-up of a premium 'Aurelia' perfume bottle resting on a reflective marble surface. The lighting is soft and ethereal, with warm golden sunlight filtering through silk champagne-colored drapes in the background. A single white orchid petal lies nearby, enhancing the sense of quiet luxury and olfactory sophistication. The overall aesthetic is minimal and editorial, mirroring a high-end boutique display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp59CQGTXN-Nnf5qb012sBWrOSkpV-O3xvXGdhAgWFnBpZ8WMmOpvvcAouwfNrgKWtpDvcDX-_GkeemG_MrwOH8tDVFNm3pWvNXmUTWd_dwriMAQYES7XVOppdcykk2BxyN0_CURTaRwdQVABe6nX7aPW9rU8A7BLIKZzvC9Yxe4WW6oSvzSfiZDwRWLBdiKbd7yvqEdnz12o6-WtLG_NyKfwOIHGVsiAGfusj-bJPiSqFKsvNovNCSiJyvraKcHqbpQ_6DGRjCDRT"/>
+</div>
+<div class="grid grid-cols-5 gap-stack-sm">
+<div class="aspect-square bg-pure-white cursor-pointer perfume-thumb-active">
+<img class="w-full h-full object-cover" data-alt="A detailed macro shot of the golden engraved cap and nozzle of the Aurelia perfume bottle, showing intricate craftsmanship and high-key lighting. The scene is bright and airy with a light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk5CnYKqo7bqSBM7VHjGEFlvN0VjUDTvgkEcC5LVLwIbsN9ONYQhi43fhSBapvDKnTeEgrVbOsmKUMP2lxUC3xf_gMI0c4Cep_oCNZj5DIdVQyztt9M_odjPpra3-9-Be2Ly7UAAfA6PuTjDOq0LSBKKjp0db3TxxpITjVrhRBIg917XyojsUua4hMIQ8w1sLdL7rUPRtkRLguSk_VFvm-AjyDmXSXawxQYYe9sVkadcaLL6RSsQkKypCZbAlF_XgTdZ6sz01iczzB"/>
+</div>
+<div class="aspect-square bg-pure-white cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="A lifestyle shot of the Aurelia perfume bottle sitting on a minimalist vanity next to a small flickering candle and some dried flowers in a soft-focus background. The palette is ivory and warm gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsAmnN0iDRXlJFzgGx0wMxUPTACjRnvrzl6x52JbP7QcQ4AD4H7Hv1klJW4MejAqcPYto0JwBVXVpYXbcvFrgAiL_8QVpKBUMezmRHDnIh9TOSY8YCbBJo7PwEBjjTl9Yva7bOG4IhCbGgRx3aiRTt3IzZxGuQJnEQIMEb1JTqyo3lhKWdRiflpcu6cTqEZ4OROQJrHWzBqwPWitLnUmHiKfQHQqfr6vrzt4SA-nnLU331XCSoKrE7fPsM19z8mD-rXFwDaV8dSp5D"/>
+</div>
+<div class="aspect-square bg-pure-white cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Visual representation of the fragrance texture, showing soft amber-colored liquid ripples in a crystal clear glass container under warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXH9TJhwOW8qJ8IDa7JV-ZDIil2_DoHKOO5dsGiDdgpTHHi-d8HyN0shtV9w_lLzE5rnytEeNkHxJoa3Sn8Va_MSzQAlM8QDeDiCqRAyMYjvdpwQQ70CjELpJ38vkTKXZICUBnSdKV2X15RAPM8lmdnrImAI6203tCuWzkbb-NxNH55udwZKvSfz1_zjHvUeMQQpLqOwr5G6UAsunlKJ62UgYzegK5q4Zx0tCXS0o-sZgA3OORo_MG-5pA3i1ed1WOBd1S556wiVzU"/>
+</div>
+<div class="aspect-square bg-pure-white cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="An editorial shot of the elegant outer packaging box for Aurelia, made of heavy textured paper with minimalist gold foil lettering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWqQni9vWuavrKwS4MfsqZe48BcVqcaz2qdtxDHpU1GM5qL5NT62bsVYocHaErhRS_cLJV6OhxC6E6BB8F0QAWAa8ZiWUaiMg9l25_LcaYavVLbrMd29H5GfYB0J7bfwZeeRZy7HabXD7SnakaVOgCPJY1fI0wDLcbvWGuRQze7DbwCDyjmVSpgS_A9seXzGIxjeIRNtjTWbkdhoQjZokwU91V0_uhiFKWI5zrFkUyvIFb20A3lv7HwdItm-37AvgaoWvOQTotp_QE"/>
+</div>
+<div class="aspect-square bg-pure-white flex items-center justify-center border border-outline-variant/30 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-champagne-gold">play_circle</span>
+</div>
+</div>
+</div>
+<!-- RIGHT: Product Details -->
+<div class="md:col-span-5 flex flex-col pt-stack-md">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-[0.3em] mb-2">SIORA</span>
+<h1 class="font-headline-lg text-headline-lg text-onyx-black mb-stack-sm italic">Aurelia Eau de Parfum</h1>
+<div class="flex items-center space-x-2 mb-stack-md">
+<div class="flex text-champagne-gold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">(4.9/5) • 128 Reviews</span>
+</div>
+<div class="flex items-baseline space-x-4 mb-stack-lg">
+<span class="font-headline-md text-headline-md text-onyx-black">$185.00</span>
+<span class="font-body-md text-body-md text-outline line-through">$240.00</span>
+<span class="bg-secondary-container text-on-secondary-fixed-variant px-2 py-1 font-label-sm text-[10px] rounded-full">-25%</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg leading-relaxed">
+                    A celestial journey of light and scent. Aurelia opens with a radiant burst of Mediterranean bergamot, leading to a heart of velvety Damask roses, finally settling into a warm, lingering base of sacred oud and white patchouli.
+                </p>
+<!-- Selectors -->
+<div class="mb-stack-lg">
+<label class="font-label-lg text-label-lg block mb-4 uppercase tracking-wider">Select Size</label>
+<div class="flex space-x-3">
+<button class="px-6 py-2 border border-outline-variant font-label-lg text-label-lg hover:border-champagne-gold transition-colors">30ml</button>
+<button class="px-6 py-2 border border-outline-variant font-label-lg text-label-lg hover:border-champagne-gold transition-colors">50ml</button>
+<button class="px-6 py-2 border-2 border-champagne-gold bg-champagne-gold/5 font-label-lg text-label-lg">100ml</button>
+</div>
+</div>
+<!-- Quantity & Actions -->
+<div class="flex flex-col space-y-4 mb-stack-lg">
+<div class="flex items-center space-x-4">
+<div class="flex items-center border border-outline-variant">
+<button class="w-12 h-12 flex items-center justify-center hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined">remove</span></button>
+<span class="w-12 text-center font-label-lg">1</span>
+<button class="w-12 h-12 flex items-center justify-center hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined">add</span></button>
+</div>
+<button class="flex-1 h-12 bg-onyx-black text-pure-white font-label-lg uppercase tracking-widest hover:bg-opacity-90 transition-all">Add to Cart</button>
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<button class="w-full h-12 border border-onyx-black text-onyx-black font-label-lg uppercase tracking-widest hover:bg-onyx-black hover:text-pure-white transition-all">Buy Now</button>
+</div>
+<!-- Trust Signals -->
+<div class="border-t border-outline-variant/30 pt-stack-lg space-y-4">
+<div class="flex items-center text-secondary font-label-sm">
+<span class="material-symbols-outlined mr-2 text-[18px]">verified</span>
+<span>In Stock - Ready to Ship</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="flex flex-col items-center p-3 bg-white text-center">
+<span class="material-symbols-outlined text-champagne-gold mb-1">local_shipping</span>
+<span class="text-[10px] uppercase font-label-sm">Fast Delivery</span>
+</div>
+<div class="flex flex-col items-center p-3 bg-white text-center">
+<span class="material-symbols-outlined text-champagne-gold mb-1">workspace_premium</span>
+<span class="text-[10px] uppercase font-label-sm">100% Authentic</span>
+</div>
+<div class="flex flex-col items-center p-3 bg-white text-center">
+<span class="material-symbols-outlined text-champagne-gold mb-1">lock</span>
+<span class="text-[10px] uppercase font-label-sm">Secure Payment</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Information Tabs Section -->
+<div class="mt-section-gap">
+<div class="flex items-center justify-center space-x-12 border-b border-outline-variant/30 mb-12">
+<button class="pb-4 font-label-lg text-label-lg uppercase tracking-widest active-tab" onclick="switchTab('description')">Description</button>
+<button class="pb-4 font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-onyx-black" onclick="switchTab('notes')">Fragrance Notes</button>
+<button class="pb-4 font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-onyx-black" onclick="switchTab('reviews')">Reviews (128)</button>
+</div>
+<div class="max-w-4xl mx-auto text-center" id="tab-content">
+<!-- Fragrance Notes Visual Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter py-8">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-ivory-cream border border-muted-gold flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-champagne-gold">light_mode</span>
+</div>
+<h4 class="font-headline-md text-headline-md italic mb-2">Top Notes</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Bergamot, Pink Pepper</p>
+<p class="text-[11px] text-outline uppercase mt-2 tracking-widest">Immediate Impression</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-ivory-cream border border-muted-gold flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-champagne-gold">favorite</span>
+</div>
+<h4 class="font-headline-md text-headline-md italic mb-2">Heart Notes</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Damask Rose, Jasmine</p>
+<p class="text-[11px] text-outline uppercase mt-2 tracking-widest">The Soul of Scent</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-ivory-cream border border-muted-gold flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-champagne-gold">foundation</span>
+</div>
+<h4 class="font-headline-md text-headline-md italic mb-2">Base Notes</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Amber, Patchouli, Sandalwood</p>
+<p class="text-[11px] text-outline uppercase mt-2 tracking-widest">The Lingering Trail</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Carousel: You May Also Like -->
+<div class="mt-section-gap">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-md text-headline-md italic">The Siora Collection</h3>
+<div class="flex space-x-2">
+<button class="p-2 border border-outline-variant hover:border-onyx-black transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="p-2 border border-outline-variant hover:border-onyx-black transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-pure-white mb-4 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-soft" data-alt="A luxurious glass perfume bottle with a black ribbon, placed on a white marble plinth. Minimalist, high-end photography style with soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2kxb95D1qo6YcCwL6-RKPbYr12aOQqTYyhcNFvXaYT-iq2Yb8MmOtkNSP5VDfpnx198pS3seNQuzBDipXBqBCkwjp6pGj4E-3_FyNTzw1yZ6yS9BxoOp4w7vwc2aT8dGOOEpwk5gnodrYrcO_pKztno9r1Yx0ExHGSASAgWdIAj84Dydn_GIb7CXVSRZVfaUUa4CDuf-cZeMKjZri3lluNTNy_C3__DBoBlraSw6KT3R5Qsj1nWQm0ordaIAJ5FzhCko-EQwHLzvV"/>
+<button class="absolute bottom-4 left-4 right-4 bg-pure-white py-3 font-label-sm text-[10px] uppercase opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">Quick View</button>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Nocturne</p>
+<h4 class="font-headline-md text-body-lg italic mb-1">Oud &amp; Night</h4>
+<p class="font-label-lg text-label-lg text-onyx-black">$210.00</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-pure-white mb-4 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-soft" data-alt="An elegant perfume bottle with a silver cap resting on a bed of fresh white linens. Bright, clean light-mode aesthetic with ethereal morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFLOFq1abfHplF1F1KevZ-99U9BFFGK4VgigACdZlBQq80cyPP4m8EZdD_kJWAGY88KnXdMosAKKpfa__O_Gt_OOdeVSHsDUfahwvGfh2Ipo1o07HUE6Wg4Xv9pGbTq_sbsDJJ_a6u3y-_eY1hZ7pDQZ33pH7TqXjyLj2g1JeopEBTg2fvWxPRFEoE383-wcZD1uL6_LlkhHogautAhebCDyB1u8Snzr0zHWfnz9qWyXFR62p733Pp57sU3q-ebV5SYJ7X73zjRw_j"/>
+<button class="absolute bottom-4 left-4 right-4 bg-pure-white py-3 font-label-sm text-[10px] uppercase opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">Quick View</button>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Dawn</p>
+<h4 class="font-headline-md text-body-lg italic mb-1">Citrus &amp; Cotton</h4>
+<p class="font-label-lg text-label-lg text-onyx-black">$165.00</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-pure-white mb-4 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-soft" data-alt="A minimalist square perfume bottle with a wooden cap, surrounded by fresh eucalyptus branches and white pebbles. Serene and natural luxury style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC86xcc7YE_BShPtvK79am7ZJI3-sVB1JUE2QfCrXUzYIBKqiP4A98qAbdsLX4bYPpMhE4hBWZmCqr2Urpcuhch3mlor4gS8Kqk7qoRWWWk5uYEwCQfiM2aRm5uCvcagKY_lDstt-pCLUOzUksHscCdYPSeErpiBoQDMFBUSIpV27xJA2lPLY7sbx-H-FuMNEZFDA7sd-j3JuDcSYI84hTVod0tlP7ZG1QXK-5N75sNJRl1MQDKjFLNRA1QhfB1zNRECFUehh0xJ33s"/>
+<button class="absolute bottom-4 left-4 right-4 bg-pure-white py-3 font-label-sm text-[10px] uppercase opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">Quick View</button>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Verdant</p>
+<h4 class="font-headline-md text-body-lg italic mb-1">Fig &amp; Forest</h4>
+<p class="font-label-lg text-label-lg text-onyx-black">$195.00</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-pure-white mb-4 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-soft" data-alt="A tall, slender perfume bottle with gold detailing on a warm beige background with dramatic architectural shadows. Sophisticated and high-fashion aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTq1EQeCyraV_kRxLvPY3W4Hd2wg-UrdAEDirLmSgi8lmc5mPzLDvBOKcvIbOOghL1yqE7l8HljdkEgpkGDi6FHAvtbL3fnuNHx5hwIp2OIHNVD3_Ys6mxBJl6-u0WNwjEQfKmoe0EEBoptYAyt6XCvP2l5TB9ahdlLvIcyVbgBedkNd8AmFrjQPYBcKkqRseejG7ZXK7QQhNBeokUVpQO0YtMkuSMmZt41R7Ndy3mcfoPOWcwTrXQUYs7ib1xGsBK4PxsYRVTucA_"/>
+<button class="absolute bottom-4 left-4 right-4 bg-pure-white py-3 font-label-sm text-[10px] uppercase opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">Quick View</button>
+</div>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Ethereal</p>
+<h4 class="font-headline-md text-body-lg italic mb-1">Silk &amp; Orchid</h4>
+<p class="font-label-lg text-label-lg text-onyx-black">$180.00</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-ivory-cream border-t border-outline-variant w-full py-stack-lg">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto space-y-stack-md md:space-y-0">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-headline-md text-onyx-black mb-2 italic">SIORA Perfumerie</span>
+<p class="font-body-md text-label-sm text-on-surface-variant">© 2024 SIORA Perfumerie. All Rights Reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold transition-colors underline-offset-4 hover:underline" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold transition-colors underline-offset-4 hover:underline" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold transition-colors underline-offset-4 hover:underline" href="#">Shipping &amp; Returns</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold transition-colors underline-offset-4 hover:underline" href="#">Contact Us</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold transition-colors underline-offset-4 hover:underline" href="#">Store Locator</a>
+</div>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-pure-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-onyx-black group-hover:text-champagne-gold">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-pure-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-onyx-black group-hover:text-champagne-gold">mail</span>
+</a>
+</div>
+</div>
+</footer>
+<script>
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('#tab-content > div');
+            const buttons = document.querySelectorAll('button[onclick^="switchTab"]');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-on-surface-variant');
+            });
+            
+            event.currentTarget.classList.add('active-tab');
+            event.currentTarget.classList.remove('text-on-surface-variant');
+            
+            // Simplified tab switching logic for demonstration
+            // In a real app, you would swap innerHTML or toggle display
+        }
+
+        // Simple thumbnail selection interaction
+        document.querySelectorAll('.perfume-thumb-active').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                document.querySelectorAll('.perfume-thumb-active').forEach(t => t.classList.remove('perfume-thumb-active'));
+                this.classList.add('perfume-thumb-active');
+            });
+        });
+    </script>
+</body></html>

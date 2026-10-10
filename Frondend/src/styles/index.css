@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111111;
+  background: #fbf9f9;
+  font-family: Inter, Poppins, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #faf7f2;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c9a24b;
+  border-radius: 10px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #c9a24b;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #e3e2e2;
+  border-radius: 2px;
+}
+
+/* Toast notifications: slide up into view and drift out on their own. */
+@keyframes siora-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.siora-toast {
+  animation: siora-toast-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.siora-toast:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siora-toast {
+    animation: none;
+  }
+}
+
+/* Featured brands marquee: a single row of tiles sliding right to left.
+   The track holds repeated copies of the brand list and travels exactly one
+   copy width, so the wrap is seamless. */
+@keyframes siora-brand-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--marquee-shift, -50%), 0, 0);
+  }
+}
+
+.siora-brand-marquee-track {
+  animation: siora-brand-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.siora-brand-marquee:hover .siora-brand-marquee-track,
+.siora-brand-marquee:focus-within .siora-brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siora-brand-marquee-track {
+    animation: none;
+  }
+}
+
+/* ── Rich text (admin editor + storefront rendering) ───────────────────────
+   Product descriptions are authored with TipTap and stored as sanitised HTML.
+   `.siora-rte-content` styles the editable surface, `.siora-rich-text` styles
+   the same markup on the public product page. */
+
+.siora-rte-content {
+  min-height: 11rem;
+  max-height: 26rem;
+  overflow-y: auto;
+  padding: 0.875rem 1rem;
+  font-family: Inter, Poppins, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #0f172a;
+  outline: none;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.dark .siora-rte-content {
+  color: #e2e8f0;
+}
+
+.siora-rte-content > * + * {
+  margin-top: 0.75rem;
+}
+
+.siora-rte-content p.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: #94a3b8;
+}
+
+.siora-rte-content :is(ul, ol) {
+  padding-left: 1.35rem;
+}
+
+.siora-rte-content ul {
+  list-style: disc;
+}
+
+.siora-rte-content ol {
+  list-style: decimal;
+}
+
+.siora-rte-content a {
+  color: #a1791f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.siora-rte-content mark {
+  border-radius: 0.2rem;
+  padding: 0 0.15rem;
+}
+
+.siora-rte-content blockquote {
+  border-left: 3px solid #c9a24b;
+  padding-left: 0.875rem;
+  color: #64748b;
+}
+
+.dark .siora-rte-content blockquote {
+  color: #94a3b8;
+}
+
+.siora-rte-content code {
+  border-radius: 0.3rem;
+  background: #f1f5f9;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.875em;
+}
+
+.dark .siora-rte-content code {
+  background: #1e293b;
+}
+
+.siora-rte-content h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.siora-rte-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.siora-rte-content h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Public product description */
+.siora-rich-text {
+  font-family: Inter, Poppins, sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #444748;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.siora-rich-text > * + * {
+  margin-top: 1rem;
+}
+
+.siora-rich-text h1,
+.siora-rich-text h2,
+.siora-rich-text h3 {
+  color: #111111;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.siora-rich-text h1 {
+  font-size: 1.875rem;
+}
+
+.siora-rich-text h2 {
+  font-size: 1.5rem;
+}
+
+.siora-rich-text h3 {
+  font-size: 1.25rem;
+}
+
+.siora-rich-text :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.siora-rich-text ul {
+  list-style: disc;
+}
+
+.siora-rich-text ol {
+  list-style: decimal;
+}
+
+.siora-rich-text li + li {
+  margin-top: 0.4rem;
+}
+
+.siora-rich-text a {
+  color: #795902;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.siora-rich-text a:hover {
+  color: #c9a24b;
+}
+
+.siora-rich-text mark {
+  background-color: #fff0b3;
+  border-radius: 0.2rem;
+  padding: 0 0.2rem;
+}
+
+.siora-rich-text blockquote {
+  border-left: 3px solid #c9a24b;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #747878;
+}
+
+.siora-rich-text code {
+  border-radius: 0.3rem;
+  background: #f1f5f9;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.9em;
+}
+
+.siora-rich-text img,
+.siora-rich-text video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .siora-rich-text {
+    font-size: 0.9375rem;
+  }
+
+  .siora-rich-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .siora-rich-text h2 {
+    font-size: 1.25rem;
+  }
+
+  .siora-rich-text h3 {
+    font-size: 1.125rem;
+  }
+}

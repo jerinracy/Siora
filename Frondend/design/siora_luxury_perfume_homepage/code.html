@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "tertiary": "#000000",
+                            "on-secondary-container": "#775800",
+                            "champagne-gold": "#C9A24B",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed": "#e5e2dd",
+                            "primary": "#000000",
+                            "ivory-cream": "#FAF7F2",
+                            "surface-bright": "#fbf9f9",
+                            "surface-variant": "#e3e2e2",
+                            "secondary": "#795902",
+                            "on-secondary-fixed": "#261a00",
+                            "on-background": "#1b1c1c",
+                            "on-primary-fixed-variant": "#474646",
+                            "secondary-fixed-dim": "#ebc166",
+                            "surface-container-low": "#f5f3f3",
+                            "on-primary": "#ffffff",
+                            "secondary-container": "#fdd275",
+                            "primary-fixed": "#e5e2e1",
+                            "on-tertiary-fixed-variant": "#474743",
+                            "tertiary-fixed-dim": "#c8c6c2",
+                            "error": "#ba1a1a",
+                            "secondary-fixed": "#ffdf9e",
+                            "muted-gold": "#E2D1A8",
+                            "on-primary-fixed": "#1c1b1b",
+                            "onyx-black": "#111111",
+                            "on-primary-container": "#858383",
+                            "outline-variant": "#c4c7c7",
+                            "on-tertiary": "#ffffff",
+                            "surface-tint": "#5f5e5e",
+                            "tertiary-container": "#1c1c19",
+                            "inverse-primary": "#c8c6c5",
+                            "on-surface": "#1b1c1c",
+                            "surface-container-high": "#e9e8e7",
+                            "on-tertiary-container": "#858480",
+                            "on-error": "#ffffff",
+                            "error-container": "#ffdad6",
+                            "primary-fixed-dim": "#c8c6c5",
+                            "surface-dim": "#dbdad9",
+                            "inverse-on-surface": "#f2f0f0",
+                            "pure-white": "#FFFFFF",
+                            "on-error-container": "#93000a",
+                            "surface": "#fbf9f9",
+                            "inverse-surface": "#303031",
+                            "on-tertiary-fixed": "#1c1c19",
+                            "primary-container": "#1c1b1b",
+                            "on-surface-variant": "#444748",
+                            "on-secondary-fixed-variant": "#5b4300",
+                            "on-secondary": "#ffffff",
+                            "surface-container": "#efeded",
+                            "surface-container-highest": "#e3e2e2",
+                            "background": "#fbf9f9",
+                            "outline": "#747878"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                        },
+                        "spacing": {
+                            "margin-desktop": "64px",
+                            "stack-lg": "24px",
+                            "gutter": "32px",
+                            "margin-mobile": "20px",
+                            "stack-sm": "8px",
+                            "container-max": "1280px",
+                            "stack-md": "16px",
+                            "section-gap": "120px"
+                        },
+                        "fontFamily": {
+                            "headline-lg": ["Playfair Display"],
+                            "body-md": ["Poppins", "Inter", "sans-serif"],
+                            "label-sm": ["Poppins", "Inter", "sans-serif"],
+                            "body-lg": ["Poppins", "Inter", "sans-serif"],
+                            "label-lg": ["Poppins", "Inter", "sans-serif"],
+                            "headline-lg-mobile": ["Playfair Display"],
+                            "display-lg": ["Playfair Display"],
+                            "headline-md": ["Playfair Display"]
+                        },
+                        "fontSize": {
+                            "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                            "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                            "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                            "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}]
+                        }
+                    },
+                },
+            }
+        } catch (_e) {}
+    </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="bg-ivory-cream text-onyx-black font-body-md antialiased overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-pure-white/95 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex flex-col w-full max-w-container-max mx-auto px-margin-desktop">
+<!-- Row 1: Logo and Utilities -->
+<div class="flex justify-between items-center py-stack-lg border-b border-outline-variant/10">
+<!-- Search Bar -->
+<div class="flex-1 flex items-center group">
+<span class="material-symbols-outlined text-onyx-black/60 group-focus-within:text-champagne-gold transition-colors">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-label-lg text-label-lg w-48 placeholder:text-outline/60 ml-2" placeholder="Search for a scent..." type="text"/>
+</div>
+<!-- Logo -->
+<div class="flex-shrink-0 flex justify-center px-gutter">
+<a class="block h-12" href="#">
+<img alt="SIORA Logo" class="h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnUEmq5KYQT21o0fJyW8DR2qWqRHM-f8Ing8GkeM8jwXHnDCQFRU9MFPU0f0oOtcbbvvuqSORuRB7LD1ou51jUy2Z1ReDmbNRrVSRp0NamwRCxFvaZIz-r0PGlaU8qA536OguWaDDnY-HfckGh6Bwb4E6AZAXo9yA_UwDGsxnm6LOFa6MkjCG6AY-q-xYNmff1rQgxGwLNtT1EV48B2CC3gHXXdKoB2X2QHccF6iObSRB-MxrvPecjbdMAtHN6ewn7MiK8xfa5Diqg"/>
+</a>
+</div>
+<!-- Actions -->
+<div class="flex-1 flex justify-end items-center space-x-6">
+<button class="flex items-center hover:text-champagne-gold transition-all duration-300">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="flex items-center hover:text-champagne-gold transition-all duration-300">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="relative flex items-center hover:text-champagne-gold transition-all duration-300">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-2 bg-champagne-gold text-pure-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Navigation -->
+<nav class="flex justify-center items-center py-4 relative">
+<ul class="flex space-x-12">
+<li><a class="font-label-lg text-label-lg text-onyx-black border-b-2 border-champagne-gold pb-1 tracking-widest uppercase transition-colors duration-300" href="#">Home</a></li>
+<li class="group">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black tracking-widest uppercase transition-colors duration-300 pb-1 border-b-2 border-transparent group-hover:border-champagne-gold" href="#">Siora Collection</a>
+<div class="invisible group-hover:visible absolute left-0 top-full w-full bg-pure-white border-b border-outline-variant/30 shadow-xl z-40 p-12 transition-all duration-300 opacity-0 group-hover:opacity-100">
+<div class="max-w-container-max mx-auto grid grid-cols-12 gap-12">
+<div class="col-span-8 grid grid-cols-4 gap-8">
+<div class="space-y-6">
+<h4 class="font-label-lg text-label-lg text-onyx-black tracking-widest uppercase border-b border-outline-variant/20 pb-2">For Men</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-champagne-gold transition-colors font-body-md" href="#">Best Sellers</a></li>
+<li><a class="text-on-surface-variant hover:text-champagne-gold transition-colors font-body-md" href="#">Woody Classics</a></li>
+<li><a class="text-on-surface-variant hover:text-champagne-gold transition-colors font-body-md" href="#">Leather &amp; Oud</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-lg text-label-lg text-onyx-black tracking-widest uppercase border-b border-outline-variant/20 pb-2">For Women</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-champagne-gold transition-colors font-body-md" href="#">Floral Bouquets</a></li>
+<li><a class="text-on-surface-variant hover:text-champagne-gold transition-colors font-body-md" href="#">Sweet Gourmand</a></li>
+<li><a class="text-on-surface-variant hover:text-champagne-gold transition-colors font-body-md" href="#">Luxury Oils</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black tracking-widest uppercase transition-colors duration-300 pb-1 border-b-2 border-transparent hover:border-champagne-gold" href="#">New Arrival</a></li>
+<li><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black tracking-widest uppercase transition-colors duration-300 pb-1 border-b-2 border-transparent hover:border-champagne-gold" href="#">Brands</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main class="pt-[140px]">
+<!-- 1. HERO SLIDER -->
+<section class="relative h-[85vh] w-full overflow-hidden bg-onyx-black">
+<div class="relative h-full flex transition-transform duration-1000 ease-in-out" id="hero-slider">
+<!-- Slide 1 -->
+<div class="min-w-full h-full relative">
+<img alt="Siora Hero" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgRCktB-cf4zexHE8anAnf28pZa_Yh5bRL5IhPwiMBzw-4tBW4-PMWM8DtNus6c7OOhb98hr8XsYJFagXsUIedYWifJ2BWS6x3aRfs1D4sfsdf_vWeFXWgBrZpFXGy6yTiM56Tgg2M2oJO126tc8ksrjVFEUdHKbUxlkJ7NDHrAPFM8K73XeAWMI2WfPfC5VRhKzEZK6yNVEUwn6lkY-wRRYbnctd0so3dHX4x4gpGTcGroM407V9JU8YVoMpQXZgJsXhBgmXF5Ht_"/>
+<div class="absolute inset-0 flex items-center justify-center text-center px-margin-mobile">
+<div class="max-w-3xl space-y-6">
+<span class="block font-label-lg text-label-lg text-champagne-gold uppercase tracking-[0.4em] animate-[fadeIn_1s_ease-out]">Welcome to Siora</span>
+<h1 class="font-display-lg text-pure-white text-5xl md:text-7xl leading-tight animate-[fadeIn_1.2s_ease-out_0.2s_both]">The Art of <br/><span class="italic">Fragrance</span></h1>
+<div class="pt-6 animate-[fadeIn_1.5s_ease-out_0.4s_both]">
+<a class="inline-block px-12 py-4 bg-champagne-gold text-pure-white font-label-lg uppercase tracking-widest hover:bg-white hover:text-onyx-black transition-all duration-300" href="#">Shop Now</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 2 Placeholder -->
+<div class="min-w-full h-full relative bg-surface-dim">
+<div class="absolute inset-0 flex items-center justify-center text-center">
+<div class="max-w-3xl space-y-6">
+<h2 class="font-display-lg text-onyx-black text-5xl md:text-7xl italic">Aura of Elegance</h2>
+<a class="inline-block px-12 py-4 bg-champagne-gold text-pure-white font-label-lg uppercase tracking-widest hover:bg-onyx-black transition-all" href="#">Shop Now</a>
+</div>
+</div>
+</div>
+<!-- Slide 3 Placeholder -->
+<div class="min-w-full h-full relative bg-ivory-cream">
+<div class="absolute inset-0 flex items-center justify-center text-center">
+<div class="max-w-3xl space-y-6">
+<h2 class="font-display-lg text-onyx-black text-5xl md:text-7xl">The Essence of Luxury</h2>
+<a class="inline-block px-12 py-4 bg-champagne-gold text-pure-white font-label-lg uppercase tracking-widest hover:bg-onyx-black transition-all" href="#">Shop Now</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<button class="absolute left-10 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-colors" onclick="moveSlide(-1)">
+<span class="material-symbols-outlined text-4xl">chevron_left</span>
+</button>
+<button class="absolute right-10 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-colors" onclick="moveSlide(1)">
+<span class="material-symbols-outlined text-4xl">chevron_right</span>
+</button>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
+<div class="w-3 h-3 rounded-full bg-champagne-gold cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-white/30 cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-white/30 cursor-pointer"></div>
+</div>
+</section>
+<!-- 2. FEATURED COLLECTIONS -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Men -->
+<div class="group relative aspect-[16/9] overflow-hidden rounded-sm">
+<img alt="For Men" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPD1deiA5qh5WMS7t7v6TypA98miwTtN95nTwA9bsxcI9ejUTZecjRlIMoi4z46Q0YORU9lSXpDrLpaF3a7BXmNqCnRcAykxxf4-3xWK32Q3-mmwYaDaO2zJY2IsvIzFHVdcGLaQoDIOXM4Pr3Zr5p3IYAAzvugAn4zaRIwfwaDnUdnUrNpJdd1v1IXU30J30QJwA33F6rSQR_IQngjk0hORg3zT32UVzZNngHnYraJcEeIMCXwH-RTvrnvySVgOZfLU7h6KfjdDG9"/>
+<div class="absolute inset-0 bg-onyx-black/40 group-hover:bg-onyx-black/50 transition-colors flex flex-col items-center justify-center text-center p-8">
+<h3 class="font-headline-lg text-pure-white mb-4 tracking-widest">FOR MEN</h3>
+<a class="px-8 py-3 border border-white text-white font-label-lg uppercase tracking-widest hover:bg-white hover:text-onyx-black transition-all" href="#">Shop Now</a>
+</div>
+</div>
+<!-- Women -->
+<div class="group relative aspect-[16/9] overflow-hidden rounded-sm">
+<img alt="For Women" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgAqRLNQ0eHIZrNORckn5acvMSyYk3d6LAy8mmFJtv7gmSrF4BA5jl7_fH-W2TYzFNQ_dWliaqe2vViOlKyeNP85kPQScwI7qIK56ORXqelBBYZVEVvt5BJ1GF2MG1YQMzTSoHQewlrJrnouNU0ZvNXivfaceqwNgvBMf-sebWijYI2JEWAWlmIYVfVb5Wp5Ro7BEjLstNOQw5vm1sAKTCi8kwTQo-AnAc0JJxaGDE-o3NnYis_lhEalThLlQh0XgGcBQ5alVHWwQt"/>
+<div class="absolute inset-0 bg-champagne-gold/20 group-hover:bg-champagne-gold/30 transition-colors flex flex-col items-center justify-center text-center p-8">
+<h3 class="font-headline-lg text-pure-white mb-4 tracking-widest">FOR WOMEN</h3>
+<a class="px-8 py-3 border border-white text-white font-label-lg uppercase tracking-widest hover:bg-white hover:text-onyx-black transition-all" href="#">Shop Now</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. NEW ARRIVALS -->
+<section class="bg-pure-white py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline-lg text-onyx-black">New Arrivals</h2>
+<a class="font-label-lg text-champagne-gold border-b border-champagne-gold pb-1 uppercase tracking-widest" href="#">View All</a>
+</div>
+<div class="flex overflow-x-auto gap-8 pb-8 no-scrollbar scroll-smooth">
+<!-- Product Card 1 -->
+<div class="min-w-[280px] flex-shrink-0 group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low mb-4 overflow-hidden">
+<span class="absolute top-4 left-4 bg-onyx-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-10">New</span>
+<img alt="Sauvage" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACqaok1bkzvQrfYd8r5TwsaPnTZwjrVM52SGMyBsBiN9icsNEKfg1gHHZR2mevLiY9oPEaSszyFIVbI2b-5YtO5e6GgBgB9BHY1pI0ZtNF08wQZVOwMYcezzFLwF0u0kaxHMTb0AYuPy9JkOJ1qlSl-HONH2iTtXMx7GErOV3n08-iZz-g77-7f5gAu7vGdHtTuQ60dGYz_3W3yrdYqEp6s1E3urgw2VTAHE8Unh5VF7CQe8AH-fPbpUZp8XewhoLwhFNqGy8FUOtc"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-onyx-black text-white font-label-lg translate-y-full group-hover:translate-y-0 transition-transform duration-300">ADD TO BAG</button>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Dior</p>
+<h4 class="font-headline-md text-xl mb-2">Sauvage Elixir</h4>
+<p class="font-label-lg text-onyx-black">$160.00</p>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] flex-shrink-0 group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low mb-4 overflow-hidden">
+<span class="absolute top-4 left-4 bg-onyx-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-10">New</span>
+<img alt="Chanel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeMz0iYIVqa-HAFBBmO9rq89BrS_li0dlUUSTVG9R-pFP9hWZd9om8qqHBjk6AY0fzDnGQtDLt0ndPbQoPwKABC4V6hgA7wjEOItYub5xB9dfhFvVSuplxBQl4zYfSHM_Ggy2JOZJ_eKqorHcGqhLS0niq-13XXd4G75iv5kZjMzA4mOm8DEEgArIdcm-zOfQXc57XDk3e6up8_Bi39x_vLBtrtBqJj1E70UQqN0Td-NdEVBONrICMae2EYH5ixUrDvzLb6epakxs4"/>
+<button class="absolute bottom-0 left-0 w-full py-4 bg-onyx-black text-white font-label-lg translate-y-full group-hover:translate-y-0 transition-transform duration-300">ADD TO BAG</button>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Chanel</p>
+<h4 class="font-headline-md text-xl mb-2">N°5 L'Eau</h4>
+<p class="font-label-lg text-onyx-black">$145.00</p>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[280px] flex-shrink-0 group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low mb-4 overflow-hidden">
+<span class="absolute top-4 left-4 bg-onyx-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-10">New</span>
+<img alt="YSL" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkPV0Ibi6A94p_kK2UKUdwccPPQ4CTXXIsDsItDeRnnAKKr1OchsADHvbYbjnFAGxTWNawJQoSBod79H4P-pwz2pIQSDTe9IygKfJ3f7qzEi__1fmc6hJe12gZmyz6XYQusatNtKxC0d4Rl09TOe0DuaCJjHXbjmRPZFa9Ws0QKwB5J8a47hXcy9Msy198mQ4Sq0Z2rkEw2o8VJoWu927LdvaFD4DNqiGSTGRf-X8oljzYZm8XkX-eymDpQjQXrVfTG9tyUgwY-QS2"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">YSL</p>
+<h4 class="font-headline-md text-xl mb-2">Libre Intense</h4>
+<p class="font-label-lg text-onyx-black">$130.00</p>
+</div>
+<!-- Card 4, 5, 6... (omitted for brevity, typically 6) -->
+<div class="min-w-[280px] flex-shrink-0 group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low mb-4 overflow-hidden">
+<span class="absolute top-4 left-4 bg-onyx-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-10">New</span>
+<img alt="Versace" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0IBeoo4Ag7g_1NIQa_2uNQgaj2Z7peHYbAZB2SGrt3lg9hTYa02N_2pwNW2vo2P8N4Z0DfmObMZbtncOKeiB57eVYqpQIBvB692wFxfmBa5QTnaljS5LhlaVQbYB6uTswX4rxUhEmuzfJytxQI3ezcBSxDuCxkwAoTT5OE6geeuVf04DfkpnTBIR7B9IN_AShGRjCgv4dfepIGFkKviNhj3NA1aS970l5kfHuwepeC11aKtqqI1zUne1OQ-SN6NBRdc7zdBM-gd-k"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Versace</p>
+<h4 class="font-headline-md text-xl mb-2">Eros Flame</h4>
+<p class="font-label-lg text-onyx-black">$110.00</p>
+</div>
+<div class="min-w-[280px] flex-shrink-0 group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low mb-4 overflow-hidden">
+<span class="absolute top-4 left-4 bg-onyx-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-10">New</span>
+<img alt="Gucci" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX9l07PwT0VSTOwELY-DDK875QAwFHHSenbzbhJNPy1S7akr6SV0kF-6jmj68iXQCgzlKZPZhP_ZqeZgX7Q2tjdYmDIBY9OR8VKSYNgFE0LbaMR6_WM-3zUYSxnZMVwePXOcWBRLFWeEcIkbtU6ESzXuKJK4X8eSt_qhjdkjbdmgMtXaaN8AyN3UCwWPR1V4FWcODi9g9C701vyLnXwvDEcUBdzVcHTMeeGqetKdt1xXfnvHKbxIqIN9e9KF-ZTp0n5rBA9MBvrJQ6"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Gucci</p>
+<h4 class="font-headline-md text-xl mb-2">Bloom Profumo</h4>
+<p class="font-label-lg text-onyx-black">$135.00</p>
+</div>
+<div class="min-w-[280px] flex-shrink-0 group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low mb-4 overflow-hidden">
+<span class="absolute top-4 left-4 bg-onyx-black text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider z-10">New</span>
+<img alt="Armani" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyc7DkYxxmQTTNXf4M9OULsb5y-Wm81JuSyvzT5VyIJ9NxMK5a1Tz0Et79wuuaC8IT7V7n5tB-Di3kxZu6mTA4RJac2TSG0LpNxINXW7GSnKqNkGHW9Pvvri523CeE2YdnrzdHvUKdd1d-LMk6f2PmTqb7c5KEXYbp_vbO7HdTzr4KV5Sp4FJ2Pypr_1WSlWCM820WKblSC6SfKYndK3xF3SHxM4KdSIWPbuzALUC9DrPt-6DprtsSclkZOsZDAxDrmffjHSfFISkd"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Armani</p>
+<h4 class="font-headline-md text-xl mb-2">Acqua di Gio Profondo</h4>
+<p class="font-label-lg text-onyx-black">$125.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. BEST SELLERS -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-onyx-black">Top Selling</h2>
+<p class="font-body-md text-on-surface-variant mt-2">The perfumes everyone is talking about.</p>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-8">
+<!-- Bestseller 1 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container mb-4 overflow-hidden">
+<div class="absolute top-0 right-4 bg-champagne-gold text-white text-[10px] font-bold px-2 py-4 [clip-path:polygon(0_0,100%_0,100%_100%,50%_85%,0_100%)] z-10">BESTSELLER</div>
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARhNrsbpZ_OiYIlwsLeDubYpAph8-iCIv5Yab0csvKT-kiSdipX1UyjxjJ7GiVf770CGKxK09J3GNd_WKtmAqYZago_Qmk7XvAE59BZ6iIVLMOyiqAwUGhM_m9bpkaYABJ4u9780S8c_DcS9RLszBdvr4tL76bDQAhPgmGk-y9PgmiOLZL72DH8WoNB6r7w0MdHcZCJ7yfLnKssWGRrmhqBBAk7zzsOJGAmg6mBkGB67tIPgkLHyB25NF59wZbbFwuImRELSc2F9zo"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Tom Ford</p>
+<h4 class="font-headline-md text-lg mb-2">Oud Wood</h4>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-onyx-black">$240.00</span>
+<span class="font-label-sm text-outline line-through">$280.00</span>
+</div>
+</div>
+<!-- Bestseller 2, 3, 4, 5, 6... -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container mb-4 overflow-hidden">
+<div class="absolute top-0 right-4 bg-champagne-gold text-white text-[10px] font-bold px-2 py-4 [clip-path:polygon(0_0,100%_0,100%_100%,50%_85%,0_100%)] z-10">BESTSELLER</div>
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYhGNWADfGQoW3uzqYG23zS5vAvXQOCsu3RcCuRBh7EBhrENDk5e8rF8M0-500i0rzEXZB31j8lvwCQ02qdX54AQjvXVZlsjxtbaFLtF9O_qtBSH5QUUD907PlJHQebn-xLqoygJ6mAGccbyn0eeOx_nzwdKcCXZt_62eu28HyfoCLSU9XjRwqnUCfHJf18VlcAniRrxb5lsTCn6ggeb8aVGviUKe2tYsxjE6GBdeL7liAcLyBQScp5_Ss4aSCZoawRf9QoKZyTLf0"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Parfums de Marly</p>
+<h4 class="font-headline-md text-lg mb-2">Delina Exclusif</h4>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-onyx-black">$320.00</span>
+<span class="font-label-sm text-outline line-through">$350.00</span>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container mb-4 overflow-hidden">
+<div class="absolute top-0 right-4 bg-champagne-gold text-white text-[10px] font-bold px-2 py-4 [clip-path:polygon(0_0,100%_0,100%_100%,50%_85%,0_100%)] z-10">BESTSELLER</div>
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPRaakXRtlmgbWnNDxJ5Z3c18mHiXb905d_8J9hoULhZBxu__0N715mzLwSlA57DNTJApMjhpR255bAbmFToQ3p2RgvWMA9imSY0acO8lpOmY-nma4LnxMULvcOIKFdL7naTVZFyp1nvnWrlPmaGHlhxBIqgMqfqG1xIf8mj1an-y3qZ97dvTuIqmRwG4bMfsmFZKiVCXYnMC3YTCEHYLF83y25xUyPa2S9L2yc6oXzYwRDnCGK5MceBEybRrkvDmjmP9GQAEibgx"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Byredo</p>
+<h4 class="font-headline-md text-lg mb-2">Gypsy Water</h4>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-onyx-black">$195.00</span>
+<span class="font-label-sm text-outline line-through">$220.00</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container mb-4 overflow-hidden">
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGd0rpwofN4UvR3AK3Poo9PfHdzRorvCz6O17pctdybKeKCNt6OUp_KQO_Fbkj6SQupqQ_yWRiDXuxWBDJeFqkCG30yRNT921x4V348kBkWIs8I9vIuBtR2PdutJKR2t-oAGsVPlAqfaazDHGNvk9EddVDRksV1AFK3yxNExTXpA5aQBe0qOXkIf8LGoJU3y78EjuyRgucR0HYJUEfgrodEce5BaRgAb5U_kCd4OQsttGeGvXkRNQ95HRu6gh-0PRWeYaeTiKQdU5M"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Creed</p>
+<h4 class="font-headline-md text-lg mb-2">Aventus</h4>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-onyx-black">$425.00</span>
+<span class="font-label-sm text-outline line-through">$490.00</span>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container mb-4 overflow-hidden">
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuaxEu7kU1YZfg3qX3MCM0W3Wk3sbk7J5G3U9bMcoBtXEZi7lg3LJwLmjr7CjnjAvxjYz0e_gLQ2F0gmrqW9lQRvOLAYXGT8BwwJJqRMQPK0DK_pq2c9GJzoUCglbUIBV9dzRjOxyTr07ZoQ5_5QmUEd9p_BVXaIw-GnUHJyd_9M6WhVWCAJpjiFdwIg2WagZ7w6gm9MBiEtVrSOx3Vn5VZM9OtRSHX-kAnpexh3kxp0XSuuMLJg_WwCLooVlv52uVhVPUQGoPnWCG"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Maison Francis Kurkdjian</p>
+<h4 class="font-headline-md text-lg mb-2">Baccarat Rouge 540</h4>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-onyx-black">$325.00</span>
+<span class="font-label-sm text-outline line-through">$350.00</span>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-[4/5] bg-surface-container mb-4 overflow-hidden">
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD0qMoQHxYbXzQqBkPCxGxl3UG-x3x30F6ZlRiS7QFeXmMLMVLBvBYWHBBIkiVqC5dSXjdjZTZmPAv3whxLah9LKH8wPj15BGbSG8pY6prQzseT_M0eqg4AKN9L_t8hbFEA1hKhSvHLCYJgWHbUQWTzF5RZKdBgAt8CgjTERqtb-M-cLzcF7Y9KC6CX3BTeipmCch20RDX0ISoedSTtljAtr63Jeh52b5b6k02kA57dh2tw1M-ksDzmkaITDnKqij71Dl_qU7keVj7"/>
+</div>
+<p class="font-label-sm text-outline uppercase tracking-wider mb-1">Jo Malone</p>
+<h4 class="font-headline-md text-lg mb-2">Wood Sage &amp; Sea Salt</h4>
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-onyx-black">$155.00</span>
+<span class="font-label-sm text-outline line-through">$180.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. FEATURED BRANDS -->
+<section class="py-section-gap bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<h2 class="font-headline-lg text-onyx-black mb-12">Featured Brands</h2>
+<div class="flex flex-wrap justify-center gap-12 mb-12">
+<!-- Brand Circle -->
+<div class="group flex flex-col items-center gap-4 cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-pure-white shadow-sm flex items-center justify-center p-6 border border-outline-variant/10 group-hover:border-champagne-gold transition-colors">
+<span class="font-headline-md text-lg opacity-40 group-hover:opacity-100 transition-opacity">DIOR</span>
+</div>
+</div>
+<div class="group flex flex-col items-center gap-4 cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-pure-white shadow-sm flex items-center justify-center p-6 border border-outline-variant/10 group-hover:border-champagne-gold transition-colors">
+<span class="font-headline-md text-lg opacity-40 group-hover:opacity-100 transition-opacity">CHANEL</span>
+</div>
+</div>
+<div class="group flex flex-col items-center gap-4 cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-pure-white shadow-sm flex items-center justify-center p-6 border border-outline-variant/10 group-hover:border-champagne-gold transition-colors">
+<span class="font-headline-md text-lg opacity-40 group-hover:opacity-100 transition-opacity">VERSACE</span>
+</div>
+</div>
+<div class="group flex flex-col items-center gap-4 cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-pure-white shadow-sm flex items-center justify-center p-6 border border-outline-variant/10 group-hover:border-champagne-gold transition-colors">
+<span class="font-headline-md text-lg opacity-40 group-hover:opacity-100 transition-opacity">ARMANI</span>
+</div>
+</div>
+<div class="group flex flex-col items-center gap-4 cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-pure-white shadow-sm flex items-center justify-center p-6 border border-outline-variant/10 group-hover:border-champagne-gold transition-colors">
+<span class="font-headline-md text-lg opacity-40 group-hover:opacity-100 transition-opacity">GUCCI</span>
+</div>
+</div>
+<div class="group flex flex-col items-center gap-4 cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-pure-white shadow-sm flex items-center justify-center p-6 border border-outline-variant/10 group-hover:border-champagne-gold transition-colors">
+<span class="font-headline-md text-lg opacity-40 group-hover:opacity-100 transition-opacity">DAVIDOFF</span>
+</div>
+</div>
+</div>
+<a class="font-label-lg text-onyx-black hover:text-champagne-gold transition-colors border-b border-onyx-black uppercase tracking-widest pb-1" href="#">View All Brands</a>
+</div>
+</section>
+</main>
+<!-- 6. FOOTER -->
+<footer class="bg-ivory-cream border-t border-outline-variant w-full pt-16 pb-8">
+<div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-4 gap-12 mb-16">
+<!-- Col 1 -->
+<div class="space-y-6">
+<img alt="SIORA" class="h-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnUEmq5KYQT21o0fJyW8DR2qWqRHM-f8Ing8GkeM8jwXHnDCQFRU9MFPU0f0oOtcbbvvuqSORuRB7LD1ou51jUy2Z1ReDmbNRrVSRp0NamwRCxFvaZIz-r0PGlaU8qA536OguWaDDnY-HfckGh6Bwb4E6AZAXo9yA_UwDGsxnm6LOFa6MkjCG6AY-q-xYNmff1rQgxGwLNtT1EV48B2CC3gHXXdKoB2X2QHccF6iObSRB-MxrvPecjbdMAtHN6ewn7MiK8xfa5Diqg"/>
+<p class="font-body-md text-on-surface-variant leading-relaxed">Siora brings you the world's most exquisite fragrances. Discover your signature scent in our curated collection.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-champagne-gold hover:text-white hover:border-champagne-gold transition-all" href="#">
+<span class="material-symbols-outlined text-xl">facebook</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-champagne-gold hover:text-white hover:border-champagne-gold transition-all" href="#">
+<span class="material-symbols-outlined text-xl">camera_alt</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-champagne-gold hover:text-white hover:border-champagne-gold transition-all" href="#">
+<span class="material-symbols-outlined text-xl">music_note</span>
+</a>
+</div>
+</div>
+<!-- Col 2 -->
+<div class="space-y-6">
+<h4 class="font-label-lg uppercase tracking-widest text-onyx-black">Customer Care</h4>
+<ul class="space-y-3 font-body-md text-on-surface-variant">
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Delivery Information</a></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Returns &amp; Refunds</a></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">FAQs</a></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Track Order</a></li>
+</ul>
+</div>
+<!-- Col 3 -->
+<div class="space-y-6">
+<h4 class="font-label-lg uppercase tracking-widest text-onyx-black">Company</h4>
+<ul class="space-y-3 font-body-md text-on-surface-variant">
+<li><a class="hover:text-champagne-gold transition-colors" href="#">About Siora</a></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-champagne-gold transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<!-- Col 4 -->
+<div class="space-y-6">
+<h4 class="font-label-lg uppercase tracking-widest text-onyx-black">Contact &amp; Newsletter</h4>
+<div class="space-y-2 font-body-md text-on-surface-variant">
+<p>+1 (555) 0123 4567</p>
+<p>concierge@siora.com</p>
+<p>Mon - Sun: 9:00 - 20:00</p>
+</div>
+<div class="relative mt-4">
+<input class="w-full bg-pure-white border-outline-variant py-3 pl-4 pr-12 text-sm focus:ring-1 focus:ring-champagne-gold focus:border-champagne-gold" placeholder="Email Address" type="email"/>
+<button class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 bg-champagne-gold text-white flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="max-w-container-max mx-auto px-margin-desktop pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-label-sm text-outline">© 2024 SIORA Perfumerie. All Rights Reserved.</div>
+<div class="flex items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all cursor-default">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="material-symbols-outlined">account_balance</span>
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+</footer>
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<script>
+    let currentSlide = 0;
+    const slider = document.getElementById('hero-slider');
+    const totalSlides = 3;
+
+    function moveSlide(direction) {
+        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    // Auto rotate
+    setInterval(() => moveSlide(1), 8000);
+
+    // Scroll header effect
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('py-0');
+        } else {
+            header.classList.remove('py-0');
+        }
+    });
+</script>
+</body></html>

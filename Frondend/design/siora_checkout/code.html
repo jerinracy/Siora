@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | SIORA Perfumerie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ebc166",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#1c1c19",
+                        "tertiary-fixed": "#e5e2dd",
+                        "outline": "#747878",
+                        "inverse-surface": "#303031",
+                        "background": "#fbf9f9",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "surface-bright": "#fbf9f9",
+                        "primary-container": "#1c1b1b",
+                        "on-surface-variant": "#444748",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-container": "#efeded",
+                        "secondary": "#795902",
+                        "ivory-cream": "#FAF7F2",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fdd275",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1c",
+                        "inverse-on-surface": "#f2f0f0",
+                        "muted-gold": "#E2D1A8",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-highest": "#e3e2e2",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed": "#261a00",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "primary": "#000000",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-variant": "#e3e2e2",
+                        "surface": "#fbf9f9",
+                        "on-primary-container": "#858383",
+                        "onyx-black": "#111111",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#1c1c19",
+                        "on-surface": "#1b1c1c",
+                        "secondary-fixed": "#ffdf9e",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-container": "#775800",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary-container": "#858480",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#474646",
+                        "champagne-gold": "#C9A24B",
+                        "pure-white": "#FFFFFF",
+                        "on-primary-fixed": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "stack-lg": "24px",
+                        "margin-mobile": "20px",
+                        "gutter": "32px",
+                        "stack-sm": "8px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #C9A24B;
+            border-radius: 50%;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #C9A24B !important;
+            ring: 0 !important;
+        }
+    </style>
+</head>
+<body class="bg-ivory-cream text-onyx-black font-body-md antialiased">
+<!-- Top Navigation Bar (Shared Component Logic) -->
+<header class="fixed top-0 w-full z-50 bg-pure-white border-b border-outline-variant/30 shadow-sm">
+<div class="flex flex-col w-full max-w-container-max mx-auto px-margin-desktop py-4">
+<div class="flex justify-between items-center">
+<a class="font-headline-lg text-headline-lg tracking-widest text-onyx-black uppercase" href="#">SIORA</a>
+<!-- Desktop Navigation (Hidden on Checkout to reduce friction, but following logic for brand presence) -->
+<div class="hidden md:flex gap-gutter">
+<span class="font-label-lg text-label-lg text-on-surface-variant hover:text-champagne-gold transition-all duration-300 cursor-pointer">Siora Collection</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant hover:text-champagne-gold transition-all duration-300 cursor-pointer">Brands</span>
+</div>
+<div class="flex gap-stack-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-champagne-gold transition-colors duration-300" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-champagne-gold transition-colors duration-300" data-icon="shopping_bag">shopping_bag</span>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Progress Indicator -->
+<div class="w-full mb-12">
+<div class="flex justify-center items-center space-x-8 md:space-x-16">
+<div class="flex items-center space-x-2 opacity-50">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-lg text-label-lg uppercase tracking-wider">Cart</span>
+</div>
+<div class="h-[1px] w-8 md:w-16 bg-outline-variant"></div>
+<div class="relative step-active">
+<span class="font-label-lg text-label-lg text-champagne-gold uppercase tracking-wider font-bold">Information</span>
+</div>
+<div class="h-[1px] w-8 md:w-16 bg-outline-variant"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Shipping</span>
+</div>
+<div class="h-[1px] w-8 md:w-16 bg-outline-variant"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Payment</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Form Steps -->
+<div class="lg:col-span-7 space-y-12">
+<!-- Step 1: Contact Information -->
+<section class="bg-pure-white p-stack-lg md:p-10 shadow-sm border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md mb-8">Contact Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="flex flex-col space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Email Address</label>
+<input class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black focus:ring-1 focus:ring-champagne-gold transition-all" placeholder="example@siora.com" type="email"/>
+</div>
+<div class="flex flex-col space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Phone Number</label>
+<input class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black focus:ring-1 focus:ring-champagne-gold transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</section>
+<!-- Step 2: Shipping Address -->
+<section class="bg-pure-white p-stack-lg md:p-10 shadow-sm border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md mb-8">Shipping Address</h2>
+<div class="space-y-stack-lg">
+<div class="flex flex-col space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Full Name</label>
+<input class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black transition-all" placeholder="Enter your full legal name" type="text"/>
+</div>
+<div class="flex flex-col space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Street Address</label>
+<input class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black transition-all" placeholder="House number and street name" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="flex flex-col space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">City</label>
+<input class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black transition-all" placeholder="e.g. Paris" type="text"/>
+</div>
+<div class="flex flex-col space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Area / District</label>
+<select class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black transition-all appearance-none">
+<option>Select Area</option>
+<option>Manhattan</option>
+<option>Brooklyn</option>
+<option>Queens</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col space-y-2 w-full md:w-1/2">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Postal Code</label>
+<input class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black transition-all" placeholder="00000" type="text"/>
+</div>
+</div>
+</section>
+<!-- Step 3: Payment Method -->
+<section class="bg-pure-white p-stack-lg md:p-10 shadow-sm border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md mb-8">Payment Method</h2>
+<div class="space-y-4">
+<!-- Card Payment Option -->
+<label class="relative flex items-center p-6 border border-outline-variant/30 cursor-pointer hover:border-champagne-gold transition-colors group">
+<input class="w-4 h-4 text-champagne-gold border-outline-variant focus:ring-champagne-gold" name="payment" type="radio"/>
+<div class="ml-6 flex-1 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg uppercase">Card Payment</span>
+<span class="font-body-md text-sm text-on-surface-variant">Visa, Mastercard, Amex</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-champagne-gold" data-icon="credit_card">credit_card</span>
+</div>
+</div>
+</label>
+<!-- Mobile Banking Option -->
+<label class="relative flex items-center p-6 border border-outline-variant/30 cursor-pointer hover:border-champagne-gold transition-colors group">
+<input class="w-4 h-4 text-champagne-gold border-outline-variant focus:ring-champagne-gold" name="payment" type="radio"/>
+<div class="ml-6 flex-1 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg uppercase">Mobile Banking</span>
+<span class="font-body-md text-sm text-on-surface-variant">bKash, Nagad, Rocket</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-champagne-gold" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+</div>
+</label>
+<!-- Cash on Delivery -->
+<label class="relative flex items-center p-6 border border-outline-variant/30 cursor-pointer hover:border-champagne-gold transition-colors group">
+<input checked="" class="w-4 h-4 text-champagne-gold border-outline-variant focus:ring-champagne-gold" name="payment" type="radio"/>
+<div class="ml-6 flex-1 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg uppercase">Cash on Delivery</span>
+<span class="font-body-md text-sm text-on-surface-variant">Pay when your perfume arrives</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-champagne-gold" data-icon="local_shipping">local_shipping</span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Step 4: Order Notes -->
+<section class="bg-pure-white p-stack-lg md:p-10 shadow-sm border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md mb-8">Order Notes <span class="text-on-surface-variant text-sm font-normal">(Optional)</span></h2>
+<div class="flex flex-col space-y-2">
+<textarea class="bg-ivory-cream border-none py-4 px-4 font-body-md text-onyx-black transition-all resize-none" placeholder="Special instructions for delivery..." rows="4"></textarea>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Order Summary -->
+<aside class="lg:col-span-5 sticky top-32 space-y-8">
+<div class="bg-pure-white p-stack-lg md:p-8 shadow-sm border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md border-b border-outline-variant/20 pb-4 mb-6">Order Summary</h2>
+<!-- Collapsible List of Cart Items -->
+<div class="space-y-6 mb-8">
+<div class="flex gap-4">
+<div class="w-20 h-24 bg-ivory-cream flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up studio shot of a luxurious Aurelia perfume bottle featuring a heavy clear glass design with a minimalist gold cap, set against a soft creamy background with warm diffused lighting in a premium editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW9cLmWTNjhkTczV006MCsG3tABIklYKH2XsYVXE_6vTT8xmjjE6tb3tc0KfjmCVcAdD12ByZLCCr9n0_6XjvKAqaaHVBBFBhV9P5ZxRIVeeJBZb7S0lhx8RiV4-vmUcqsM8R6Qyla_ZHL7TcM4oLHzOi538EANRhNEEVles2-dQkcDG3LZbTqGAeshBhQPMGZwGP3bAZ9vTBjG5vzJ_DGyP9L2zw3DtXPwj4TzYQqycQ9FjlmNuNncrK2KlZGwJmc4Mtd5QRvnTeW"/>
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg uppercase">Aurelia Eau de Parfum</h4>
+<p class="text-sm text-on-surface-variant font-body-md">100ml / x1</p>
+<p class="font-body-md mt-1">$185.00</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-20 h-24 bg-ivory-cream flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Elegant product photography of a sleek dark obsidian glass perfume bottle named Nocturne, standing on a reflective marble surface with moody atmospheric shadows and a single warm spotlight highlighting the gold-embossed label." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeflGIL2pa1aRVYiBME951gqhNu3uPzBFHX4tqXuZJ3ttvN69H3oRWCMnLDZYQLfoEwbO4r4QxhvNRagYusY9cwLubXn7tzbb8CuJtpK5D0HC3W9tU6zQY_ZRWVvqwiouePcSWOwvoyOPSyxvQs7sQtGQBfeOsS2fKfih1IZUYXFWS8lqoGCb9mcbyqQcfOIga-uKlQM7c4uUso-a_UUWPQEQzO0ONAe1pfzndzC6Vsp-NUKRGuIBvpTTTDgQz1zKFfBZTzxJKl_XL"/>
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg uppercase">Nocturne Oud &amp; Night</h4>
+<p class="text-sm text-on-surface-variant font-body-md">50ml / x1</p>
+<p class="font-body-md mt-1">$210.00</p>
+</div>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="flex gap-2 mb-8">
+<input class="flex-1 bg-ivory-cream border-none py-3 px-4 font-body-md text-sm text-onyx-black transition-all" placeholder="Promo Code" type="text"/>
+<button class="bg-onyx-black text-pure-white px-6 py-3 font-label-lg text-label-lg uppercase tracking-widest hover:bg-champagne-gold transition-all">Apply</button>
+</div>
+<!-- Financial Breakdown -->
+<div class="space-y-3 border-t border-outline-variant/20 pt-6 mb-8">
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span>$395.00</span>
+</div>
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Shipping</span>
+<span class="text-secondary font-medium">Free</span>
+</div>
+<div class="flex justify-between font-headline-md text-onyx-black pt-2">
+<span>Total</span>
+<span>$395.00</span>
+</div>
+</div>
+<!-- Place Order Button -->
+<button class="w-full bg-champagne-gold text-pure-white py-5 font-label-lg text-label-lg uppercase tracking-[0.2em] shadow-lg hover:bg-onyx-black transition-all duration-300 transform hover:scale-[1.01]">
+                        Place Order
+                    </button>
+<!-- Trust Badges -->
+<div class="grid grid-cols-3 gap-2 mt-8 pt-6 border-t border-outline-variant/20">
+<div class="flex flex-col items-center text-center space-y-1">
+<span class="material-symbols-outlined text-champagne-gold text-lg" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] font-label-sm uppercase leading-tight">Secure<br/>Checkout</span>
+</div>
+<div class="flex flex-col items-center text-center space-y-1">
+<span class="material-symbols-outlined text-champagne-gold text-lg" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-label-sm uppercase leading-tight">Authentic<br/>Products</span>
+</div>
+<div class="flex flex-col items-center text-center space-y-1">
+<span class="material-symbols-outlined text-champagne-gold text-lg" data-icon="sync">sync</span>
+<span class="text-[10px] font-label-sm uppercase leading-tight">Easy<br/>Returns</span>
+</div>
+</div>
+</div>
+<!-- Auxiliary Support Note -->
+<div class="text-center">
+<p class="text-on-surface-variant text-sm font-body-md">Need help? Contact our Concierge at <br/> <a class="text-onyx-black underline underline-offset-4 font-medium" href="mailto:support@siora.com">support@siora.com</a></p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-stack-lg bg-ivory-cream border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-stack-md md:mb-0">
+<span class="font-headline-md text-headline-md text-onyx-black">SIORA</span>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-lg mb-stack-md md:mb-0">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold underline-offset-4 hover:underline" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold underline-offset-4 hover:underline" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold underline-offset-4 hover:underline" href="#">Shipping &amp; Returns</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold underline-offset-4 hover:underline" href="#">Contact Us</a>
+</div>
+<div>
+<p class="font-body-md text-label-sm text-on-surface-variant">© 2024 SIORA Perfumerie. All Rights Reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for input highlighting
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label')?.classList.add('text-champagne-gold');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label')?.classList.remove('text-champagne-gold');
+            });
+        });
+
+        // Toggle payment selection border
+        const paymentRadios = document.querySelectorAll('input[name="payment"]');
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                document.querySelectorAll('input[name="payment"]').forEach(r => {
+                    r.closest('label').classList.remove('border-champagne-gold', 'bg-pure-white');
+                    r.closest('label').classList.add('border-outline-variant/30');
+                });
+                if (radio.checked) {
+                    radio.closest('label').classList.remove('border-outline-variant/30');
+                    radio.closest('label').classList.add('border-champagne-gold', 'bg-surface-container-lowest');
+                }
+            });
+        });
+
+        // Initialize first checked payment
+        document.querySelector('input[name="payment"]:checked')?.dispatchEvent(new Event('change'));
+    </script>
+</body></html>

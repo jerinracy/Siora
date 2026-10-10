@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Siora - Luxury Perfumerie Login</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1c1c19",
+                        "background": "#fbf9f9",
+                        "surface-container-high": "#e9e8e7",
+                        "primary-container": "#1c1b1b",
+                        "outline": "#747878",
+                        "surface-variant": "#e3e2e2",
+                        "surface": "#fbf9f9",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "on-background": "#1b1c1c",
+                        "on-surface": "#1b1c1c",
+                        "error-container": "#ffdad6",
+                        "primary": "#000000",
+                        "champagne-gold": "#C9A24B",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c7",
+                        "inverse-primary": "#c8c6c5",
+                        "tertiary-container": "#1c1c19",
+                        "surface-container": "#efeded",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-secondary-fixed": "#261a00",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "surface-dim": "#dbdad9",
+                        "secondary-fixed": "#ffdf9e",
+                        "surface-bright": "#fbf9f9",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "primary-fixed": "#e5e2e1",
+                        "surface-container-highest": "#e3e2e2",
+                        "pure-white": "#FFFFFF",
+                        "secondary": "#795902",
+                        "on-surface-variant": "#444748",
+                        "secondary-fixed-dim": "#ebc166",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#775800",
+                        "on-secondary": "#ffffff",
+                        "onyx-black": "#111111",
+                        "surface-tint": "#5f5e5e",
+                        "secondary-container": "#fdd275",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#000000",
+                        "muted-gold": "#E2D1A8",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#858480",
+                        "inverse-surface": "#303031",
+                        "on-primary": "#ffffff",
+                        "ivory-cream": "#FAF7F2",
+                        "tertiary-fixed": "#e5e2dd",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#c8c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "container-max": "1280px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "stack-lg": "24px",
+                        "gutter": "32px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .form-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .floating-label-group:focus-within label,
+        .floating-label-group input:not(:placeholder-shown) + label {
+            transform: translateY(-24px) scale(0.85);
+            color: #C9A24B;
+        }
+        .luxury-gradient {
+            background: linear-gradient(180deg, rgba(17, 17, 17, 0.4) 0%, rgba(17, 17, 17, 0.1) 50%, rgba(17, 17, 17, 0.6) 100%);
+        }
+    </style>
+</head>
+<body class="bg-ivory-cream font-body-md text-on-background min-h-screen overflow-x-hidden">
+<main class="flex flex-col md:flex-row min-h-screen w-full">
+<!-- Left Half: Visual Storytelling -->
+<section class="relative w-full md:w-1/2 h-64 md:h-screen overflow-hidden group">
+<div class="absolute inset-0 w-full h-full">
+<img class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-1000" data-alt="An ethereal and atmospheric lifestyle photograph of a luxury gold-capped perfume bottle resting on a silk cloth with soft candlelight in the background. The scene is illuminated by warm, golden-hour sunlight filtering through a grand arched window, creating long shadows and highlighting the intricate textures of the glass and liquid. The aesthetic is sophisticated and minimalist, using a palette of champagne gold, ivory cream, and deep onyx shadows to convey quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Gc6eBGk6YVtHOez7_X6pZK38AvUvxCTGC9hbv3QJQA1F_6lubuAYkHd4doBYj9paKcx_JBbikLKn5N5ugTdbTT011juNY2ZkGm5BXduXjqFlaT3w-rRTgcMf9OqNwtPTVUKswwlPg4mKu7pLSR-_76o4GqP7pbjWsGMRGY0DfaoVOOIJiy0wT3qGsKbv0yu35KNa52tUPumGRHAT2i78b6jAujkFI0TeoUr2P0JhkiJhKIw2CZqEUpjoE8PhYx7WWKr_RqZy0KWq"/>
+<div class="absolute inset-0 luxury-gradient"></div>
+</div>
+<div class="relative h-full flex flex-col justify-end p-margin-mobile md:p-margin-desktop z-10">
+<div class="mb-4 animate-fade-in">
+<p class="text-pure-white/80 font-label-lg tracking-[0.2em] uppercase mb-stack-sm">The Art of Olfactory Excellence</p>
+<h1 class="text-pure-white font-display-lg text-headline-lg-mobile md:text-display-lg leading-tight">SIORA</h1>
+</div>
+<div class="w-16 h-px bg-champagne-gold/50 mb-stack-lg"></div>
+</div>
+</section>
+<!-- Right Half: Authentification Interface -->
+<section class="w-full md:w-1/2 bg-ivory-cream flex items-center justify-center p-margin-mobile md:p-margin-desktop relative">
+<!-- Close/Home Action -->
+<a class="absolute top-8 right-8 text-onyx-black hover:text-champagne-gold transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-2xl">close</span>
+</a>
+<div class="w-full max-w-[480px] bg-pure-white rounded-lg shadow-[0_4px_40px_rgba(17,17,17,0.03)] p-8 md:p-12 animate-fade-in-up">
+<!-- Brand Header -->
+<div class="flex flex-col items-center mb-10">
+<img alt="Siora Logo" class="h-12 w-auto mb-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALLGuwTwnYCo-1HjPPZ_JobHe-qa-zrG511BgSucB70MrJ3pld91m72dnpl5ChSDG0QfhHcLArRLdSHL0o_MftoxwYeJpij3XgrEnfmc0GC1NLVcgQdMolUyB50QH_jFHztpVD7j6lso6PDrcNImbxWkWewssQ_xL5BEdeYpEelFs5Xk5i8p3sAQwbd8YA8JRBrR9L4Py0uAnkvGoNISxufA2AHOMJcyVty-1SMSRB2j6z3dRm1GcSvqQsTO7BjSP4Vh5eMo5XVwEX"/>
+<h2 class="font-headline-md text-headline-md text-onyx-black tracking-tight">Welcome to Siora</h2>
+<p class="font-body-md text-on-surface-variant mt-2">Enter your world of fragrance</p>
+</div>
+<!-- Tab Toggle -->
+<div class="flex border-b border-outline-variant/30 mb-10 overflow-hidden relative">
+<button class="flex-1 pb-4 font-label-lg uppercase tracking-widest text-onyx-black relative z-10 transition-colors duration-300" id="loginTab" onclick="toggleForm('login')">
+                        Login
+                    </button>
+<button class="flex-1 pb-4 font-label-lg uppercase tracking-widest text-on-surface-variant relative z-10 transition-colors duration-300" id="signupTab" onclick="toggleForm('signup')">
+                        Sign Up
+                    </button>
+<!-- Active Indicator -->
+<div class="absolute bottom-0 left-0 w-1/2 h-0.5 bg-champagne-gold transition-all duration-300 ease-out" id="tabIndicator"></div>
+</div>
+<!-- Login View -->
+<div class="form-transition opacity-100 block" id="loginForm">
+<form class="space-y-8" onsubmit="event.preventDefault()">
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all" id="loginEmail" placeholder=" " type="email"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="loginEmail">Email Address</label>
+</div>
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all pr-10" id="loginPassword" placeholder=" " type="password"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="loginPassword">Password</label>
+<button class="absolute right-0 top-2 text-on-surface-variant hover:text-champagne-gold transition-colors" onclick="togglePassword('loginPassword')" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+<div class="flex justify-end">
+<a class="font-label-sm text-on-surface-variant hover:text-champagne-gold transition-colors" href="#">Forgot Password?</a>
+</div>
+<button class="w-full bg-onyx-black hover:bg-primary-container text-pure-white font-label-lg uppercase tracking-widest py-4 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 transform active:scale-[0.98]">
+                            Login
+                        </button>
+</form>
+<div class="relative flex items-center justify-center my-10">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<span class="relative px-4 bg-pure-white text-on-surface-variant font-label-sm uppercase tracking-tighter">or continue with</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center py-3 border border-outline-variant hover:border-champagne-gold rounded-lg transition-all duration-300 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-champagne-gold transition-colors">google</span>
+</button>
+<button class="flex items-center justify-center py-3 border border-outline-variant hover:border-champagne-gold rounded-lg transition-all duration-300 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-champagne-gold transition-colors">qr_code_2</span>
+</button>
+</div>
+<p class="text-center mt-10 font-body-md text-on-surface-variant">
+                        Don't have an account? 
+                        <button class="text-champagne-gold font-semibold hover:underline underline-offset-4 decoration-1" onclick="toggleForm('signup')">Sign Up</button>
+</p>
+</div>
+<!-- Sign Up View -->
+<div class="form-transition opacity-0 hidden" id="signupForm">
+<form class="space-y-6" onsubmit="event.preventDefault()">
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all" id="signupName" placeholder=" " type="text"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="signupName">Full Name</label>
+</div>
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all" id="signupEmail" placeholder=" " type="email"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="signupEmail">Email Address</label>
+</div>
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all" id="signupPhone" placeholder=" " type="tel"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="signupPhone">Phone Number</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all" id="signupPassword" placeholder=" " type="password"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="signupPassword">Password</label>
+</div>
+<div class="relative floating-label-group">
+<input class="block w-full px-0 py-2 bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-champagne-gold text-body-md transition-all" id="signupConfirm" placeholder=" " type="password"/>
+<label class="absolute left-0 top-2 font-body-md text-on-surface-variant pointer-events-none transition-all duration-300 origin-left" for="signupConfirm">Confirm</label>
+</div>
+</div>
+<div class="flex items-start space-x-3 mt-4">
+<input class="mt-1 rounded-[2px] border-outline-variant text-champagne-gold focus:ring-champagne-gold cursor-pointer transition-colors" id="terms" type="checkbox"/>
+<label class="font-label-sm text-on-surface-variant leading-tight" for="terms">
+                                I agree to the <a class="text-onyx-black hover:text-champagne-gold underline decoration-outline-variant/50 transition-colors" href="#">Terms of Service</a> and <a class="text-onyx-black hover:text-champagne-gold underline decoration-outline-variant/50 transition-colors" href="#">Privacy Policy</a>.
+                            </label>
+</div>
+<button class="w-full bg-champagne-gold hover:bg-secondary-container text-pure-white font-label-lg uppercase tracking-widest py-4 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 transform active:scale-[0.98] mt-4">
+                            Create Account
+                        </button>
+</form>
+<p class="text-center mt-10 font-body-md text-on-surface-variant">
+                        Already have an account? 
+                        <button class="text-champagne-gold font-semibold hover:underline underline-offset-4 decoration-1" onclick="toggleForm('login')">Login</button>
+</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Micro-interactions Script -->
+<script>
+        function toggleForm(type) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const indicator = document.getElementById('tabIndicator');
+            const loginTab = document.getElementById('loginTab');
+            const signupTab = document.getElementById('signupTab');
+
+            if (type === 'login') {
+                // Fade effect
+                loginForm.classList.remove('hidden');
+                setTimeout(() => loginForm.classList.add('opacity-100', 'block'), 10);
+                signupForm.classList.add('opacity-0');
+                setTimeout(() => signupForm.classList.add('hidden'), 400);
+
+                // Tab UI
+                indicator.style.left = '0';
+                loginTab.classList.add('text-onyx-black');
+                loginTab.classList.remove('text-on-surface-variant');
+                signupTab.classList.add('text-on-surface-variant');
+                signupTab.classList.remove('text-onyx-black');
+            } else {
+                // Fade effect
+                signupForm.classList.remove('hidden');
+                setTimeout(() => signupForm.classList.add('opacity-100', 'block'), 10);
+                loginForm.classList.add('opacity-0');
+                setTimeout(() => loginForm.classList.add('hidden'), 400);
+
+                // Tab UI
+                indicator.style.left = '50%';
+                signupTab.classList.add('text-onyx-black');
+                signupTab.classList.remove('text-on-surface-variant');
+                loginTab.classList.add('text-on-surface-variant');
+                loginTab.classList.remove('text-onyx-black');
+            }
+        }
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const icon = event.currentTarget.querySelector('.material-symbols-outlined');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        // Entrance Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-fade-in-up');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

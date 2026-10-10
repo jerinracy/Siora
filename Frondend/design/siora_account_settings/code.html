@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIORA | User Account Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "tertiary-container": "#1c1c19",
+                        "surface-tint": "#5f5e5e",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#775800",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-dim": "#dbdad9",
+                        "primary-container": "#1c1b1b",
+                        "secondary-container": "#fdd275",
+                        "onyx-black": "#111111",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ebc166",
+                        "tertiary": "#000000",
+                        "on-primary-container": "#858383",
+                        "on-primary-fixed": "#1c1b1b",
+                        "secondary": "#795902",
+                        "surface-container-low": "#f5f3f3",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary-container": "#858480",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary-fixed": "#1c1c19",
+                        "surface": "#fbf9f9",
+                        "on-surface": "#1b1c1c",
+                        "ivory-cream": "#FAF7F2",
+                        "on-background": "#1b1c1c",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e5e2dd",
+                        "on-secondary-fixed": "#261a00",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-container-highest": "#e3e2e2",
+                        "pure-white": "#FFFFFF",
+                        "surface-container": "#efeded",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-surface": "#303031",
+                        "background": "#fbf9f9",
+                        "on-primary": "#ffffff",
+                        "muted-gold": "#E2D1A8",
+                        "outline": "#747878",
+                        "champagne-gold": "#C9A24B",
+                        "surface-variant": "#e3e2e2",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-bright": "#fbf9f9",
+                        "secondary-fixed": "#ffdf9e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "stack-md": "16px",
+                        "gutter": "32px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "section-gap": "120px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #FAF7F2; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        input:focus { outline: none; border-color: #C9A24B ! from-champagne-gold; }
+        .active-nav-link { border-left: 3px solid #C9A24B; color: #111111; font-weight: 600; }
+        .transition-soft { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-pure-white shadow-sm">
+<div class="flex flex-col w-full max-w-container-max mx-auto px-margin-desktop py-4 md:flex-row items-center justify-between">
+<div class="font-headline-lg text-headline-lg tracking-widest text-onyx-black uppercase mb-4 md:mb-0">SIORA</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">Siora Collection</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">New Arrival</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-onyx-black transition-colors duration-300" href="#">Brands</a>
+</div>
+<div class="flex items-center space-x-6">
+<span class="material-symbols-outlined text-onyx-black cursor-pointer hover:text-champagne-gold transition-colors">favorite</span>
+<span class="material-symbols-outlined text-onyx-black cursor-pointer hover:text-champagne-gold transition-colors">person</span>
+<div class="relative">
+<span class="material-symbols-outlined text-onyx-black cursor-pointer hover:text-champagne-gold transition-colors">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-champagne-gold text-pure-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">2</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Breadcrumbs -->
+<nav class="mb-12 flex items-center space-x-2 text-on-surface-variant font-label-sm uppercase tracking-widest">
+<a class="hover:text-champagne-gold transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-champagne-gold transition-colors" href="#">My Account</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-onyx-black font-semibold">Settings</span>
+</nav>
+<div class="flex flex-col md:grid md:grid-cols-12 gap-gutter">
+<!-- Sidebar (Desktop Navigation) -->
+<aside class="md:col-span-3 space-y-2 hidden md:block">
+<div class="bg-pure-white p-stack-lg rounded-lg shadow-sm">
+<h2 class="font-headline-md text-headline-md mb-8 text-onyx-black">Account</h2>
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center space-x-4 p-3 hover:bg-ivory-cream rounded transition-soft text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-lg uppercase">Profile</span>
+</a>
+<a class="flex items-center space-x-4 p-3 hover:bg-ivory-cream rounded transition-soft text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-lg uppercase">Orders</span>
+</a>
+<a class="flex items-center space-x-4 p-3 hover:bg-ivory-cream rounded transition-soft text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-lg uppercase">Wishlist</span>
+</a>
+<a class="flex items-center space-x-4 p-3 hover:bg-ivory-cream rounded transition-soft text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-lg uppercase">Addresses</span>
+</a>
+<a class="flex items-center space-x-4 p-3 bg-ivory-cream active-nav-link rounded transition-soft text-onyx-black" href="#">
+<span class="material-symbols-outlined text-champagne-gold" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-lg uppercase">Settings</span>
+</a>
+<div class="pt-4 mt-4 border-t border-outline-variant/30">
+<a class="flex items-center space-x-4 p-3 hover:bg-error-container/10 text-error rounded transition-soft" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-lg uppercase">Logout</span>
+</a>
+</div>
+</nav>
+</div>
+</aside>
+<!-- Mobile Nav Dropdown -->
+<div class="md:hidden mb-stack-lg">
+<select class="w-full bg-pure-white border-outline-variant p-4 rounded-lg font-label-lg uppercase tracking-wider text-onyx-black appearance-none focus:border-champagne-gold">
+<option>Profile</option>
+<option>Orders</option>
+<option>Wishlist</option>
+<option>Addresses</option>
+<option selected="">Settings</option>
+<option>Logout</option>
+</select>
+</div>
+<!-- Main Content -->
+<div class="md:col-span-9 space-y-stack-lg">
+<!-- Card 1: Personal Information -->
+<section class="bg-pure-white p-8 md:p-12 rounded-lg shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-12">
+<h3 class="font-headline-md text-headline-md text-onyx-black">Personal Information</h3>
+</div>
+<div class="flex flex-col md:flex-row items-start md:items-center gap-12 mb-12">
+<!-- Profile Avatar -->
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-champagne-gold/20">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A sophisticated close-up studio portrait of a refined woman with elegant features, softly lit by warm amber light against a minimalist ivory backdrop. The image exudes a quiet luxury and high-end fashion aesthetic, maintaining the brand's pristine white and gold color palette with sharp focus and professional editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARobFahGf9K9SDtRBgGE5jWK2-Q-hI5lN9ehDa_oEfE13t573shkN_jt8L1NbxRjlEqwaPvk7OtkCCZOXUHm76sCtQm94B7Gp14w3-QIIZp97d7xZgC9cIyotQf33oXkHtt_PGt0icWwONTgMzP3fN30MQdP2PZNx6ANpm04IZcDu4ushCAWt8IDfs8mYKBXTnSCtSTjVZljOMmvlKrAJf4N8xEb0GH-E60t-VfEvdA0Xjn36Sf-Em5HkuJCRYoDjBnPWpMMeXNb-P"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-onyx-black text-pure-white p-2 rounded-full shadow-lg hover:bg-champagne-gold transition-colors">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<div class="flex-1 space-y-1">
+<p class="font-headline-md text-onyx-black">Eleanor Vance</p>
+<p class="text-on-surface-variant font-body-md">Member since November 2023</p>
+</div>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-8">
+<div class="space-y-2">
+<label class="font-label-sm uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input class="w-full bg-ivory-cream/50 border-none border-b border-outline-variant focus:ring-0 focus:border-champagne-gold py-3 text-body-md text-onyx-black transition-soft" type="text" value="Eleanor Vance"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm uppercase tracking-widest text-on-surface-variant">Phone Number</label>
+<input class="w-full bg-ivory-cream/50 border-none border-b border-outline-variant focus:ring-0 focus:border-champagne-gold py-3 text-body-md text-onyx-black transition-soft" type="tel" value="+1 (555) 234-5678"/>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="font-label-sm uppercase tracking-widest text-on-surface-variant">Email Address</label>
+<div class="flex items-center space-x-3 bg-surface-container-low border-b border-outline-variant/30 px-0 py-3">
+<input class="bg-transparent border-none focus:ring-0 text-on-surface-variant flex-1 cursor-not-allowed" readonly="" type="email" value="eleanor.vance@maison-siora.com"/>
+<div class="flex items-center space-x-1 px-3 py-1 bg-success-container/10 rounded-full border border-green-200">
+<span class="material-symbols-outlined text-[16px] text-green-600">verified</span>
+<span class="text-[10px] font-bold text-green-700 uppercase tracking-tighter">Verified</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 flex justify-end pt-4">
+<button class="bg-onyx-black text-pure-white font-label-lg uppercase py-4 px-10 hover:bg-champagne-gold transition-all duration-300 transform hover:scale-[1.02]" type="submit">
+                                Save Changes
+                            </button>
+</div>
+</form>
+</section>
+<!-- Card 2: Change Password -->
+<section class="bg-pure-white p-8 md:p-12 rounded-lg shadow-sm border border-outline-variant/10">
+<div class="flex items-center space-x-4 mb-12">
+<span class="material-symbols-outlined text-champagne-gold text-headline-md">lock_reset</span>
+<h3 class="font-headline-md text-headline-md text-onyx-black">Security &amp; Password</h3>
+</div>
+<form class="space-y-8" id="passwordForm">
+<div class="grid grid-cols-1 gap-y-8 max-w-2xl">
+<!-- Current Password -->
+<div class="space-y-2 relative">
+<label class="font-label-sm uppercase tracking-widest text-on-surface-variant">Current Password</label>
+<div class="relative">
+<input class="w-full bg-ivory-cream/50 border-none border-b border-outline-variant focus:ring-0 focus:border-champagne-gold py-3 pr-12 text-body-md transition-soft" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-on-surface-variant hover:text-onyx-black" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- New Password -->
+<div class="space-y-2">
+<label class="font-label-sm uppercase tracking-widest text-on-surface-variant">New Password</label>
+<div class="relative">
+<input class="w-full bg-ivory-cream/50 border-none border-b border-outline-variant focus:ring-0 focus:border-champagne-gold py-3 pr-12 text-body-md transition-soft" id="newPassword" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-on-surface-variant hover:text-onyx-black" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<!-- Password Strength Indicator -->
+<div class="pt-2">
+<div class="h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-1/3 bg-champagne-gold transition-all duration-500" id="strengthBar"></div>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-widest mt-2 text-champagne-gold" id="strengthText">Medium Strength</p>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="space-y-2">
+<label class="font-label-sm uppercase tracking-widest text-on-surface-variant">Confirm New Password</label>
+<div class="relative">
+<input class="w-full bg-ivory-cream/50 border-none border-b border-outline-variant focus:ring-0 focus:border-champagne-gold py-3 pr-12 text-body-md transition-soft" id="confirmPassword" placeholder="••••••••••••" type="password"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 p-2 text-on-surface-variant hover:text-onyx-black" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<div class="hidden items-center space-x-1 mt-2" id="matchValidation">
+<span class="material-symbols-outlined text-[14px] text-error">cancel</span>
+<span class="text-error font-label-sm">Passwords do not match</span>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-4">
+<button class="bg-champagne-gold text-pure-white font-label-lg uppercase py-4 px-10 hover:bg-onyx-black transition-all duration-300 transform hover:scale-[1.02] shadow-md" type="submit">
+                                Update Password
+                            </button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-ivory-cream border-t border-outline-variant/30 py-16">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center px-margin-desktop max-w-container-max mx-auto space-y-12 md:space-y-0">
+<div class="space-y-4">
+<div class="font-headline-md text-headline-md text-onyx-black">SIORA</div>
+<p class="text-on-surface-variant max-w-xs font-body-md italic">Curation of the world's most exquisite olfactory art.</p>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold hover:underline underline-offset-4 transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold hover:underline underline-offset-4 transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold hover:underline underline-offset-4 transition-all" href="#">Shipping &amp; Returns</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-champagne-gold hover:underline underline-offset-4 transition-all" href="#">Store Locator</a>
+</div>
+<div class="text-on-surface-variant font-label-sm">
+                © 2024 SIORA Perfumerie. All Rights Reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for password visibility toggles
+        document.querySelectorAll('button[type="button"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = btn.previousElementSibling;
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.innerText = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    icon.innerText = 'visibility';
+                }
+            });
+        });
+
+        // Simple validation logic for demo
+        const newPass = document.getElementById('newPassword');
+        const confirmPass = document.getElementById('confirmPassword');
+        const matchVal = document.getElementById('matchValidation');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        newPass.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val.length === 0) {
+                strengthBar.style.width = '0%';
+                strengthText.innerText = '';
+            } else if (val.length < 6) {
+                strengthBar.style.width = '33%';
+                strengthBar.className = 'h-full bg-error transition-all duration-500';
+                strengthText.innerText = 'Weak';
+                strengthText.className = 'text-[10px] font-bold uppercase tracking-widest mt-2 text-error';
+            } else if (val.length < 10) {
+                strengthBar.style.width = '66%';
+                strengthBar.className = 'h-full bg-champagne-gold transition-all duration-500';
+                strengthText.innerText = 'Medium';
+                strengthText.className = 'text-[10px] font-bold uppercase tracking-widest mt-2 text-champagne-gold';
+            } else {
+                strengthBar.style.width = '100%';
+                strengthBar.className = 'h-full bg-green-600 transition-all duration-500';
+                strengthText.innerText = 'Strong';
+                strengthText.className = 'text-[10px] font-bold uppercase tracking-widest mt-2 text-green-600';
+            }
+        });
+
+        confirmPass.addEventListener('input', (e) => {
+            if (e.target.value !== newPass.value && e.target.value !== '') {
+                matchVal.classList.remove('hidden');
+                matchVal.classList.add('flex');
+            } else {
+                matchVal.classList.add('hidden');
+                matchVal.classList.remove('flex');
+            }
+        });
+    </script>
+</body></html>

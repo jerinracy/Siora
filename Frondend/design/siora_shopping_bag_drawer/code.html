@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#fbf9f9",
+                      "on-secondary-fixed-variant": "#5b4300",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-tertiary-fixed-variant": "#474743",
+                      "ivory-cream": "#FAF7F2",
+                      "tertiary": "#000000",
+                      "pure-white": "#FFFFFF",
+                      "surface-container-low": "#f5f3f3",
+                      "on-surface": "#1b1c1c",
+                      "on-secondary-fixed": "#261a00",
+                      "on-secondary-container": "#775800",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#fbf9f9",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "primary-container": "#1c1b1b",
+                      "inverse-primary": "#c8c6c5",
+                      "secondary": "#795902",
+                      "on-error-container": "#93000a",
+                      "on-background": "#1b1c1c",
+                      "tertiary-fixed-dim": "#c8c6c2",
+                      "secondary-container": "#fdd275",
+                      "outline": "#747878",
+                      "tertiary-container": "#1c1c19",
+                      "outline-variant": "#c4c7c7",
+                      "surface-tint": "#5f5e5e",
+                      "on-primary-fixed-variant": "#474646",
+                      "secondary-fixed-dim": "#ebc166",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e3e2e2",
+                      "surface-dim": "#dbdad9",
+                      "tertiary-fixed": "#e5e2dd",
+                      "on-tertiary-fixed": "#1c1c19",
+                      "surface-container": "#efeded",
+                      "secondary-fixed": "#ffdf9e",
+                      "surface-container-high": "#e9e8e7",
+                      "on-tertiary-container": "#858480",
+                      "on-primary": "#ffffff",
+                      "champagne-gold": "#C9A24B",
+                      "surface": "#fbf9f9",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f2f0f0",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#303031",
+                      "primary-fixed": "#e5e2e1",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#e3e2e2",
+                      "onyx-black": "#111111",
+                      "on-surface-variant": "#444748",
+                      "primary": "#000000",
+                      "on-primary-container": "#858383",
+                      "muted-gold": "#E2D1A8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "32px",
+                      "stack-lg": "24px",
+                      "margin-desktop": "64px",
+                      "stack-sm": "8px",
+                      "section-gap": "120px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Playfair Display"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Playfair Display"],
+                      "headline-md": ["Playfair Display"],
+                      "label-sm": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                      "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-drawer {
+            animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-backdrop {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen relative overflow-hidden">
+<!-- Mock Background Content (Simulating Screen 2) -->
+<main class="w-full h-screen overflow-hidden opacity-40 blur-sm pointer-events-none">
+<header class="flex justify-between items-center px-margin-desktop py-stack-md bg-pure-white shadow-sm">
+<h1 class="font-headline-lg text-headline-lg tracking-widest text-onyx-black uppercase">SIORA</h1>
+<div class="flex gap-stack-lg">
+<span class="material-symbols-outlined">favorite</span>
+<span class="material-symbols-outlined">person</span>
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+</header>
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap grid grid-cols-2 gap-gutter">
+<div class="aspect-square bg-surface-container-high rounded-sm"></div>
+<div class="space-y-stack-lg">
+<h2 class="font-headline-lg text-headline-lg">Aurelia Eau de Parfum</h2>
+<p class="text-champagne-gold font-body-lg text-body-lg">$185.00</p>
+<div class="w-full h-12 bg-onyx-black rounded-sm"></div>
+</div>
+</section>
+</main>
+<!-- Sidebar Overlay / Backdrop -->
+<div class="fixed inset-0 bg-onyx-black/40 z-[60] backdrop-blur-[2px] animate-backdrop" id="drawer-backdrop"></div>
+<!-- Right Side Drawer -->
+<aside class="fixed top-0 right-0 h-full w-full max-w-[480px] bg-pure-white z-[70] shadow-2xl flex flex-col animate-drawer" id="cart-drawer">
+<!-- Header -->
+<div class="px-gutter py-stack-lg flex items-center justify-between border-b border-outline-variant/20">
+<div class="flex items-center gap-stack-md">
+<img alt="SIORA Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_NKHZRmTHa1bP0fIpM_wJO3hujCUaJUPGk4FvOKEViN1dBW0wBXko-Za_9sXngpXAmDvotddTeuCgYYdoyqu291FpCLRvZR6ckFzxWck22SZvGwz1PgLhXwaXD5f7zBPR_f4D6pK8guO671lEhDOiWI0NLLkYQPyyRfiwjHpZ5TEoxsgyrX_UrjzL9GFNyXj-d6dVveRBkDcKZwJQXEvpLt_6tKfoK4pj7FquaEtO1PsShzX_TljX0MtGrRxTc7L0FZ9Ve1Hee2wv"/>
+<h2 class="font-headline-md text-headline-md text-onyx-black">Added to Bag</h2>
+</div>
+<button class="p-2 hover:bg-surface-container transition-colors duration-200 group" onclick="closeDrawer()">
+<span class="material-symbols-outlined text-onyx-black group-hover:scale-110 transition-transform">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto hide-scrollbar bg-ivory-cream/30">
+<!-- Shipping Progress Bar -->
+<div class="px-gutter py-stack-md bg-ivory-cream border-b border-outline-variant/10">
+<div class="flex justify-between items-end mb-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Free Shipping</p>
+<p class="font-label-lg text-label-lg text-onyx-black">Add $50 more for free shipping</p>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-champagne-gold w-[73%] transition-all duration-1000 ease-out"></div>
+</div>
+</div>
+<!-- Main Product Section -->
+<div class="px-gutter py-stack-lg">
+<div class="flex gap-gutter group">
+<div class="w-32 aspect-[3/4] bg-pure-white border border-outline-variant/10 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro studio shot of a luxurious rectangular clear glass perfume bottle with a minimalist label reading Aurelia. The liquid inside is a warm amber hue. The background is a soft, out-of-focus ivory fabric with gold leaf accents, reflecting the brand's ethereal essence and premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5PJRKvjeOfZfObPznApNF94jyo4B7moVMDu78sFDRF1-6EXAj0eSU_GC6JFCvSAqfUmdOHwn_wR0Wg7t77A2GW-0iVqY95dNHCEq0pIehCEFy4smoMUvNSLQJ2ZgMjL6SmsE6_V5Vv19QnP-6WlP8l95EizSThBrUifoDKVvzhKrhkglyr7ENOeKGLAG7DSl31dhtjkX2burXQZQqGL6kl00ajXh3bKFa6f_Gf6ImS0_DmsZZJHJ8PUXl-V9-dJzgiSZif8XhWbwc"/>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-[22px] leading-tight text-onyx-black">Aurelia Eau de Parfum</h3>
+<p class="font-body-md text-on-surface-variant mt-1">100ml / 3.4 fl.oz</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete_outline</span>
+</button>
+</div>
+<div class="mt-auto flex justify-between items-center">
+<div class="flex items-center border border-outline-variant px-3 py-1 bg-pure-white">
+<button class="hover:text-champagne-gold"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<span class="px-4 font-label-lg">1</span>
+<button class="hover:text-champagne-gold"><span class="material-symbols-outlined text-[18px]">add</span></button>
+</div>
+<span class="font-headline-md text-[20px] text-onyx-black">$185.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommended Section -->
+<div class="mt-stack-lg border-t border-outline-variant/10 pt-stack-lg px-gutter pb-stack-lg">
+<h4 class="font-label-lg text-label-lg text-onyx-black uppercase tracking-widest mb-stack-md">You may also like</h4>
+<div class="grid grid-cols-2 gap-stack-md">
+<!-- Rec 1 -->
+<div class="bg-pure-white p-3 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+<div class="aspect-[4/5] bg-surface-container mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close-up of a smaller travel-sized elegant perfume bottle with a golden cap, placed on a marble surface. The lighting is soft and golden, matching the Siora Champagne Gold and Ivory Cream color palette. The shot feels intimate and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4biLgHXDTRHRxXdMn4bcBWmOqF7g1j610pg59GzGELq0ISK6tYzD3w3BXedB6XxnNsefBnUkJ9wsMmRO9uTv45ZhUii6r08W1dy5R9fvc7VkASnK1JbxvJyGBHHYRIh6HfFGRPz_0v7YciELS9GQ_I0dwfsg0Aq7idW1tTrMVTWGNhX6gV5awm5wYpIGxFGJ2dKvmLMK5ykkLLgXdbKRkVOUt__OZ9ClgjmBXdkP61ezHiz7m2o1i-XVblBwWHfcxbvst-8IWrSxP"/>
+</div>
+<h5 class="font-label-lg text-on-surface truncate">Seraphina Mist</h5>
+<p class="font-body-md text-on-surface-variant text-[14px]">$65.00</p>
+<button class="mt-2 w-full py-2 border border-onyx-black text-onyx-black font-label-sm uppercase hover:bg-onyx-black hover:text-pure-white transition-colors">Add</button>
+</div>
+<!-- Rec 2 -->
+<div class="bg-pure-white p-3 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+<div class="aspect-[4/5] bg-surface-container mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="An artisanal scented candle in a textured cream ceramic jar. The flame is small and bright, casting a warm glow. The styling is minimalist and sophisticated, following a high-end luxury boutique aesthetic with ivory and gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC111EoaOnw6d4wMUQdHobVIaeD-GcmMuqMPOKDb5NMEWu928ZaZZTVyZaAPxZ9oXDKbgK3YqApuWEOAwi6g6J4dCxO8YnlivdXPEMX0eqR22fPU1faUbPTPaG0VOIMvR7fGQ9ihX-4PjC3U8Uciw_OzPu1SYEPlld4cFxxeXByqrl4X1eRb_EYor40svwiJImVwYxzjEJrDtFHWkWATqxh-EnFI0xcii0rpDMJhezOdQgGHcldh8rmYK9ds-4CQxhJza9l2K9JbWdE"/>
+</div>
+<h5 class="font-label-lg text-on-surface truncate">Vespera Candle</h5>
+<p class="font-body-md text-on-surface-variant text-[14px]">$95.00</p>
+<button class="mt-2 w-full py-2 border border-onyx-black text-onyx-black font-label-sm uppercase hover:bg-onyx-black hover:text-pure-white transition-colors">Add</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-gutter py-stack-lg bg-pure-white border-t border-outline-variant/20 space-y-stack-md">
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-lg text-body-lg text-on-surface-variant">Subtotal</span>
+<span class="font-headline-md text-headline-md text-onyx-black">$185.00</span>
+</div>
+<button class="w-full py-stack-md bg-onyx-black text-pure-white font-label-lg uppercase tracking-widest hover:bg-tertiary transition-all duration-300 shadow-lg active:scale-[0.98]">
+                Checkout
+            </button>
+<button class="w-full py-stack-md border border-champagne-gold text-onyx-black font-label-lg uppercase tracking-widest hover:bg-ivory-cream transition-all duration-300 active:scale-[0.98]">
+                View Cart
+            </button>
+<p class="text-center font-label-sm text-on-surface-variant">
+                Shipping &amp; taxes calculated at checkout.
+            </p>
+</div>
+</aside>
+<script>
+        function closeDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            
+            drawer.style.transform = 'translateX(100%)';
+            drawer.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+            backdrop.style.opacity = '0';
+            backdrop.style.transition = 'opacity 0.4s ease-out';
+            
+            setTimeout(() => {
+                drawer.style.display = 'none';
+                backdrop.style.display = 'none';
+            }, 400);
+        }
+
+        // Auto-close on backdrop click
+        document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+    </script>
+</body></html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIORA Admin Dashboard</title>
+<!-- Google Fonts: Playfair Display for headers, Inter for UI -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Shared Components JSON Logic & Style Guidance Integration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fbf9f9",
+                    "inverse-on-surface": "#f2f0f0",
+                    "primary-fixed": "#e5e2e1",
+                    "outline": "#747878",
+                    "surface-container-low": "#f5f3f3",
+                    "secondary-container": "#fdd275",
+                    "pure-white": "#FFFFFF",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "surface-bright": "#fbf9f9",
+                    "tertiary-container": "#1c1c19",
+                    "on-primary-container": "#858383",
+                    "secondary-fixed": "#ffdf9e",
+                    "champagne-gold": "#C9A24B",
+                    "tertiary-fixed": "#e5e2dd",
+                    "muted-gold": "#E2D1A8",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1b1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1c1b1b",
+                    "background": "#fbf9f9",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e9e8e7",
+                    "inverse-surface": "#303031",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ebc166",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#1c1b1b",
+                    "tertiary": "#000000",
+                    "inverse-primary": "#c8c6c5",
+                    "on-surface": "#1b1c1c",
+                    "ivory-cream": "#FAF7F2",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "surface-dim": "#dbdad9",
+                    "surface-variant": "#e3e2e2",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "primary": "#000000",
+                    "on-secondary-container": "#775800",
+                    "on-tertiary-container": "#858480",
+                    "outline-variant": "#c4c7c7",
+                    "surface-tint": "#5f5e5e",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "onyx-black": "#111111",
+                    "secondary": "#795902",
+                    "on-secondary-fixed": "#261a00",
+                    "on-error": "#ffffff",
+                    "surface-container": "#efeded",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "gutter": "32px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "section-gap": "120px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f9;
+        }
+        .sidebar-active {
+            @apply bg-onyx-black border-r-4 border-champagne-gold;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C9A24B;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased flex overflow-hidden h-screen">
+<!-- FIXED LEFT SIDEBAR -->
+<aside class="w-64 bg-onyx-black h-screen flex flex-col shrink-0 text-pure-white z-50">
+<!-- Logo -->
+<div class="px-8 py-10">
+<h1 class="font-headline-lg text-[24px] tracking-widest uppercase text-pure-white">SIORA</h1>
+<p class="text-[10px] text-muted-gold tracking-[0.2em] font-label-sm uppercase mt-1">Perfumerie Admin</p>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded transition-all duration-300 bg-white/5 border-l-4 border-champagne-gold" href="#">
+<span class="material-symbols-outlined text-champagne-gold">dashboard</span>
+<span class="font-label-lg tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-lg tracking-wide">Orders</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-lg tracking-wide">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">web</span>
+<span class="font-label-lg tracking-wide">Manage Home Page</span>
+</a>
+</nav>
+<!-- Sidebar Bottom Actions -->
+<div class="px-4 py-8 border-t border-white/10 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg tracking-wide">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-error/20 hover:text-error transition-all duration-300" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-lg tracking-wide">Logout</span>
+</a>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TOP BAR -->
+<header class="h-20 bg-pure-white border-b border-outline-variant/30 flex items-center justify-between px-margin-desktop shrink-0">
+<!-- Search -->
+<div class="relative w-96 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-champagne-gold transition-colors">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg focus:ring-1 focus:ring-champagne-gold font-body-md text-on-surface" placeholder="Search orders, products, or customers..." type="text"/>
+</div>
+<!-- Profile & Notifications -->
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-on-surface-variant hover:text-onyx-black transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border-2 border-pure-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/30 group cursor-pointer">
+<div class="text-right">
+<p class="font-label-lg text-onyx-black">Zubair Ahmed</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Super Admin</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-champagne-gold/10 overflow-hidden border border-champagne-gold/20">
+<img class="w-full h-full object-cover" data-alt="A professional high-end studio portrait of a modern South Asian male administrator in a tailored charcoal suit, minimalist grey backdrop, soft cinematic lighting, premium corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN56vsxHK_msep3OCf18708CEOxyJdh1OreO0QOTwYDja65Su_X9GJsk1RQKeV8bRF3on4YfG0A4e6rBxsjAEHyb3qq20dfOaEewi_AzoRnK9B4H_XcC9PBJEQnpBjNwg5u_cr8xnJijaEXP7D60YKKMt5sc4Oz1W0Z7avLub12GSnqP2lLy3ioMwMNzurx143Lp26TA0Wu0qQYHre2DCsus-UvTbsqGZNrV6sTSH6HcZOafTgLbAvXEYhW3PWHr3xHE00Fd2GIfH-"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-onyx-black transition-transform duration-300 group-hover:translate-y-0.5">expand_more</span>
+</div>
+</div>
+</header>
+<!-- DASHBOARD SCROLLABLE CONTENT -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="max-w-container-max mx-auto space-y-10 pb-20">
+<!-- KPI Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- KPI Card 1: Total Sales -->
+<div class="bg-pure-white p-6 rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 hover:border-champagne-gold transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-champagne-gold/10 rounded-lg text-champagne-gold">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-xs font-semibold text-green-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12.5%
+                            </span>
+</div>
+<h3 class="text-on-surface-variant font-label-lg mb-1">Total Sales</h3>
+<p class="font-headline-md text-onyx-black">৳1,245,800</p>
+</div>
+<!-- KPI Card 2: Total Profit -->
+<div class="bg-pure-white p-6 rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 hover:border-champagne-gold transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="text-xs font-semibold text-green-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">trending_up</span> 8.2%
+                            </span>
+</div>
+<h3 class="text-on-surface-variant font-label-lg mb-1">Total Profit</h3>
+<p class="font-headline-md text-onyx-black">৳482,500</p>
+</div>
+<!-- KPI Card 3: Total Orders -->
+<div class="bg-pure-white p-6 rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 hover:border-champagne-gold transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-onyx-black">
+<span class="material-symbols-outlined">shopping_basket</span>
+</div>
+<span class="text-xs font-semibold text-red-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">trending_down</span> 2.4%
+                            </span>
+</div>
+<h3 class="text-on-surface-variant font-label-lg mb-1">Total Orders</h3>
+<p class="font-headline-md text-onyx-black">1,842</p>
+</div>
+<!-- KPI Card 4: Low Stock -->
+<div class="bg-pure-white p-6 rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 hover:border-error/50 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container/30 rounded-lg text-error">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<span class="text-xs font-semibold text-error">8 Critical</span>
+</div>
+<h3 class="text-on-surface-variant font-label-lg mb-1">Stock Alerts</h3>
+<p class="font-headline-md text-error">12 SKU's</p>
+</div>
+</div>
+<!-- MAIN CHART SECTION -->
+<div class="bg-pure-white p-8 rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="font-headline-md text-onyx-black">Revenue Analytics</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Growth overview of Siora's luxury collection sales.</p>
+</div>
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-1.5 font-label-sm rounded-md transition-all duration-300 hover:text-champagne-gold">Weekly</button>
+<button class="px-4 py-1.5 font-label-sm rounded-md bg-pure-white shadow-sm text-onyx-black transition-all duration-300">Monthly</button>
+<button class="px-4 py-1.5 font-label-sm rounded-md transition-all duration-300 hover:text-champagne-gold">Yearly</button>
+</div>
+</div>
+<div class="h-[350px] w-full relative">
+<canvas id="salesChart"></canvas>
+</div>
+</div>
+<!-- TABLES SECTION (2 COLUMNS) -->
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-gutter">
+<!-- Top Selling Products (3/5 width) -->
+<div class="lg:col-span-3 bg-pure-white rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h2 class="font-headline-md text-[20px] text-onyx-black">Top Selling Products</h2>
+<a class="text-champagne-gold font-label-sm hover:underline" href="#">View All</a>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">
+<th class="px-8 py-4">Product</th>
+<th class="px-4 py-4">Units Sold</th>
+<th class="px-8 py-4 text-right">Revenue</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-ivory-cream/50 transition-colors">
+<td class="px-8 py-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up of a luxury perfume bottle, gold cap, minimalist label, warm sunset lighting, high-end editorial photography, premium glass textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfCudXldcs_5JpyQrfCe3Im1Esg-ycPvjfVE5L3sQYqkfI5gHqBwjOorJVCg72SpHaVhJSGck7c9nLYDaJIolnjUASSalcTiRuPqE7Mm_HZ2gis-MrjH6dRXs0I5BzdTZmApC7Suh5U8BcoSqHfuxLLQDi3uVw5gW5nxdUW7Bw4qvQ71bKo-DdxopqYLR4_2z6w2_NSmA1SXjRTeKmaTIU1eCBCTo1C85op8vVwBRSp06ydMPcKIw2paqDGKk-ZmQsX-UFp5IVe-Nk"/>
+</div>
+<div>
+<p class="font-label-lg text-onyx-black">Oud Al Sultan</p>
+<p class="text-xs text-on-surface-variant">100ml / Eau de Parfum</p>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md text-on-surface-variant">428 units</td>
+<td class="px-8 py-4 text-right font-semibold text-onyx-black">৳513,600</td>
+</tr>
+<tr class="hover:bg-ivory-cream/50 transition-colors">
+<td class="px-8 py-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Elegant glass perfume bottle with rose accents, soft pink lighting, ethereal bokeh background, luxury fragrance branding, soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW2syNLL2b9TQ6DWSTTI7O9Y4tbwrF42UQRAeKWwyNKr-o7LFlnIs6L-f1nKoiW6B1oHSn1n8v-aT4wuvLhBOZY-uPGtVoS0zCNgVm6V-n6wukqahGgHsJQeCrOFwoyRPP2KyRUWNAC3Pt63lyPkcewE6T71oeSOOrLWRZJByKSqGwJItoNJV7GT7bwkJJ3lrpDN9pKKTtNhf1IMKjJbhA4ihdQZ56w5M0zdTsO8qZJkBZA2iS-0rTMucYt7gyQfzCV0dMknpTkYXN"/>
+</div>
+<div>
+<p class="font-label-lg text-onyx-black">Midnight Rose</p>
+<p class="text-xs text-on-surface-variant">50ml / Intense</p>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md text-on-surface-variant">312 units</td>
+<td class="px-8 py-4 text-right font-semibold text-onyx-black">৳296,400</td>
+</tr>
+<tr class="hover:bg-ivory-cream/50 transition-colors">
+<td class="px-8 py-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-surface overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Sophisticated black and gold perfume bottle, deep shadows, spotlighting, premium aesthetic, luxury product design, high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBxNgvB43tuD9IGynM-bemRm1iBRxZGn2Zxuv5BKTXr4DYljDkF1h9JGKKMqQf5C6yI2BaobYKb41sEjN4feKgz36AjxJEJCy0WK5-VRUsKrOSfT6c6OUCX7SzWzZApFrfHWj4JmHrDVIq1I5xDviPGXvTJq4R46LOWNDrfUOWPr4BfKtEqXkHG9f9JGV81CkUkXF5M5ik51TrEO4oYJv6H_-s69PeSEUGDQyzAufxYCL2FWT1IDwaFu78ZfSsE17tFCUEOtrodiqC"/>
+</div>
+<div>
+<p class="font-label-lg text-onyx-black">Amber Noir</p>
+<p class="text-xs text-on-surface-variant">100ml / Limited Edition</p>
+</div>
+</td>
+<td class="px-4 py-4 font-body-md text-on-surface-variant">285 units</td>
+<td class="px-8 py-4 text-right font-semibold text-onyx-black">৳399,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Low Stock Products (2/5 width) -->
+<div class="lg:col-span-2 bg-pure-white rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h2 class="font-headline-md text-[20px] text-onyx-black">Low Stock</h2>
+<span class="material-symbols-outlined text-error animate-pulse">report_problem</span>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<div class="px-8 py-6 flex items-center justify-between hover:bg-error/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-lg">inventory</span>
+</div>
+<div>
+<p class="font-label-lg text-onyx-black">Desert Sand 50ml</p>
+<p class="text-xs text-on-surface-variant">Min threshold: 15</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-error text-pure-white text-[10px] font-bold rounded uppercase tracking-tighter">Qty: 4</span>
+</div>
+</div>
+<div class="px-8 py-6 flex items-center justify-between hover:bg-error/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-lg">inventory</span>
+</div>
+<div>
+<p class="font-label-lg text-onyx-black">White Musk 100ml</p>
+<p class="text-xs text-on-surface-variant">Min threshold: 20</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-error text-pure-white text-[10px] font-bold rounded uppercase tracking-tighter">Qty: 7</span>
+</div>
+</div>
+<div class="px-8 py-6 flex items-center justify-between hover:bg-error/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-lg">inventory</span>
+</div>
+<div>
+<p class="font-label-lg text-onyx-black">Oceanic Breeze</p>
+<p class="text-xs text-on-surface-variant">Min threshold: 10</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 bg-secondary-container text-onyx-black text-[10px] font-bold rounded uppercase tracking-tighter">Qty: 9</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low text-center">
+<button class="text-onyx-black font-label-sm hover:text-champagne-gold transition-colors flex items-center justify-center gap-2 mx-auto">
+<span class="material-symbols-outlined text-sm">local_shipping</span> Restock Inventory
+                            </button>
+</div>
+</div>
+</div>
+<!-- RECENT ORDERS TABLE (BOTTOM) -->
+<div class="bg-pure-white rounded-xl shadow-[0_4px_20px_rgba(17,17,17,0.04)] border border-outline-variant/10 overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h2 class="font-headline-md text-[20px] text-onyx-black">Recent Orders</h2>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant/30 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+</button>
+<button class="p-2 border border-outline-variant/30 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">
+<th class="px-8 py-4">Order ID</th>
+<th class="px-8 py-4">Customer</th>
+<th class="px-8 py-4">Date</th>
+<th class="px-8 py-4">Amount</th>
+<th class="px-8 py-4">Status</th>
+<th class="px-8 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 font-body-md">
+<tr class="hover:bg-ivory-cream/30 transition-colors">
+<td class="px-8 py-4 font-semibold text-onyx-black">#SIR-9402</td>
+<td class="px-8 py-4 text-on-surface">Tanvir Hasan</td>
+<td class="px-8 py-4 text-on-surface-variant">Nov 24, 2024</td>
+<td class="px-8 py-4 font-semibold">৳12,500</td>
+<td class="px-8 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-bold uppercase rounded-full">Delivered</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-1 hover:text-champagne-gold transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-ivory-cream/30 transition-colors">
+<td class="px-8 py-4 font-semibold text-onyx-black">#SIR-9403</td>
+<td class="px-8 py-4 text-on-surface">Ishrat Jahan</td>
+<td class="px-8 py-4 text-on-surface-variant">Nov 24, 2024</td>
+<td class="px-8 py-4 font-semibold">৳8,200</td>
+<td class="px-8 py-4">
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-[10px] font-bold uppercase rounded-full">Processing</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-1 hover:text-champagne-gold transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-ivory-cream/30 transition-colors">
+<td class="px-8 py-4 font-semibold text-onyx-black">#SIR-9404</td>
+<td class="px-8 py-4 text-on-surface">Arafat Karim</td>
+<td class="px-8 py-4 text-on-surface-variant">Nov 23, 2024</td>
+<td class="px-8 py-4 font-semibold">৳15,900</td>
+<td class="px-8 py-4">
+<span class="px-3 py-1 bg-primary-container text-pure-white text-[10px] font-bold uppercase rounded-full">Shipped</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-1 hover:text-champagne-gold transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-ivory-cream/30 transition-colors">
+<td class="px-8 py-4 font-semibold text-onyx-black">#SIR-9405</td>
+<td class="px-8 py-4 text-on-surface">Maimuna Akter</td>
+<td class="px-8 py-4 text-on-surface-variant">Nov 23, 2024</td>
+<td class="px-8 py-4 font-semibold">৳5,400</td>
+<td class="px-8 py-4">
+<span class="px-3 py-1 bg-error-container/30 text-error text-[10px] font-bold uppercase rounded-full">Cancelled</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-1 hover:text-champagne-gold transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-8 py-4 bg-surface-container-lowest border-t border-outline-variant/10 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Showing 1 to 4 of 1,842 orders</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-outline-variant/30 rounded font-label-sm text-onyx-black disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 border border-outline-variant/30 rounded font-label-sm text-onyx-black hover:bg-surface-container-low">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // SALES CHART INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(201, 162, 75, 0.2)');
+            gradient.addColorStop(1, 'rgba(201, 162, 75, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Monthly Revenue (৳)',
+                        data: [450000, 520000, 480000, 610000, 750000, 890000, 1100000, 980000, 1050000, 1245800, 1310000, 1450000],
+                        borderColor: '#C9A24B',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#C9A24B',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: gradient
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#111',
+                            titleFont: { family: 'Inter', size: 12 },
+                            bodyFont: { family: 'Inter', size: 14 },
+                            padding: 12,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.03)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: { family: 'Inter', size: 11 },
+                                color: '#444748',
+                                callback: function(value) {
+                                    return '৳' + (value / 1000) + 'k';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: { family: 'Inter', size: 11 },
+                                color: '#444748'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Toggle micro-interactions
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

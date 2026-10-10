@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en" class="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "pure-white": "#FFFFFF",
+                        "surface-tint": "#5f5e5e",
+                        "secondary": "#795902",
+                        "on-tertiary-fixed": "#1c1c19",
+                        "on-surface": "#1b1c1c",
+                        "surface-variant": "#e3e2e2",
+                        "background": "#fbf9f9",
+                        "tertiary-container": "#1c1c19",
+                        "on-tertiary-container": "#858480",
+                        "on-error": "#ffffff",
+                        "onyx-black": "#111111",
+                        "on-secondary-container": "#775800",
+                        "on-background": "#1b1c1c",
+                        "secondary-container": "#fdd275",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-container": "#efeded",
+                        "ivory-cream": "#FAF7F2",
+                        "surface-bright": "#fbf9f9",
+                        "surface": "#fbf9f9",
+                        "tertiary-fixed": "#e5e2dd",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "surface-container-highest": "#e3e2e2",
+                        "outline": "#747878",
+                        "on-secondary-fixed": "#261a00",
+                        "on-primary-container": "#858383",
+                        "muted-gold": "#E2D1A8",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed-dim": "#ebc166",
+                        "inverse-surface": "#303031",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-high": "#e9e8e7",
+                        "primary": "#000000",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#ffdf9e",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#444748",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-fixed": "#1c1b1b",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary": "#ffffff",
+                        "champagne-gold": "#C9A24B",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "gutter": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="bg-background font-body-md text-on-background overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-onyx-black h-screen flex flex-col shrink-0 text-pure-white z-50">
+<!-- Logo -->
+<div class="px-8 py-10">
+<h1 class="font-headline-lg text-[24px] tracking-widest uppercase text-pure-white">SIORA</h1>
+<p class="text-[10px] text-muted-gold tracking-[0.2em] font-label-sm uppercase mt-1">Perfumerie Admin</p>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded transition-all duration-300 bg-white/5 border-l-4 border-champagne-gold" href="#">
+<span class="material-symbols-outlined text-champagne-gold">shopping_cart</span>
+<span class="font-label-lg tracking-wide">Orders</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-lg tracking-wide">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">web</span>
+<span class="font-label-lg tracking-wide">Manage Home Page</span>
+</a>
+</nav>
+<!-- Sidebar Bottom Actions -->
+<div class="px-4 py-8 border-t border-white/10 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-white/10 hover:text-pure-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg tracking-wide">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded text-on-surface-variant hover:bg-error/20 hover:text-error transition-all duration-300" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-lg tracking-wide">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col min-w-0 relative">
+<!-- Top Bar -->
+<header class="h-20 bg-pure-white border-b border-outline-variant/30 flex items-center justify-between px-8 shrink-0">
+<div class="flex items-center bg-surface-container-low px-4 py-2 w-[400px] gap-3">
+<span class="material-symbols-outlined text-outline">search</span>
+<input type="text" placeholder="Search orders, customers..." class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-outline-variant">
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-on-surface-variant hover:text-onyx-black transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-champagne-gold rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="font-label-lg text-onyx-black">Julian Thorne</p>
+<p class="text-[10px] text-outline font-label-sm">Operations Lead</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant group-hover:border-champagne-gold transition-colors">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a sophisticated male executive with styled hair, wearing a high-end black charcoal turtleneck. The lighting is dramatic and moody with a soft rim light. The background is a minimalist luxury office environment in light-mode tones. High contrast and premium editorial photography style." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Page Title & Metrics -->
+<div class="flex items-end justify-between">
+<div>
+<h1 class="font-headline-lg text-onyx-black">Orders</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Manage and track customer purchases across the collection.</p>
+</div>
+<button class="bg-onyx-black text-pure-white px-6 py-3 flex items-center gap-2 hover:bg-onyx-black/90 transition-all font-label-lg">
+<span class="material-symbols-outlined text-sm">download</span>
+                            EXPORT ALL ORDERS
+                        </button>
+</div>
+<!-- Filter Bar -->
+<div class="bg-pure-white p-6 shadow-sm border border-outline-variant/20 space-y-6">
+<div class="flex flex-wrap gap-3">
+<button class="px-5 py-2 border border-onyx-black bg-onyx-black text-pure-white font-label-lg transition-all">All <span class="ml-2 opacity-60">128</span></button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-onyx-black font-label-lg transition-all">Pending <span class="ml-2 text-champagne-gold">12</span></button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-onyx-black font-label-lg transition-all">Processing <span class="ml-2">34</span></button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-onyx-black font-label-lg transition-all">Delivered <span class="ml-2">78</span></button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-onyx-black font-label-lg transition-all">Cancelled <span class="ml-2">4</span></button>
+</div>
+<div class="flex items-center gap-4 pt-4 border-t border-outline-variant/20">
+<div class="flex-1 flex items-center gap-2 bg-background border border-outline-variant/40 px-3 py-2">
+<span class="material-symbols-outlined text-outline text-lg">calendar_today</span>
+<span class="text-body-md text-on-surface-variant">Date Range: Oct 1 - Oct 31, 2024</span>
+<span class="material-symbols-outlined text-outline ml-auto">expand_more</span>
+</div>
+<div class="w-48 flex items-center gap-2 bg-background border border-outline-variant/40 px-3 py-2 cursor-pointer">
+<span class="text-body-md text-on-surface-variant">Payment Status</span>
+<span class="material-symbols-outlined text-outline ml-auto">expand_more</span>
+</div>
+<div class="w-48 flex items-center gap-2 bg-background border border-outline-variant/40 px-3 py-2 cursor-pointer">
+<span class="text-body-md text-on-surface-variant">Shipping Method</span>
+<span class="material-symbols-outlined text-outline ml-auto">expand_more</span>
+</div>
+<button class="text-champagne-gold font-label-lg hover:underline underline-offset-4">Reset Filters</button>
+</div>
+</div>
+<!-- Orders Table -->
+<div class="bg-pure-white shadow-sm border border-outline-variant/20 overflow-hidden">
+<div class="hidden bg-onyx-black text-pure-white px-8 py-4 flex items-center justify-between animate-in slide-in-from-top duration-300" id="bulkActionBar">
+<div class="flex items-center gap-4">
+<span class="font-label-lg" id="selectedCount">3 Orders Selected</span>
+<div class="h-4 w-[1px] bg-white/30 mx-2"></div>
+<button class="hover:text-champagne-gold transition-colors font-label-lg">Print Invoices</button>
+<button class="hover:text-champagne-gold transition-colors font-label-lg">Export Data</button>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-surface-variant font-body-md">Bulk Update:</span>
+<select class="bg-white/10 border-white/20 text-pure-white text-sm focus:ring-champagne-gold font-label-sm">
+<option>Mark as Processing</option>
+<option>Mark as Delivered</option>
+<option>Cancel Orders</option>
+</select>
+<button class="bg-champagne-gold text-onyx-black px-4 py-1.5 font-label-lg uppercase text-xs">Apply</button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-ivory-cream border-b border-outline-variant/30">
+<th class="p-5 w-12">
+<input class="rounded-none border-outline-variant text-onyx-black focus:ring-onyx-black" onclick="toggleBulkBar()" type="checkbox">
+</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs">Order ID</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs">Customer</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs">Date</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs text-center">Items</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs">Total</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs">Payment</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs">Status</th>
+<th class="p-5 font-label-lg text-onyx-black uppercase tracking-wider text-xs text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Order Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-5">
+<input class="rounded-none border-outline-variant text-onyx-black focus:ring-onyx-black" type="checkbox">
+</td>
+<td class="p-5 font-label-lg text-onyx-black">#SR-2024-001</td>
+<td class="p-5">
+<div class="flex flex-col">
+<span class="font-label-lg text-onyx-black">Amara Vance</span>
+<span class="text-xs text-on-surface-variant font-label-sm tracking-tight">+880 1712-345678</span>
+</div>
+</td>
+<td class="p-5 text-on-surface-variant font-body-md">Oct 24, 2024</td>
+<td class="p-5 text-center text-on-surface-variant font-body-md">2</td>
+<td class="p-5 font-label-lg text-onyx-black">৳ 14,500</td>
+<td class="p-5">
+<span class="px-2 py-1 bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-widest border border-green-100">Paid</span>
+</td>
+<td class="p-5">
+<div class="relative inline-block w-full">
+<button class="flex items-center justify-between w-32 px-3 py-1.5 bg-secondary-container/20 text-on-secondary-container text-[11px] font-bold uppercase tracking-widest border border-secondary-container/40">
+                                                Pending
+                                                <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+</td>
+<td class="p-5 text-right">
+<div class="flex justify-end gap-3">
+<button class="w-9 h-9 flex items-center justify-center border border-outline-variant/30 hover:border-onyx-black hover:bg-onyx-black hover:text-pure-white transition-all" onclick="toggleSidePanel()">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center border border-outline-variant/30 hover:border-onyx-black hover:bg-onyx-black hover:text-pure-white transition-all">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Order Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-5">
+<input class="rounded-none border-outline-variant text-onyx-black focus:ring-onyx-black" type="checkbox">
+</td>
+<td class="p-5 font-label-lg text-onyx-black">#SR-2024-002</td>
+<td class="p-5">
+<div class="flex flex-col">
+<span class="font-label-lg text-onyx-black">Dante Moretti</span>
+<span class="text-xs text-on-surface-variant font-label-sm tracking-tight">+880 1812-987654</span>
+</div>
+</td>
+<td class="p-5 text-on-surface-variant font-body-md">Oct 23, 2024</td>
+<td class="p-5 text-center text-on-surface-variant font-body-md">1</td>
+<td class="p-5 font-label-lg text-onyx-black">৳ 9,200</td>
+<td class="p-5">
+<span class="px-2 py-1 bg-yellow-50 text-yellow-700 text-[10px] font-bold uppercase tracking-widest border border-yellow-100">Unpaid</span>
+</td>
+<td class="p-5">
+<button class="flex items-center justify-between w-32 px-3 py-1.5 bg-blue-50 text-blue-700 text-[11px] font-bold uppercase tracking-widest border border-blue-100">
+                                            Processing
+                                            <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</td>
+<td class="p-5 text-right">
+<div class="flex justify-end gap-3">
+<button class="w-9 h-9 flex items-center justify-center border border-outline-variant/30 hover:border-onyx-black hover:bg-onyx-black hover:text-pure-white transition-all" onclick="toggleSidePanel()">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center border border-outline-variant/30 hover:border-onyx-black hover:bg-onyx-black hover:text-pure-white transition-all">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Order Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-5">
+<input class="rounded-none border-outline-variant text-onyx-black focus:ring-onyx-black" type="checkbox">
+</td>
+<td class="p-5 font-label-lg text-onyx-black">#SR-2024-003</td>
+<td class="p-5">
+<div class="flex flex-col">
+<span class="font-label-lg text-onyx-black">Elena Thorne</span>
+<span class="text-xs text-on-surface-variant font-label-sm tracking-tight">+880 1913-221100</span>
+</div>
+</td>
+<td class="p-5 text-on-surface-variant font-body-md">Oct 22, 2024</td>
+<td class="p-5 text-center text-on-surface-variant font-body-md">3</td>
+<td class="p-5 font-label-lg text-onyx-black">৳ 32,800</td>
+<td class="p-5">
+<span class="px-2 py-1 bg-green-50 text-green-700 text-[10px] font-bold uppercase tracking-widest border border-green-100">Paid</span>
+</td>
+<td class="p-5">
+<button class="flex items-center justify-between w-32 px-3 py-1.5 bg-green-50 text-green-700 text-[11px] font-bold uppercase tracking-widest border border-green-100">
+                                            Delivered
+                                            <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</td>
+<td class="p-5 text-right">
+<div class="flex justify-end gap-3">
+<button class="w-9 h-9 flex items-center justify-center border border-outline-variant/30 hover:border-onyx-black hover:bg-onyx-black hover:text-pure-white transition-all" onclick="toggleSidePanel()">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center border border-outline-variant/30 hover:border-onyx-black hover:bg-onyx-black hover:text-pure-white transition-all">
+<span class="material-symbols-outlined text-lg">print</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="p-6 bg-ivory-cream border-t border-outline-variant/30 flex items-center justify-between">
+<span class="text-on-surface-variant font-body-md">Showing 1 to 10 of 128 results</span>
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all border border-outline-variant/30">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-onyx-black text-pure-white font-label-lg">1</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all font-label-lg">2</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all font-label-lg">3</button>
+<span class="px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all font-label-lg">10</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all border border-outline-variant/30">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Detail Side Panel -->
+<div class="order-detail-panel absolute top-0 right-0 h-full w-[480px] bg-pure-white shadow-2xl z-50 translate-x-full border-l border-outline-variant/30 flex flex-col" id="detailPanel">
+<div class="p-8 border-b border-outline-variant/30 flex items-center justify-between bg-ivory-cream">
+<div>
+<h2 class="font-headline-md text-onyx-black">Order #SR-2024-001</h2>
+<p class="text-on-surface-variant font-label-sm tracking-widest uppercase">Placed on Oct 24, 2024 at 14:32</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all" onclick="toggleSidePanel()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-10">
+<!-- Customer Section -->
+<section>
+<h3 class="font-label-lg text-onyx-black uppercase tracking-widest mb-4 border-b border-outline-variant pb-2">Customer Details</h3>
+<div class="grid grid-cols-2 gap-y-4">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold tracking-widest">Name</p>
+<p class="text-body-md font-medium">Amara Vance</p>
+</div>
+<div>
+<p class="text-[10px] text-outline uppercase font-bold tracking-widest">Phone</p>
+<p class="text-body-md">+880 1712-345678</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] text-outline uppercase font-bold tracking-widest">Email</p>
+<p class="text-body-md">amara.vance@luxurymail.com</p>
+</div>
+</div>
+</section>
+<!-- Shipping Address -->
+<section>
+<h3 class="font-label-lg text-onyx-black uppercase tracking-widest mb-4 border-b border-outline-variant pb-2">Shipping Address</h3>
+<div class="bg-background p-4 border border-outline-variant/20 italic">
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                                Villa 14, Rosewood Gardens<br>
+                                Gulshan 2, Road 72<br>
+                                Dhaka 1212, Bangladesh
+                            </p>
+</div>
+</section>
+<!-- Itemized List -->
+<section>
+<h3 class="font-label-lg text-onyx-black uppercase tracking-widest mb-4 border-b border-outline-variant pb-2">Order Items (2)</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-20 bg-ivory-cream border border-outline-variant/30 p-1">
+<img class="w-full h-full object-cover" data-alt="Close up product shot of a minimalist, luxury perfume bottle with a heavy glass base and a sleek gold cap. The label reads SIORA COLLECTION - MIDNIGHT OUD. The lighting is soft and ethereal with golden glimmers on the glass. Professional product photography for an elite boutique backend." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUIKsP8i9AJAGqUSo1eUfH_Lfkdh9sBtZq25G9DKMA37cHeD8VC66cNLIPgXdxXilpOvr1aMZCZq1ZjxxL8Go9SIwEvJ2ENG2ttK0hmqUD6iyc9Sp8fUGBcgn5Ka3onX6OWgsijqXtbxSNXjYqZcTt24GEfIvNnGa_czxbVJ9j79GWNixwWZjNwthL5ZE6-WMBIf5P5Gc_6JEAkQRbIoidZcFy52-TQEjvx9c6VjrjOCNwihx-_nKx25hS4rpvls1C3kCQS1bHlK-s">
+</div>
+<div class="flex-1">
+<p class="font-label-lg text-onyx-black">Midnight Oud (100ml)</p>
+<p class="text-xs text-on-surface-variant">Qty: 1</p>
+</div>
+<p class="font-label-lg">৳ 8,500</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-16 h-20 bg-ivory-cream border border-outline-variant/30 p-1">
+<img class="w-full h-full object-cover" data-alt="Professional studio shot of a high-end perfume bottle with clear glass and champagne gold liquid inside. Minimalist white label with elegant black serif typography. The background is a soft, warm ivory tone with artistic shadows. Luxury e-commerce product imagery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOQs12dtcBIkPoGhjj7nC9MEqeUuZUHpob8cHfHGMVRFx-XG4irRVAueS0S6XGLuEdBeMPP4JDMFOrPP-r2dQDGI7nliMySO9lWQuGEU6CtRkLBI9foNlgplOgTMZijyO_SLo3VIgIVaHUGWE7SFkxd7vIyFGpMazQ46dTGnM7kLq4dmAT3Oj_xLKr750n_JtGxeZfa_8r_cXNQ_HR4RELX1QJgS6YaTzI78pZKokk3PRCIwYRLdWf6lPbKbXlsiD4hPGd3JQgNhry">
+</div>
+<div class="flex-1">
+<p class="font-label-lg text-onyx-black">Ethereal Rose (50ml)</p>
+<p class="text-xs text-on-surface-variant">Qty: 1</p>
+</div>
+<p class="font-label-lg">৳ 6,000</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-dashed border-outline-variant space-y-2">
+<div class="flex justify-between text-on-surface-variant font-body-md">
+<span class="">Subtotal</span>
+<span class="">৳ 14,500</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-body-md">
+<span class="">Shipping</span>
+<span class="">৳ 0.00</span>
+</div>
+<div class="flex justify-between text-onyx-black font-label-lg text-lg pt-2">
+<span class="">Total Amount</span>
+<span class="text-champagne-gold">৳ 14,500</span>
+</div>
+</div>
+</section>
+<!-- Order Timeline -->
+<section>
+<h3 class="font-label-lg text-onyx-black uppercase tracking-widest mb-6 border-b border-outline-variant pb-2">Order Progress</h3>
+<div class="relative pl-8 space-y-8">
+<div class="absolute left-[3px] top-0 bottom-0 w-[2px] bg-outline-variant"></div>
+<div class="relative">
+<div class="absolute -left-10 w-4 h-4 rounded-full bg-champagne-gold border-4 border-white"></div>
+<p class="font-label-lg text-onyx-black">Order Placed</p>
+<p class="text-xs text-on-surface-variant">Oct 24, 14:32</p>
+</div>
+<div class="relative">
+<div class="absolute -left-10 w-4 h-4 rounded-full bg-champagne-gold border-4 border-white"></div>
+<p class="font-label-lg text-onyx-black">Payment Confirmed</p>
+<p class="text-xs text-on-surface-variant">Oct 24, 14:45 • Card Ending in 4242</p>
+</div>
+<div class="relative">
+<div class="absolute -left-10 w-4 h-4 rounded-full bg-outline-variant border-4 border-white"></div>
+<p class="font-label-lg text-outline">Processing &amp; Packing</p>
+<p class="text-xs text-outline">Pending Action</p>
+</div>
+<div class="relative">
+<div class="absolute -left-10 w-4 h-4 rounded-full bg-outline-variant border-4 border-white"></div>
+<p class="font-label-lg text-outline">Shipped</p>
+<p class="text-xs text-outline">Not yet dispatched</p>
+</div>
+</div>
+</section>
+</div>
+<div class="p-8 border-t border-outline-variant/30 flex gap-4 bg-ivory-cream">
+<button class="flex-1 bg-onyx-black text-pure-white py-4 font-label-lg uppercase tracking-widest hover:bg-onyx-black/90 transition-all">
+                        Update Status
+                    </button>
+<button class="w-14 h-14 border border-onyx-black flex items-center justify-center hover:bg-onyx-black hover:text-pure-white transition-all">
+<span class="material-symbols-outlined">print</span>
+</button>
+</div>
+</div>
+<!-- Overlay for panel -->
+<div class="hidden fixed inset-0 bg-onyx-black/20 backdrop-blur-sm z-40 transition-opacity" id="overlay" onclick="toggleSidePanel()"></div>
+</main>
+</div>
+<script>
+        function toggleSidePanel() {
+            const panel = document.getElementById('detailPanel');
+            const overlay = document.getElementById('overlay');
+            if (panel.classList.contains('translate-x-full')) {
+                panel.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                panel.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleBulkBar() {
+            const bar = document.getElementById('bulkActionBar');
+            bar.classList.toggle('hidden');
+            bar.classList.toggle('flex');
+        }
+
+        // Micro-interaction: Checkbox logic simulation
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const checked = document.querySelectorAll('tbody input[type="checkbox"]:checked');
+                const bar = document.getElementById('bulkActionBar');
+                const countText = document.getElementById('selectedCount');
+                
+                if (checked.length > 0) {
+                    bar.classList.remove('hidden');
+                    bar.classList.add('flex');
+                    countText.innerText = `${checked.length} Order${checked.length > 1 ? 's' : ''} Selected`;
+                } else {
+                    bar.classList.add('hidden');
+                    bar.classList.remove('flex');
+                }
+            });
+        });
+    </script>
+
+</body></html>
