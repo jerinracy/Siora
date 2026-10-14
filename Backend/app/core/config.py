@@ -81,8 +81,6 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:5173"
     email_verify_expire_minutes: int = 60
     password_reset_expire_minutes: int = 30
-    google_client_id: str = ""
-    google_client_secret: str = ""
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",

@@ -4,11 +4,7 @@ import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
 
-import httpx
-from google.auth.transport import requests as google_requests
-from google.oauth2 import id_token as google_id_token
 from sqlalchemy import select
-from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -22,7 +18,6 @@ from app.core.security import (
 
 from app.modules.auth.models import EmailVerificationToken, PasswordResetToken
 from app.modules.auth.schemas import (
-    GoogleLoginRequest,
     LoginRequest,
     RegisterRequest,
 )
@@ -50,15 +45,9 @@ FORGOT_PASSWORD_MESSAGE = (
 REGISTER_SUCCESS_MESSAGE = (
     "Registration is successful. Please check your email and verify your account first."
 )
-GOOGLE_LOGIN_FAILED = "Google login failed"
-GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 
 
 class EmailNotVerifiedError(Exception):
-    pass
-
-
-class GoogleLoginError(Exception):
     pass
 
 
@@ -315,97 +304,6 @@ def authenticate_user(
 
     if not user.is_verified:
         raise EmailNotVerifiedError()
-
-    return user
-
-
-def exchange_google_code_for_id_token(code: str) -> str:
-    if not settings.google_client_id or not settings.google_client_secret:
-        raise GoogleLoginError("Google OAuth is not configured")
-
-    response = httpx.post(
-        GOOGLE_TOKEN_URL,
-        data={
-            "code": code,
-            "client_id": settings.google_client_id,
-            "client_secret": settings.google_client_secret,
-            "redirect_uri": "postmessage",
-            "grant_type": "authorization_code",
-        },
-        timeout=10,
-    )
-    response.raise_for_status()
-    token_payload = response.json()
-    id_token = token_payload.get("id_token")
-    if not id_token:
-        raise GoogleLoginError("Google token response did not include id_token")
-    return id_token
-
-
-def verify_google_id_token(id_token: str) -> dict:
-    if not settings.google_client_id:
-        raise GoogleLoginError("Google OAuth is not configured")
-    return google_id_token.verify_oauth2_token(
-        id_token,
-        google_requests.Request(),
-        settings.google_client_id,
-    )
-
-
-def authenticate_google_user(
-        db: Session,
-        data: GoogleLoginRequest,
-) -> User | None:
-    try:
-        google_token = exchange_google_code_for_id_token(data.code)
-        claims = verify_google_id_token(google_token)
-    except Exception as exc:
-        logger.warning("Google login failed during token verification: %s", exc)
-        raise GoogleLoginError() from exc
-
-    if claims.get("email_verified") is not True:
-        logger.warning("Google login failed because email was not verified")
-        raise GoogleLoginError()
-
-    google_sub = str(claims.get("sub") or "").strip()
-    email = str(claims.get("email") or "").strip().lower()
-    if not google_sub or not email:
-        logger.warning("Google login failed because required claims were missing")
-        raise GoogleLoginError()
-
-    user = db.scalar(select(User).where(User.google_sub == google_sub))
-    now = _utcnow()
-
-    if user is None:
-        user = db.scalar(select(User).where(func.lower(User.email) == email))
-        if user is not None:
-            user.google_sub = google_sub
-            if not user.is_verified:
-                user.is_verified = True
-                user.verified_at = now
-        else:
-            user = User(
-                email=email,
-                password_hash=None,
-                google_sub=google_sub,
-                first_name=str(claims.get("given_name") or "").strip() or email.split("@")[0],
-                last_name=str(claims.get("family_name") or "").strip() or "User",
-                role="customer",
-                is_active=True,
-                is_verified=True,
-                verified_at=now,
-            )
-            db.add(user)
-
-    if not user.is_active:
-        return None
-
-    try:
-        db.commit()
-        db.refresh(user)
-    except Exception:
-        db.rollback()
-        raise
 
     return user
 

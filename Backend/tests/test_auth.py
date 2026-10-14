@@ -3,38 +3,8 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.modules.auth.models import EmailVerificationToken
-from app.modules.auth.service import GOOGLE_LOGIN_FAILED
 from app.modules.users.models import User
 from tests.conftest import auth_header, login, register_user, unique_email
-
-
-def google_claims(
-    *,
-    sub: str = "google-sub-123",
-    email: str | None = None,
-    email_verified: bool = True,
-):
-    return {
-        "sub": sub,
-        "email": email or unique_email(),
-        "email_verified": email_verified,
-        "given_name": "Google",
-        "family_name": "User",
-        "picture": "https://example.com/avatar.jpg",
-    }
-
-
-def mock_google(monkeypatch, claims):
-    monkeypatch.setattr(settings, "google_client_id", "google-client-id")
-    monkeypatch.setattr(settings, "google_client_secret", "google-client-secret")
-    monkeypatch.setattr(
-        "app.modules.auth.service.exchange_google_code_for_id_token",
-        lambda code: "mock-id-token",
-    )
-    monkeypatch.setattr(
-        "app.modules.auth.service.verify_google_id_token",
-        lambda token: claims,
-    )
 
 
 def test_super_admin_login_from_env(client, monkeypatch):
@@ -169,137 +139,24 @@ def test_login_unknown_email(client):
     assert response.status_code == 401
 
 
-def test_google_login_creates_verified_user(client, monkeypatch):
-    claims = google_claims()
-    mock_google(monkeypatch, claims)
-
+def test_google_login_endpoint_is_removed(client):
     response = client.post("/api/auth/google", json={"code": "one-time-code"})
-    assert response.status_code == 200
-    body = response.json()
-    assert body["access_token"]
-    assert body["refresh_token"]
-    assert body["token_type"] == "bearer"
-
-    db = SessionLocal()
-    try:
-        stored = db.scalar(select(User).where(User.email == claims["email"]))
-        assert stored is not None
-        assert stored.is_verified is True
-        assert stored.google_sub == claims["sub"]
-        assert stored.password_hash is None
-        assert stored.role == "customer"
-    finally:
-        db.close()
+    assert response.status_code == 404
 
 
-def test_google_login_existing_google_user_does_not_duplicate(client, monkeypatch):
-    claims = google_claims()
-    mock_google(monkeypatch, claims)
-
-    first = client.post("/api/auth/google", json={"code": "one-time-code"})
-    second = client.post("/api/auth/google", json={"code": "one-time-code"})
-
-    assert first.status_code == 200
-    assert second.status_code == 200
-
-    db = SessionLocal()
-    try:
-        users = db.scalars(select(User).where(User.email == claims["email"])).all()
-        assert len(users) == 1
-    finally:
-        db.close()
-
-
-def test_google_login_links_existing_password_user(client, monkeypatch):
-    register, payload = register_user(client, verified=True)
-    assert register.status_code == 201
-    claims = google_claims(email=payload["email"])
-    mock_google(monkeypatch, claims)
-
-    response = client.post("/api/auth/google", json={"code": "one-time-code"})
-    assert response.status_code == 200
-
-    db = SessionLocal()
-    try:
-        users = db.scalars(select(User).where(User.email == payload["email"])).all()
-        assert len(users) == 1
-        assert users[0].google_sub == claims["sub"]
-        assert users[0].password_hash is not None
-    finally:
-        db.close()
-
-
-def test_google_login_verifies_existing_unverified_email_user(client, monkeypatch):
-    register, payload = register_user(client)
-    assert register.status_code == 201
-    claims = google_claims(email=payload["email"])
-    mock_google(monkeypatch, claims)
-
-    response = client.post("/api/auth/google", json={"code": "one-time-code"})
-    assert response.status_code == 200
+def test_user_without_password_hash_cannot_log_in(client):
+    _, payload = register_user(client, verified=True)
 
     db = SessionLocal()
     try:
         user = db.scalar(select(User).where(User.email == payload["email"]))
         assert user is not None
-        assert user.google_sub == claims["sub"]
-        assert user.is_verified is True
-        assert user.verified_at is not None
+        user.password_hash = None
+        db.commit()
     finally:
         db.close()
 
-
-def test_google_login_rejects_unverified_google_email(client, monkeypatch):
-    claims = google_claims(email_verified=False)
-    mock_google(monkeypatch, claims)
-
-    response = client.post("/api/auth/google", json={"code": "one-time-code"})
-    assert response.status_code == 401
-    assert response.json()["detail"] == GOOGLE_LOGIN_FAILED
-
-
-def test_google_login_rejects_bad_code(client, monkeypatch):
-    monkeypatch.setattr(settings, "google_client_id", "google-client-id")
-    monkeypatch.setattr(settings, "google_client_secret", "google-client-secret")
-
-    def fail_exchange(code):
-        raise RuntimeError("bad code")
-
-    monkeypatch.setattr(
-        "app.modules.auth.service.exchange_google_code_for_id_token",
-        fail_exchange,
-    )
-
-    response = client.post("/api/auth/google", json={"code": "bad-code"})
-    assert response.status_code == 401
-    assert response.json()["detail"] == GOOGLE_LOGIN_FAILED
-
-
-def test_google_login_rejects_bad_token_or_wrong_audience(client, monkeypatch):
-    monkeypatch.setattr(settings, "google_client_id", "google-client-id")
-    monkeypatch.setattr(settings, "google_client_secret", "google-client-secret")
-    monkeypatch.setattr(
-        "app.modules.auth.service.exchange_google_code_for_id_token",
-        lambda code: "bad-id-token",
-    )
-
-    def fail_verify(token):
-        raise ValueError("wrong audience")
-
-    monkeypatch.setattr("app.modules.auth.service.verify_google_id_token", fail_verify)
-
-    response = client.post("/api/auth/google", json={"code": "one-time-code"})
-    assert response.status_code == 401
-    assert response.json()["detail"] == GOOGLE_LOGIN_FAILED
-
-
-def test_google_only_user_password_login_returns_invalid_credentials(client, monkeypatch):
-    claims = google_claims()
-    mock_google(monkeypatch, claims)
-    google_response = client.post("/api/auth/google", json={"code": "one-time-code"})
-    assert google_response.status_code == 200
-
-    response = login(client, claims["email"], "password123")
+    response = login(client, payload["email"], "password123")
     assert response.status_code == 401
     assert response.json()["detail"] == "Invalid email or password"
 

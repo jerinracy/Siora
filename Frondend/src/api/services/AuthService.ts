@@ -57,20 +57,6 @@ export const AuthService = {
 
     return mapAuthResponse({ ...data, user: me.data })
   },
-  googleLogin: async (code: string): Promise<AuthResponse> => {
-    const { data } = await api.post<{ access_token: string; refresh_token: string; token_type: string }>(
-      endpoints.googleLogin,
-      { code },
-    )
-
-    const me = await api.get(endpoints.me, {
-      headers: {
-        Authorization: `Bearer ${data.access_token}`,
-      },
-    })
-
-    return mapAuthResponse({ ...data, user: me.data })
-  },
   register: async (payload: RegisterPayload): Promise<MessageResponse> => {
     const fallbackName = payload.email.split('@')[0] || payload.email
     const { data } = await api.post<MessageResponse>(endpoints.register, {

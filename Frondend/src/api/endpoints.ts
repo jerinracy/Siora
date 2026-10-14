@@ -1,6 +1,5 @@
 export const endpoints = {
   login: '/auth/login',
-  googleLogin: '/auth/google',
   logout: '/auth/logout',
   refresh: '/auth/refresh',
   me: '/auth/me',

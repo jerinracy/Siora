@@ -16,10 +16,6 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class GoogleLoginRequest(BaseModel):
-    code: str = Field(min_length=1)
-
-
 class VerifyEmailRequest(BaseModel):
     token: str = Field(min_length=1)
 

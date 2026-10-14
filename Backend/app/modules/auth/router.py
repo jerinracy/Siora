@@ -10,7 +10,6 @@ from app.core.principals import SuperAdminIdentity
 from app.core.rate_limit import login_rate_limiter, register_rate_limiter
 from app.core.security import decode_token
 from app.modules.auth.schemas import (
-    GoogleLoginRequest,
     ForgotPasswordRequest,
     LoginRequest,
     MessageResponse,
@@ -25,12 +24,9 @@ from app.modules.auth.schemas import (
 from app.modules.auth.service import (
     EmailNotVerifiedError,
     FORGOT_PASSWORD_MESSAGE,
-    GOOGLE_LOGIN_FAILED,
-    GoogleLoginError,
     REGISTER_SUCCESS_MESSAGE,
     RESEND_GENERIC_MESSAGE,
     VERIFY_GENERIC_ERROR,
-    authenticate_google_user,
     authenticate_user,
     create_access_token,
     create_tokens,
@@ -146,30 +142,6 @@ def login(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    return create_tokens(user)
-
-
-@router.post("/google", response_model=TokenResponse)
-def google_login(
-    data: GoogleLoginRequest,
-    db: Session = Depends(get_db),
-    _: None = Depends(login_rate_limiter),  # noqa: B008
-):
-    try:
-        user = authenticate_google_user(db, data)
-    except GoogleLoginError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=GOOGLE_LOGIN_FAILED,
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=GOOGLE_LOGIN_FAILED,
             headers={"WWW-Authenticate": "Bearer"},
         )
     return create_tokens(user)

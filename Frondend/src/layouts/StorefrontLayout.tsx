@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useGoogleLogin } from '@react-oauth/google'
 import { isAxiosError } from 'axios'
 import { useEffect, useState, type FormEvent } from 'react'
 import { useForm } from 'react-hook-form'
@@ -137,9 +136,8 @@ function AuthModal({ onClose, mode, onModeChange }: { onClose: () => void; mode:
   const [forgotPasswordSent, setForgotPasswordSent] = useState(false)
   const [authError, setAuthError] = useState<string | null>(null)
   const [authSuccess, setAuthSuccess] = useState<string | null>(null)
-  const [isForgotPasswordLoading, setIsForgotPasswordLoading] = useState(false)
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
-  const loginForm = useForm<LoginValues>({
+const [isForgotPasswordLoading, setIsForgotPasswordLoading] = useState(false)
+const loginForm = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
   })
   const signUpForm = useForm<SignUpValues>({
@@ -162,36 +160,6 @@ function AuthModal({ onClose, mode, onModeChange }: { onClose: () => void; mode:
     setAuthSuccess(null)
     onModeChange(nextMode)
   }
-
-  const googleLogin = useGoogleLogin({
-    flow: 'auth-code',
-    onSuccess: async ({ code }) => {
-      if (!code) {
-        setAuthError('Google login failed. Please try again.')
-        setIsGoogleLoading(false)
-        return
-      }
-      setIsGoogleLoading(true)
-      setAuthError(null)
-      setAuthSuccess(null)
-      try {
-        const response = await AuthService.googleLogin(code)
-        loginWithTokens(response.user, response.accessToken, response.refreshToken)
-        onClose()
-      } catch {
-        setAuthError('Google login failed. Please try again.')
-      } finally {
-        setIsGoogleLoading(false)
-      }
-    },
-    onError: () => {
-      setAuthError('Google login failed. Please try again.')
-      setIsGoogleLoading(false)
-    },
-    onNonOAuthError: () => {
-      setIsGoogleLoading(false)
-    },
-  })
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[#111111]/70 px-4 py-6 backdrop-blur-[2px]">
@@ -423,46 +391,16 @@ function AuthModal({ onClose, mode, onModeChange }: { onClose: () => void; mode:
         )}
 
         {!showForgotPassword ? (
-          <>
-            <div className="mt-6">
-              <div className="mb-4 flex items-center gap-3 text-white/40">
-                <div className="h-px flex-1 bg-white/10" />
-                <span className="text-[10px] font-medium uppercase tracking-[0.35em]">Or</span>
-                <div className="h-px flex-1 bg-white/10" />
-              </div>
-
-              <button
-                className="flex w-full items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#1b1b1b] px-4 py-3 text-sm font-medium text-white transition hover:border-champagne-gold hover:text-champagne-gold disabled:cursor-not-allowed disabled:opacity-60"
-                disabled={isGoogleLoading}
-                onClick={() => {
-                  setAuthError(null)
-                  setAuthSuccess(null)
-                  setIsGoogleLoading(true)
-                  googleLogin()
-                }}
-                type="button"
-              >
-                <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24">
-                  <path d="M21.805 10.023h-9.764v3.954h5.563c-.243 1.3-1.547 3.954-5.563 3.954-3.35 0-6.078-2.77-6.078-6.175s2.728-6.175 6.078-6.175c1.91 0 3.194.81 3.927 1.504l2.68-2.6C16.168 2.117 13.802 1 10.50 1 4.93 1 .95 5.08.95 10.756S4.93 20.51 10.5 20.51c6.035 0 10.05-4.232 10.05-10.197 0-.68-.073-1.195-.245-1.69z" fill="#EA4335"/>
-                  <path d="M3.78 6.89l3.56 2.61c.98-1.885 2.99-3.21 6.16-3.21 1.91 0 3.19.81 3.93 1.5l2.68-2.6C16.17 2.12 13.8 1 10.5 1c-3.96 0-7.4 2.18-9.02 5.39z" fill="#FBBC05"/>
-                  <path d="M10.5 20.51c2.78 0 5.13-.92 6.84-2.5l-3.18-2.7c-.9.61-2.07 1.04-3.66 1.04-2.69 0-4.99-1.82-5.8-4.29l-3.28 2.53C.95 17.2 5.1 20.51 10.5 20.51z" fill="#34A853"/>
-                  <path d="M21.805 10.023h-9.764v3.954h5.563c-.243 1.3-1.547 3.954-5.563 3.954-3.35 0-6.078-2.77-6.078-6.175S7.18 5.98 10.53 5.98c1.91 0 3.194.81 3.927 1.504l2.68-2.6C16.168 2.117 13.802 1 10.5 1 4.93 1 .95 5.08.95 10.756S4.93 20.51 10.5 20.51c6.035 0 10.05-4.232 10.05-10.197 0-.68-.073-1.195-.245-1.69z" fill="none"/>
-                </svg>
-                <span>{isGoogleLoading ? 'Connecting...' : 'Login With Google'}</span>
-              </button>
-            </div>
-
-            <p className="mt-6 text-center text-sm text-white/70">
-              {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
-              <button
-                className="font-medium text-champagne-gold transition hover:text-white"
-                onClick={() => handleModeChange(isLogin ? 'signup' : 'login')}
-                type="button"
-              >
-                {isLogin ? 'Create Account' : 'Login'}
-              </button>
-            </p>
-          </>
+          <p className="mt-6 text-center text-sm text-white/70">
+            {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
+            <button
+              className="font-medium text-champagne-gold transition hover:text-white"
+              onClick={() => handleModeChange(isLogin ? 'signup' : 'login')}
+              type="button"
+            >
+              {isLogin ? 'Create Account' : 'Login'}
+            </button>
+          </p>
         ) : null}
       </div>
     </div>
