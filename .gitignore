@@ -141,28 +141,28 @@ alembic.log
 
 #----------------------------------------------------------------------------
 
-#Uploaded media — ignore files, keep directory structure
-
-#----------------------------------------------------------------------------
+# Uploaded media — keep folder structure, ignore uploaded files
 
 /Backend/media/*
 !/Backend/media/.gitkeep
+
+# Keep required directories
 !/Backend/media/brands/
 !/Backend/media/homepage/
 !/Backend/media/general/
 !/Backend/media/products/
 
-/Backend/media/Brands/*
-!/Backend/media/Brands/.gitkeep
-
-/Backend/media/HomePage/*
-!/Backend/media/HomePage/.gitkeep
-
+# Ignore all files inside media directories
+/Backend/media/brands/*
+/Backend/media/homepage/*
 /Backend/media/general/*
-!/Backend/media/general/.gitkeep
+/Backend/media/products/*
 
-/Backend/media/Products/*
-!/Backend/media/Products/.gitkeep
+# Keep .gitkeep files
+!/Backend/media/brands/.gitkeep
+!/Backend/media/homepage/.gitkeep
+!/Backend/media/general/.gitkeep
+!/Backend/media/products/.gitkeep
 
 # ----------------------------------------------------------------------------
 # Node / JavaScript — React frontend
