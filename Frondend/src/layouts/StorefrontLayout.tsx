@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { isAxiosError } from 'axios'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Location } from 'react-router-dom'
@@ -9,6 +9,7 @@ import { logoUrl } from '../constants/brand'
 import { emptyHomePageContent } from '../constants/emptyHomePageContent'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { SocialIcon } from '../components/ui/SocialIcon'
+import { ProductSearchField } from '../components/search/ProductSearchField'
 import { AuthService } from '../api/services/AuthService'
 import { CategoryService } from '../api/services/CategoryService'
 import { useAuth } from '../context/AuthContext'
@@ -444,13 +445,14 @@ export function StorefrontHeader() {
     }
   }, [])
 
-  const handleSearchSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    if (searchTerm.trim()) {
-      navigate(`/products?brand=${encodeURIComponent(searchTerm.trim())}`)
-      setMobileSearchOpen(false)
-      setMobileMenuOpen(false)
-    }
+  const handleSearchSubmit = (term: string) => {
+    const query = term.trim()
+    if (!query) return
+    // `q` is the real product search (name + description); `brand` only matched
+    // brand slugs, so product names never resolved.
+    navigate(`/products?q=${encodeURIComponent(query)}`)
+    setMobileSearchOpen(false)
+    setMobileMenuOpen(false)
   }
 
   return (
@@ -458,18 +460,14 @@ export function StorefrontHeader() {
       <div className="flex w-full flex-col">
         <div className="grid min-h-[68px] grid-cols-[auto_1fr_auto] items-center border-b border-[#d8d3c8] px-margin-mobile md:grid-cols-[1fr_auto_1fr] md:px-margin-desktop">
           {/* Desktop Search Bar */}
-          <div className="hidden w-full max-w-[310px] items-center rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-[0_1px_0_rgba(17,17,17,0.04)] md:flex">
-            <MaterialIcon name="search" className="shrink-0 text-[20px] text-onyx-black/70" />
-            <form onSubmit={handleSearchSubmit} className="flex-1">
-              <input
-                className="ml-2 w-full border-none bg-transparent text-base font-normal text-[#2f2f2f] outline-none ring-0 placeholder:text-sm placeholder:font-normal placeholder:text-on-surface-variant/80 focus:border-none focus:outline-none focus:ring-0"
-                placeholder="Search for a scent..."
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </form>
-          </div>
+          <ProductSearchField
+            className="hidden w-full max-w-[310px] rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-[0_1px_0_rgba(17,17,17,0.04)] md:flex"
+            inputClassName="ml-2 w-full border-none bg-transparent text-base font-normal text-[#2f2f2f] outline-none ring-0 placeholder:text-sm placeholder:font-normal placeholder:text-on-surface-variant/80 focus:border-none focus:outline-none focus:ring-0"
+            onChange={setSearchTerm}
+            onSearch={handleSearchSubmit}
+            placeholder="Search for a scent..."
+            value={searchTerm}
+          />
 
           {/* Mobile Menu & Search Buttons */}
           <div className="flex items-center gap-1 md:hidden">
@@ -605,15 +603,16 @@ export function StorefrontHeader() {
         {/* Mobile Search Expandable Bar */}
         {mobileSearchOpen ? (
           <div className="border-b border-[#d8d3c8] bg-ivory-cream/70 px-margin-mobile py-2.5 md:hidden">
-            <form onSubmit={handleSearchSubmit} className="flex items-center rounded-full border border-[#d8d3c8] bg-pure-white px-3.5 py-2 shadow-sm">
-              <MaterialIcon name="search" className="shrink-0 text-[18px] text-onyx-black/70" />
-              <input
+            <div className="flex items-center gap-1">
+              <ProductSearchField
                 autoFocus
-                className="ml-2 w-full border-none bg-transparent text-sm text-[#2f2f2f] outline-none ring-0 placeholder:text-xs placeholder:text-on-surface-variant/80"
+                className="flex-1 rounded-full border border-[#d8d3c8] bg-pure-white px-3.5 py-2 shadow-sm"
+                iconClassName="shrink-0 text-[18px] text-onyx-black/70"
+                inputClassName="ml-2 w-full border-none bg-transparent text-sm text-[#2f2f2f] outline-none ring-0 placeholder:text-xs placeholder:text-on-surface-variant/80"
+                onChange={setSearchTerm}
+                onSearch={handleSearchSubmit}
                 placeholder="Search for a scent or brand..."
-                type="text"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
               />
               <button
                 type="button"
@@ -622,7 +621,7 @@ export function StorefrontHeader() {
               >
                 <MaterialIcon name="close" className="text-[18px]" />
               </button>
-            </form>
+            </div>
           </div>
         ) : null}
 
@@ -705,18 +704,17 @@ export function StorefrontHeader() {
 
           <div className="flex-1 space-y-6 overflow-y-auto p-5 custom-scrollbar">
             {/* Search in Drawer */}
-            <form
-              onSubmit={handleSearchSubmit}
-              className="flex items-center rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-sm"
-            >
-              <MaterialIcon name="search" className="shrink-0 text-[18px] text-onyx-black/60" />
-              <input
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search for a scent..."
-                className="ml-2 w-full bg-transparent text-sm text-onyx-black outline-none placeholder:text-on-surface-variant/70"
-              />
-            </form>
+            <ProductSearchField
+              className="rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-sm"
+              enabled={mobileMenuOpen}
+              iconClassName="shrink-0 text-[18px] text-onyx-black/60"
+              inputClassName="ml-2 w-full bg-transparent text-sm text-onyx-black outline-none placeholder:text-on-surface-variant/70"
+              onChange={setSearchTerm}
+              onNavigate={() => setMobileMenuOpen(false)}
+              onSearch={handleSearchSubmit}
+              placeholder="Search for a scent..."
+              value={searchTerm}
+            />
 
             {/* Navigation Links */}
             <nav className="space-y-1.5">

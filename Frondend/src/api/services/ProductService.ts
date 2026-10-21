@@ -68,8 +68,8 @@ export const ProductService = {
   delete: async (id: string | number): Promise<void> => {
     await api.delete(endpoints.deleteProduct(id))
   },
-  search: async (query: string): Promise<Product[]> => {
-    const { data } = await api.get(endpoints.products, { params: { q: query } })
+  search: async (query: string, limit = 100): Promise<Product[]> => {
+    const { data } = await api.get(endpoints.products, { params: { q: query, limit } })
     return (data ?? []).map(mapProduct)
   },
 }

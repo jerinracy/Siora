@@ -31,13 +31,14 @@ function StatusBanner({ status }: { status: StatusMessage | null }) {
 interface ChargeFormProps {
   charges: DeliveryCharges
   onSaved: (charges: DeliveryCharges) => void
+  status: StatusMessage | null
+  onStatusChange: (status: StatusMessage | null) => void
 }
 
-function DeliveryChargeForm({ charges, onSaved }: ChargeFormProps) {
+function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: ChargeFormProps) {
   const [inside, setInside] = useState(() => String(charges.insideDhakaCharge))
   const [outside, setOutside] = useState(() => String(charges.outsideDhakaCharge))
   const [threshold, setThreshold] = useState(() => String(charges.freeShippingMinSubtotal))
-  const [status, setStatus] = useState<StatusMessage | null>(null)
 
   const saveMutation = useMutation({
     mutationFn: () =>
@@ -50,11 +51,11 @@ function DeliveryChargeForm({ charges, onSaved }: ChargeFormProps) {
       setInside(String(saved.insideDhakaCharge))
       setOutside(String(saved.outsideDhakaCharge))
       setThreshold(String(saved.freeShippingMinSubtotal))
-      setStatus({ type: 'success', message: 'Delivery charges saved.' })
+      onStatusChange({ type: 'success', message: 'Delivery charges saved.' })
       onSaved(saved)
     },
     onError: () =>
-      setStatus({
+      onStatusChange({
         type: 'error',
         message: 'Could not save the delivery charges. Please try again.',
       }),
@@ -62,20 +63,20 @@ function DeliveryChargeForm({ charges, onSaved }: ChargeFormProps) {
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
-    setStatus(null)
+    onStatusChange(null)
 
     const insideValue = Number(inside)
     const outsideValue = Number(outside)
     if (inside.trim() === '' || Number.isNaN(insideValue) || insideValue < 0) {
-      setStatus({ type: 'error', message: 'Enter a valid non-negative inside Dhaka charge.' })
+      onStatusChange({ type: 'error', message: 'Enter a valid non-negative inside Dhaka charge.' })
       return
     }
     if (outside.trim() === '' || Number.isNaN(outsideValue) || outsideValue < 0) {
-      setStatus({ type: 'error', message: 'Enter a valid non-negative outside Dhaka charge.' })
+      onStatusChange({ type: 'error', message: 'Enter a valid non-negative outside Dhaka charge.' })
       return
     }
     if (threshold.trim() !== '' && Number(threshold) < 0) {
-      setStatus({ type: 'error', message: 'The free delivery threshold cannot be negative.' })
+      onStatusChange({ type: 'error', message: 'The free delivery threshold cannot be negative.' })
       return
     }
 
@@ -193,6 +194,9 @@ function DeliveryChargeForm({ charges, onSaved }: ChargeFormProps) {
  */
 export function AdminDeliverySettingsPage() {
   const queryClient = useQueryClient()
+  // Kept above the form so a save's success banner survives the remount caused
+  // by the form's `key` changing when the refreshed values arrive.
+  const [status, setStatus] = useState<StatusMessage | null>(null)
   const chargesQuery = useApiQuery({
     queryKey: ['delivery-charges'],
     queryFn: () => DeliveryChargeService.getForAdmin(),
@@ -236,6 +240,8 @@ export function AdminDeliverySettingsPage() {
         key={`${charges.insideDhakaCharge}-${charges.outsideDhakaCharge}-${charges.freeShippingMinSubtotal}`}
         charges={charges}
         onSaved={() => void queryClient.invalidateQueries({ queryKey: ['delivery-charges'] })}
+        onStatusChange={setStatus}
+        status={status}
       />
     </div>
   )

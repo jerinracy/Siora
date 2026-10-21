@@ -77,7 +77,11 @@ def read_admin_delivery_charges(
     db: Session = Depends(get_db),
     _: AuthPrincipal = Depends(require_admin("system_management")),
 ):
-    charges = get_delivery_charges(db)
+    # The admin screen is the source of truth for these amounts, so it must stay
+    # usable when the singleton row is missing (a drifted/fresh database, or a
+    # migration whose seed never ran). Bootstrapping here restores the intended
+    # defaults and unblocks checkout; customer-facing reads stay strict.
+    charges = get_delivery_charges(db, create=True)
     if charges is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
