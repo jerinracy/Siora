@@ -1,0 +1,71 @@
+# Root .dockerignore - applies when a build uses the repository root as its
+# context. The compose services build from ./Backend and ./Frondend, which each
+# have their own scoped .dockerignore. This file is the safety net for anyone
+# who runs `docker build -f Dockerfile .` from the repository root: it keeps
+# secrets, local databases, virtual environments and build output out of that
+# context too.
+
+# --- secrets (highest priority) ---
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.crt
+service-account*.json
+secrets/
+
+# --- local databases ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Python ---
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.egg-info/
+
+# --- Node ---
+**/node_modules/
+**/dist/
+**/dev-dist/
+**/.vite/
+**/coverage/
+**/.eslintcache
+**/*.tsbuildinfo
+
+# --- uploaded media (provided by a named volume at runtime) ---
+Backend/media/
+
+# --- caches, logs ---
+**/.cache/
+**/htmlcov/
+**/.coverage
+**/.coverage.*
+**/*.log
+
+# --- generated tooling artefacts ---
+**/graphify-out/
+**/.opencode/
+
+# --- VCS and editor noise ---
+.git/
+.gitignore
+**/.vscode/
+**/.idea/
+**/.DS_Store
+**/*.swp
+
+# --- docs ---
+**/README.md
+**/Plan.md
+**/API_LIST.md
+**/AGENTS.md

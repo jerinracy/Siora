@@ -1,0 +1,190 @@
+# ---------------------------------------------------------------------------
+# Siora - full local stack (build + run).
+#
+# For the target machine that has NO source code, use compose.prod.yaml instead:
+# it pulls the prebuilt images and never references a build context.
+#
+#   Frontend  http://localhost:${WEB_PORT:-8080}
+#   API       http://localhost:${WEB_PORT:-8080}/api   (proxied through nginx)
+#   Docs      http://localhost:${WEB_PORT:-8080}/docs
+#
+# Only the frontend port is published. Postgres, Redis and the API stay on the
+# internal compose network and are reachable by service name, not localhost.
+# ---------------------------------------------------------------------------
+
+name: siora
+
+x-backend-image: &backend-image
+  image: ${DOCKERHUB_USERNAME:-YOUR_DOCKERHUB_USERNAME}/siora-backend:${APP_VERSION:-1.0.0}
+
+# Shared by api, worker and migrate: same image, same env, same network.
+x-backend-env: &backend-env
+  APP_NAME: ${APP_NAME:-Siora API}
+  APP_ENV: ${APP_ENV:-production}
+  DEBUG: ${DEBUG:-false}
+  # Docker service name, never "localhost".
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-siora}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.docker}@postgres:5432/${POSTGRES_DB:-siora_db}
+  API_PREFIX: ${API_PREFIX:-/api}
+  REDIS_URL: redis://redis:6379/0
+  MEDIA_DIR: /app/media
+  MEDIA_STORAGE_BACKEND: ${MEDIA_STORAGE_BACKEND:-local}
+  MEDIA_MAX_SIZE_BYTES: ${MEDIA_MAX_SIZE_BYTES:-5242880}
+  CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:8080"]}
+  TRUSTED_HOSTS: ${TRUSTED_HOSTS:-["localhost","127.0.0.1","api","web"]}
+  RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY in .env.docker}
+  JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+  ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+  REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+  # Public origin of the storefront; used to build verification/reset links.
+  FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+  BREVO_API_KEY: ${BREVO_API_KEY:-}
+  BREVO_SENDER_EMAIL: ${BREVO_SENDER_EMAIL:-}
+  BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-Siora}
+  EMAIL_VERIFY_EXPIRE_MINUTES: ${EMAIL_VERIFY_EXPIRE_MINUTES:-60}
+  PASSWORD_RESET_EXPIRE_MINUTES: ${PASSWORD_RESET_EXPIRE_MINUTES:-30}
+  SUPERADMIN_EMAIL: ${SUPERADMIN_EMAIL:-}
+  SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:-}
+  SUPERADMIN_NAME: ${SUPERADMIN_NAME:-Super Admin}
+  SHIPPING_FLAT_RATE: ${SHIPPING_FLAT_RATE:-60}
+  FREE_SHIPPING_MIN_SUBTOTAL: ${FREE_SHIPPING_MIN_SUBTOTAL:-1000}
+  LOW_STOCK_THRESHOLD: ${LOW_STOCK_THRESHOLD:-5}
+  NOTIFICATIONS_WS_TICKET_TTL_SECONDS: ${NOTIFICATIONS_WS_TICKET_TTL_SECONDS:-30}
+  # Single API container, so Redis fan-out stays off. Raise only when running
+  # more than one api replica, otherwise notification events are dropped.
+  NOTIFICATIONS_REDIS_ENABLED: ${NOTIFICATIONS_REDIS_ENABLED:-false}
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-siora_db}
+      POSTGRES_USER: ${POSTGRES_USER:-siora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.docker}
+      # Deterministic collation so ordering matches the development machine.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siora} -d ${POSTGRES_DB:-siora_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    # No ports mapping on purpose: Postgres stays on the internal network.
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    # No volume: Redis is a Celery broker and a pub/sub fan-out, not a
+    # datastore. Nothing durable is expected to survive a restart.
+    # No ports mapping on purpose.
+
+  # One-shot Alembic run. api and worker wait for it to exit 0, so migrations
+  # can never execute concurrently or twice for a given deployment.
+  migrate:
+    <<: *backend-image
+    build:
+      context: ./Backend
+      dockerfile: ../Dockerfile
+    restart: "no"
+    environment: *backend-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *backend-image
+    build:
+      context: ./Backend
+      dockerfile: ../Dockerfile
+    restart: unless-stopped
+    environment: *backend-env
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --proxy-headers
+      - --forwarded-allow-ips=*
+    volumes:
+      - media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    # No ports mapping: the API is reached through the nginx proxy.
+
+  worker:
+    <<: *backend-image
+    build:
+      context: ./Backend
+      dockerfile: ../Dockerfile
+    restart: unless-stopped
+    environment: *backend-env
+    # Same Celery app and broker as the API. app.core.celery_app includes
+    # app.modules.auth.tasks, so verification and password-reset emails are
+    # picked up. Concurrency 2 is plenty for local testing.
+    command:
+      - celery
+      - -A
+      - app.core.celery_app.celery_app
+      - worker
+      - --loglevel=info
+      - --concurrency=2
+    # The image HEALTHCHECK probes an HTTP /health endpoint that only uvicorn
+    # serves, so it would report this worker unhealthy forever. Celery has no
+    # HTTP port; ping the worker through the broker instead.
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.core.celery_app.celery_app", "inspect", "ping", "--timeout", "5"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+    volumes:
+      - media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    # No Celery Beat: the app defines no scheduled tasks.
+
+  web:
+    image: ${DOCKERHUB_USERNAME:-YOUR_DOCKERHUB_USERNAME}/siora-frontend:${APP_VERSION:-1.0.0}
+    build:
+      context: ./Frondend
+      dockerfile: Dockerfile
+      args:
+        # Relative base URL: the bundle is host-agnostic and the browser
+        # calls its own origin, which nginx proxies to the API.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    restart: unless-stopped
+    ports:
+      # The only port exposed to the host.
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+    name: siora_pgdata
+  media:
+    name: siora_media

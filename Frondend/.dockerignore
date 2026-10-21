@@ -1,0 +1,42 @@
+# Build context is ./Frondend. Keep only what the production build needs.
+# Never bake VITE_API_BASE_URL secrets or local .env into the bundle.
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+
+# --- dependencies and build output are produced inside the image ---
+node_modules/
+dist/
+dev-dist/
+.vite/
+
+# --- local databases ---
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# --- caches, logs, coverage ---
+coverage/
+.eslintcache
+*.tsbuildinfo
+*.log
+.cache/
+
+# --- generated tooling artefacts and design exports ---
+graphify-out/
+design/
+
+# --- VCS and editor noise ---
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# --- docs not needed to build the bundle ---
+README.md
+API_LIST.md

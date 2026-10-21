@@ -5,7 +5,7 @@
 fastapi==0.141.1
 uvicorn[standard]==0.52.3
 python-multipart==0.0.32
-email-validator==2.3.1
+email-validator==2.3.0
 
 # --- Configuration / database ---
 pydantic==2.13.4
@@ -16,6 +16,8 @@ psycopg[binary]==3.3.4
 
 # --- Security ---
 PyJWT==2.13.0
+# Password hashing used by app/core/security.py (PasswordHash.recommended()).
+pwdlib==0.3.1
 passlib==1.7.4
 bcrypt==5.0.0
 argon2-cffi==25.1.0
@@ -28,7 +30,9 @@ redis==8.1.0
 pillow==12.3.0
 
 # --- HTML sanitisation (admin rich text descriptions) ---
-bleach==6.4.0
+# The `css` extra is required: app/utils/html_sanitize.py imports
+# bleach.css_sanitizer.CSSSanitizer, which needs tinycss2.
+bleach[css]==6.4.0
 
 # --- HTTP client ---
 requests==2.34.2

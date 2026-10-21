@@ -1,0 +1,58 @@
+# Build context is ./Backend. Keep only what the image actually needs.
+# Anything listed here is excluded from the context and cannot leak into the
+# image. Secrets and local state are the priority - exclude them explicitly.
+
+# --- secrets: never bake credentials into an image ---
+.env
+.env.*
+!.env.example
+
+# --- local state that must never ship ---
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- local databases ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- uploaded media: a named volume provides this at runtime ---
+media/
+media/**
+
+# --- caches, logs, coverage ---
+.cache/
+htmlcov/
+.coverage
+.coverage.*
+*.log
+
+# --- generated tooling artefacts ---
+graphify-out/
+.opencode/
+.opencode/**
+
+# --- VCS and editor noise ---
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# --- docs not needed at runtime ---
+README.md
+Plan.md
+API_LIST.md
+AGENTS.md
+alembic/README

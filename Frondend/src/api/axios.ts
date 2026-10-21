@@ -45,10 +45,41 @@ function redirectHomeFromAdmin() {
   }
 }
 
+/**
+ * Random id for the anonymous cart session key.
+ *
+ * `crypto.randomUUID()` is only exposed in a secure context (HTTPS or
+ * localhost). When the storefront is served over plain HTTP on a LAN address
+ * such as http://192.168.x.x:8080 the page is NOT a secure context, so
+ * `crypto.randomUUID` is `undefined` and calling it threw a TypeError inside
+ * the request interceptor - before axios sent anything. Every API call failed
+ * identically and no request ever reached the server.
+ *
+ * `crypto.getRandomValues` is available in insecure contexts, so prefer it and
+ * only fall back further if the Web Crypto API is missing entirely.
+ */
+function randomSessionId(): string {
+  const webCrypto = globalThis.crypto
+
+  if (typeof webCrypto?.randomUUID === 'function') {
+    return webCrypto.randomUUID()
+  }
+
+  if (typeof webCrypto?.getRandomValues === 'function') {
+    const bytes = webCrypto.getRandomValues(new Uint8Array(16))
+    bytes[6] = (bytes[6] & 0x0f) | 0x40
+    bytes[8] = (bytes[8] & 0x3f) | 0x80
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+  }
+
+  return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2, 10)}`
+}
+
 function getOrCreateCartSession(): string {
   let session = localStorage.getItem(CART_SESSION_KEY)
   if (!session) {
-    session = crypto.randomUUID()
+    session = randomSessionId()
     localStorage.setItem(CART_SESSION_KEY, session)
   }
   return session

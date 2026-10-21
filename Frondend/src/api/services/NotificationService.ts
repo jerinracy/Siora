@@ -57,6 +57,16 @@ function mapList(payload: {
 export function getNotificationsWsUrl(ticket: string): string {
   const base = getApiBaseUrl().replace(/\/api$/, '')
   const url = `${base}${endpoints.notificationsWsTicket.replace('/ws-ticket', '/ws')}`
+
+  // A relative base (e.g. "/api", used by the Docker/nginx deployment so the
+  // bundle stays host-agnostic) carries no scheme or host. Derive both from
+  // the page so the socket targets this origin instead of a missing host,
+  // which would otherwise produce the invalid "ws:///api/...".
+  if (url.startsWith('/')) {
+    const scheme = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
+    return `${scheme}${window.location.host}${url}?ticket=${encodeURIComponent(ticket)}`
+  }
+
   const protocol = url.startsWith('https://') ? 'wss://' : 'ws://'
   const withoutScheme = url.replace(/^https?:\/\//, '')
   return `${protocol}${withoutScheme}?ticket=${encodeURIComponent(ticket)}`
