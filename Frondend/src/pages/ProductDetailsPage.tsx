@@ -1,8 +1,10 @@
-import { useRef, useState, type ChangeEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
-import { LoadingState, StateView } from '../components/common/StateView'
+import { SmartImage } from '../components/ui/SmartImage'
+import { ProductDetailsSkeleton, Skeleton } from '../components/ui/Skeleton'
+import { StateView } from '../components/common/StateView'
 import { ImageLightbox } from '../components/common/ImageLightbox'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
@@ -11,6 +13,7 @@ import { useApiQuery } from '../hooks/useApiQuery'
 import { ProductService } from '../api/services/ProductService'
 import { ReviewService } from '../api/services/ReviewService'
 import { MediaService } from '../api/services/MediaService'
+import { preloadImages } from '../utils/imageCache'
 import {
   addToCartThenNavigate,
   extractCartError,
@@ -60,12 +63,15 @@ export function ProductDetailsPage() {
   const [submittingReview, setSubmittingReview] = useState(false)
   const [reviewError, setReviewError] = useState<string | null>(null)
 
+  // The gallery is small and immutable per product; warming it makes thumbnail
+  // switching instant and lets the lightbox open without a blank frame.
+  useEffect(() => {
+    const gallery = (product?.gallery ?? []).filter((url) => url !== product?.imageUrl)
+    if (gallery.length) preloadImages(gallery)
+  }, [product?.id, product?.gallery, product?.imageUrl])
+
   if (productQuery.isLoading) {
-    return (
-      <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
-        <LoadingState />
-      </main>
-    )
+    return <ProductDetailsSkeleton />
   }
 
   if (productQuery.isError || !product) {
@@ -212,7 +218,13 @@ export function ProductDetailsPage() {
             className="group relative mx-auto block aspect-[4/5] w-full max-w-[360px] cursor-zoom-in overflow-hidden bg-pure-white shadow-[0_12px_30px_rgba(17,17,17,0.04)]"
             onClick={openLightbox}
           >
-            <img className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105" src={displayImage} alt={product.name} />
+            <SmartImage
+              alt={product.name}
+              className="h-full w-full transition-all duration-500 group-hover:scale-105"
+              eager
+              imgClassName="h-full w-full object-cover"
+              src={displayImage}
+            />
             <span className="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-onyx-black/60 text-pure-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <MaterialIcon name="zoom_out_map" className="text-[20px]" />
             </span>
@@ -224,7 +236,12 @@ export function ProductDetailsPage() {
                 key={image}
                 onClick={() => setActiveImage(image)}
               >
-                <img className="h-full w-full object-cover" src={image} alt="" />
+                <SmartImage
+                  alt=""
+                  className="h-full w-full"
+                  imgClassName="h-full w-full object-cover"
+                  src={image}
+                />
               </button>
             ))}
             <button className="flex h-16 w-16 shrink-0 sm:h-auto sm:w-auto aspect-square items-center justify-center border border-outline-variant/30 bg-pure-white">
@@ -355,7 +372,13 @@ export function ProductDetailsPage() {
           </button>
         </div>
 
-        {reviewsQuery.isLoading ? <LoadingState /> : null}
+        {reviewsQuery.isLoading ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <Skeleton className="h-40 w-full rounded-[24px]" key={index} />
+            ))}
+          </div>
+        ) : null}
         {reviewsQuery.isError ? <StateView title="Could not load reviews" description="Unable to load product reviews." icon="error" /> : null}
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -377,10 +400,11 @@ export function ProductDetailsPage() {
               <p className="text-sm leading-7 text-stone-600">{review.review}</p>
 
               {review.image ? (
-                <img
-                  className="mt-5 h-40 w-full rounded-2xl object-cover"
-                  src={review.image}
+                <SmartImage
                   alt={`${review.name} review`}
+                  className="mt-5 h-40 w-full rounded-2xl"
+                  imgClassName="h-full w-full object-cover"
+                  src={review.image}
                 />
               ) : null}
             </article>
@@ -460,7 +484,12 @@ export function ProductDetailsPage() {
                   className="w-full rounded-lg border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-700 file:mr-4 file:rounded-full file:border-0 file:bg-stone-200 file:px-3 file:py-2 file:text-sm file:font-medium file:text-stone-700 hover:file:bg-stone-300"
                 />
                 {reviewImage ? (
-                  <img src={reviewImage} alt="Selected review preview" className="mt-4 h-32 w-full rounded-2xl object-cover" />
+                  <SmartImage
+                    alt="Selected review preview"
+                    className="mt-4 h-32 w-full rounded-2xl"
+                    imgClassName="h-full w-full object-cover"
+                    src={reviewImage}
+                  />
                 ) : null}
               </div>
 

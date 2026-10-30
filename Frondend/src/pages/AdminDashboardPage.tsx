@@ -3,6 +3,7 @@ import { Area, AreaChart, CartesianGrid, Cell, Legend, Pie, PieChart, Responsive
 import { formatCurrency, formatDate } from '../utils/format'
 import { Badge } from '../components/ui/Badge'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
+import { SmartImage } from '../components/ui/SmartImage'
 import { LoadingState, StateView } from '../components/common/StateView'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { DashboardService } from '../api/services/DashboardService'
@@ -178,7 +179,12 @@ export function AdminDashboardPage() {
               <div key={product.id} className="rounded-3xl border border-slate-300 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex items-center gap-4">
                   <div className="h-16 w-16 overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800">
-                    <img src={product.imageUrl} alt={product.name} className="h-full w-full object-cover" />
+                    <SmartImage
+                      alt={product.name}
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover"
+                      src={product.imageUrl}
+                    />
                   </div>
                   <div className="flex-1">
                     <p className="font-semibold text-slate-950 dark:text-slate-100">{product.name}</p>

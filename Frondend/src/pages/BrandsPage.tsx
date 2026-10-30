@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { LoadingState, StateView } from '../components/common/StateView'
+import { StateView } from '../components/common/StateView'
+import { Skeleton } from '../components/ui/Skeleton'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { BrandService } from '../api/services/BrandService'
 
@@ -11,8 +12,21 @@ export function BrandsPage() {
 
   if (brandsQuery.isLoading) {
     return (
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-4 md:px-6 lg:px-8">
-        <LoadingState />
+      <main aria-busy="true" className="mx-auto max-w-6xl px-4 pb-16 pt-4 md:px-6 lg:px-8">
+        <div className="mb-8 border-b border-stone-200 pb-6">
+          <Skeleton className="mb-3 h-3 w-28" />
+          <Skeleton className="h-9 w-52" />
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <div key={index} className="rounded-[28px] border border-stone-200 bg-white p-5">
+              <Skeleton className="mb-5 h-20 w-20 rounded-2xl" />
+              <Skeleton className="mb-3 h-6 w-2/3" />
+              <Skeleton className="mb-2 h-3 w-full" />
+              <Skeleton className="h-3 w-4/5" />
+            </div>
+          ))}
+        </div>
       </main>
     )
   }

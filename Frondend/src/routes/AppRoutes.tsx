@@ -1,39 +1,13 @@
-import { ReactElement } from 'react'
+import { lazy, Suspense, type ReactElement } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { AdminLayout } from '../layouts/AdminLayout'
 import { StorefrontLayout } from '../layouts/StorefrontLayout'
-import { AccountSettingsPage } from '../pages/AccountSettingsPage'
-import { AdminSettingsPage } from '../pages/AdminSettingsPage'
-import { AdminDashboardPage } from '../pages/AdminDashboardPage'
-import { AdminDeliverySettingsPage } from '../pages/AdminDeliverySettingsPage'
-import { AdminInventoryPage } from '../pages/AdminInventoryPage'
-import { AdminNotificationsPage } from '../pages/AdminNotificationsPage'
-import { AdminOrdersPage } from '../pages/AdminOrdersPage'
-import { AdminProductsPage } from '../pages/AdminProductsPage'
-import { AdminCategoriesPage } from '../pages/AdminCategoriesPage'
-import { AdminBrandsPage } from '../pages/AdminBrandsPage'
-import { AdminCollectionsPage } from '../pages/AdminCollectionsPage'
-import { AdminCouponsPage } from '../pages/AdminCouponsPage'
-import { AdminHomePageControlPage } from '../pages/AdminHomePageControlPage'
-import { AdminReportsPage } from '../pages/AdminReportsPage'
-import { CartDrawerPage } from '../pages/CartDrawerPage'
-import { BrandsPage } from '../pages/BrandsPage'
-import { CartPage } from '../pages/CartPage'
-import { CheckoutPage } from '../pages/CheckoutPage'
-import { CustomersPage } from '../pages/CustomersPage'
-import { FavoritesPage } from '../pages/FavoritesPage'
-import { HomePage } from '../pages/HomePage'
-import { ForgotPasswordPage } from '../pages/ForgotPasswordPage'
 import { LoginPage } from '../pages/LoginPage'
+import { ForgotPasswordPage } from '../pages/ForgotPasswordPage'
 import { RegisterPage } from '../pages/RegisterPage'
 import { VerifyEmailPage } from '../pages/VerifyEmailPage'
-import { NotFoundPage } from '../pages/NotFoundPage'
-import { OrderDetailsPage } from '../pages/OrderDetailsPage'
-import { OrderHistoryPage } from '../pages/OrderHistoryPage'
-import { ProductDetailsPage } from '../pages/ProductDetailsPage'
-import { ProductsPage } from '../pages/ProductsPage'
 import { ResetPasswordPage } from '../pages/ResetPasswordPage'
-import { AdminUsersPage } from '../pages/AdminUsersPage'
+import { NotFoundPage } from '../pages/NotFoundPage'
+import { AdminPageSkeleton } from '../components/ui/Skeleton'
 import {
   CHECKOUT_AUTH_MESSAGE,
   ORDER_HISTORY_AUTH_MESSAGE,
@@ -42,6 +16,99 @@ import {
 import { useAuth } from '../context/AuthContext'
 import { ACCESS_TOKEN_KEY } from '../constants/storage'
 import { getAccessTokenRole, isAdminRole, isSuperAdminRole } from '../utils/auth'
+
+/**
+ * Storefront and admin pages are split into route chunks. The storefront shell
+ * stays eager (so the header never disappears during navigation) and each
+ * layout owns its own Suspense boundary around the outlet.
+ *
+ * This keeps the initial download free of the admin dashboard's charting
+ * library and the TipTap editor, which together dominated the old single
+ * 1.7 MB bundle.
+ */
+const AdminLayout = lazy(() =>
+  import('../layouts/AdminLayout').then((module) => ({ default: module.AdminLayout })),
+)
+
+const HomePage = lazy(() =>
+  import('../pages/HomePage').then((module) => ({ default: module.HomePage })),
+)
+const BrandsPage = lazy(() =>
+  import('../pages/BrandsPage').then((module) => ({ default: module.BrandsPage })),
+)
+const ProductsPage = lazy(() =>
+  import('../pages/ProductsPage').then((module) => ({ default: module.ProductsPage })),
+)
+const ProductDetailsPage = lazy(() =>
+  import('../pages/ProductDetailsPage').then((module) => ({ default: module.ProductDetailsPage })),
+)
+const FavoritesPage = lazy(() =>
+  import('../pages/FavoritesPage').then((module) => ({ default: module.FavoritesPage })),
+)
+const CartPage = lazy(() =>
+  import('../pages/CartPage').then((module) => ({ default: module.CartPage })),
+)
+const CartDrawerPage = lazy(() =>
+  import('../pages/CartDrawerPage').then((module) => ({ default: module.CartDrawerPage })),
+)
+const CheckoutPage = lazy(() =>
+  import('../pages/CheckoutPage').then((module) => ({ default: module.CheckoutPage })),
+)
+const AccountSettingsPage = lazy(() =>
+  import('../pages/AccountSettingsPage').then((module) => ({ default: module.AccountSettingsPage })),
+)
+const OrderHistoryPage = lazy(() =>
+  import('../pages/OrderHistoryPage').then((module) => ({ default: module.OrderHistoryPage })),
+)
+const OrderDetailsPage = lazy(() =>
+  import('../pages/OrderDetailsPage').then((module) => ({ default: module.OrderDetailsPage })),
+)
+
+const AdminDashboardPage = lazy(() =>
+  import('../pages/AdminDashboardPage').then((module) => ({ default: module.AdminDashboardPage })),
+)
+const AdminProductsPage = lazy(() =>
+  import('../pages/AdminProductsPage').then((module) => ({ default: module.AdminProductsPage })),
+)
+const AdminCategoriesPage = lazy(() =>
+  import('../pages/AdminCategoriesPage').then((module) => ({ default: module.AdminCategoriesPage })),
+)
+const AdminBrandsPage = lazy(() =>
+  import('../pages/AdminBrandsPage').then((module) => ({ default: module.AdminBrandsPage })),
+)
+const AdminCollectionsPage = lazy(() =>
+  import('../pages/AdminCollectionsPage').then((module) => ({ default: module.AdminCollectionsPage })),
+)
+const AdminInventoryPage = lazy(() =>
+  import('../pages/AdminInventoryPage').then((module) => ({ default: module.AdminInventoryPage })),
+)
+const AdminNotificationsPage = lazy(() =>
+  import('../pages/AdminNotificationsPage').then((module) => ({ default: module.AdminNotificationsPage })),
+)
+const AdminOrdersPage = lazy(() =>
+  import('../pages/AdminOrdersPage').then((module) => ({ default: module.AdminOrdersPage })),
+)
+const CustomersPage = lazy(() =>
+  import('../pages/CustomersPage').then((module) => ({ default: module.CustomersPage })),
+)
+const AdminUsersPage = lazy(() =>
+  import('../pages/AdminUsersPage').then((module) => ({ default: module.AdminUsersPage })),
+)
+const AdminCouponsPage = lazy(() =>
+  import('../pages/AdminCouponsPage').then((module) => ({ default: module.AdminCouponsPage })),
+)
+const AdminHomePageControlPage = lazy(() =>
+  import('../pages/AdminHomePageControlPage').then((module) => ({ default: module.AdminHomePageControlPage })),
+)
+const AdminReportsPage = lazy(() =>
+  import('../pages/AdminReportsPage').then((module) => ({ default: module.AdminReportsPage })),
+)
+const AdminDeliverySettingsPage = lazy(() =>
+  import('../pages/AdminDeliverySettingsPage').then((module) => ({ default: module.AdminDeliverySettingsPage })),
+)
+const AdminSettingsPage = lazy(() =>
+  import('../pages/AdminSettingsPage').then((module) => ({ default: module.AdminSettingsPage })),
+)
 
 function SuperAdminRouteGuard({ children }: { children: ReactElement }) {
   const { user, isLoading } = useAuth()
@@ -70,7 +137,17 @@ function AdminRouteGuard() {
     return <Navigate to="/" replace />
   }
 
-  return <AdminLayout />
+  return (
+    <Suspense
+      fallback={(
+        <div className="min-h-screen bg-slate-100 p-6 dark:bg-slate-950">
+          <AdminPageSkeleton />
+        </div>
+      )}
+    >
+      <AdminLayout />
+    </Suspense>
+  )
 }
 
 function RedirectAdminAwayFromStorefront({ children }: { children: ReactElement }) {
@@ -153,7 +230,6 @@ export function AppRoutes() {
       <Route path="admin" element={<AdminRouteGuard />}>
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboardPage />} />
-        <Route path="products" element={<AdminProductsPage />} />
         <Route path="products" element={<AdminProductsPage />} />
         <Route path="categories" element={<AdminCategoriesPage />} />
         <Route path="brands" element={<AdminBrandsPage />} />

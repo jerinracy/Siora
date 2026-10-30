@@ -1,14 +1,16 @@
-import { Outlet } from 'react-router-dom'
-import { useMemo, useState } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import { Suspense, useMemo, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { AdminCatalogProvider } from '../context/AdminCatalogContext'
 import { NotificationProvider } from '../context/NotificationContext'
 import { AdminSidebar } from '../components/admin/AdminSidebar'
 import { AdminTopBar } from '../components/admin/AdminTopBar'
+import { AdminPageSkeleton } from '../components/ui/Skeleton'
 import { useAdminSidebar } from '../hooks/useAdminSidebar'
 
 export function AdminLayout() {
   const { user, logout } = useAuth()
+  const location = useLocation()
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const { collapsed, toggleCollapsed } = useAdminSidebar()
 
@@ -34,7 +36,11 @@ export function AdminLayout() {
             <div className="flex min-w-0 flex-1 flex-col">
               <AdminTopBar user={user} onLogout={logout} onOpenSidebar={() => setMobileSidebarOpen(true)} />
               <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8">
-                <Outlet />
+                <Suspense fallback={<AdminPageSkeleton />}>
+                  <div className="siora-page-enter" key={location.pathname}>
+                    <Outlet />
+                  </div>
+                </Suspense>
               </main>
             </div>
           </div>

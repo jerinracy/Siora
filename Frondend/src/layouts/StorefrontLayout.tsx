@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { isAxiosError } from 'axios'
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Location } from 'react-router-dom'
@@ -9,6 +9,7 @@ import { logoUrl } from '../constants/brand'
 import { emptyHomePageContent } from '../constants/emptyHomePageContent'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { SocialIcon } from '../components/ui/SocialIcon'
+import { PageSkeleton } from '../components/ui/Skeleton'
 import { ProductSearchField } from '../components/search/ProductSearchField'
 import { AuthService } from '../api/services/AuthService'
 import { CategoryService } from '../api/services/CategoryService'
@@ -494,7 +495,11 @@ export function StorefrontHeader() {
             <img 
               alt="SIORA Logo" 
               className="h-auto w-[90px] object-contain sm:w-[100px] md:w-[120px]" 
+              decoding="async"
+              fetchPriority="high"
+              height={340}
               src={logoUrl} 
+              width={962}
             />
           </Link>
 
@@ -690,7 +695,14 @@ export function StorefrontHeader() {
         >
           <div className="flex items-center justify-between border-b border-[#e7ddcf] p-5">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-              <img alt="SIORA Logo" className="h-7 w-auto object-contain" src={logoUrl} />
+              <img
+                alt="SIORA Logo"
+                className="h-7 w-auto object-contain"
+                decoding="async"
+                height={340}
+                src={logoUrl}
+                width={962}
+              />
             </Link>
             <button
               type="button"
@@ -820,12 +832,17 @@ export function StorefrontHeader() {
 export function StorefrontLayout() {
   const { content } = useHomePageContent()
   const { footer } = content ?? emptyHomePageContent
+  const location = useLocation()
 
   return (
     <div className="min-h-screen bg-ivory-cream text-onyx-black">
       <StorefrontHeader />
-      <div className="pt-[120px]">
-        <Outlet />
+      <div className="pt-[120px]" key={location.pathname}>
+        <Suspense fallback={<PageSkeleton />}>
+          <div className="siora-page-enter">
+            <Outlet />
+          </div>
+        </Suspense>
       </div>
 
       <footer className="mt-10 border-t border-white/10 bg-[#0f0f0f] text-white">

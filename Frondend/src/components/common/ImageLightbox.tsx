@@ -69,6 +69,8 @@ export function ImageLightbox({ images, index, alt, onClose, onIndexChange }: Im
           <img
             alt={`${alt} — image ${index + 1} of ${total}`}
             className="relative max-h-full max-w-full object-contain"
+            decoding="async"
+            draggable={false}
             src={currentImage}
           />
         ) : null}

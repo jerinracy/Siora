@@ -18,6 +18,23 @@ from app.core.database import get_db
 logger = logging.getLogger("siora")
 
 
+class ImmutableStaticFiles(StaticFiles):
+    """Serve uploaded media with a long-lived, immutable cache header.
+
+    Uploads are stored under UUID filenames and never overwritten, so the
+    browser can keep a decoded copy for a year and skip the request entirely on
+    later visits.
+    """
+
+    async def get_response(self, path, scope):  # type: ignore[override]
+        response = await super().get_response(path, scope)
+        if response.status_code == 200:
+            response.headers["Cache-Control"] = (
+                "public, max-age=31536000, immutable"
+            )
+        return response
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Capture the running loop so sync handlers can schedule realtime sends,
@@ -48,7 +65,7 @@ def create_app() -> FastAPI:
     media_path.mkdir(parents=True, exist_ok=True)
     app.mount(
         "/media",
-        StaticFiles(directory=media_path),
+        ImmutableStaticFiles(directory=media_path),
         name="media",
     )
 

@@ -1,4 +1,5 @@
 import { inferMediaType } from '../../utils/mediaUpload'
+import { SmartImage } from '../ui/SmartImage'
 
 interface HomePageMediaProps {
   src: string
@@ -9,6 +10,7 @@ interface HomePageMediaProps {
   loop?: boolean
   muted?: boolean
   controls?: boolean
+  eager?: boolean
 }
 
 export function HomePageMedia({
@@ -20,6 +22,7 @@ export function HomePageMedia({
   loop = false,
   muted = true,
   controls = false,
+  eager = false,
 }: HomePageMediaProps) {
   if (!src) {
     return null
@@ -39,5 +42,13 @@ export function HomePageMedia({
     )
   }
 
-  return <img alt={alt} className={className} src={src} />
+  return (
+    <SmartImage
+      alt={alt}
+      className={className}
+      eager={eager}
+      imgClassName="h-full w-full object-cover"
+      src={src}
+    />
+  )
 }

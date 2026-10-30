@@ -1,10 +1,12 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { Product } from '../../types/models'
 import { useFavoriteToggle } from '../../hooks/useFavoriteToggle'
 import { formatCurrency } from '../../utils/format'
 import { MaterialIcon } from '../ui/MaterialIcon'
+import { SmartImage } from '../ui/SmartImage'
 
-export function ProductCard({ product }: { product: Product }) {
+export const ProductCard = memo(function ProductCard({ product }: { product: Product }) {
   const { isFavorite, handleFavoriteToggle } = useFavoriteToggle()
   const favorite = isFavorite(product.id)
 
@@ -12,10 +14,11 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="perfume-card group relative bg-pure-white">
       <Link to={`/products/${product.slug}`} className="block">
         <div className="relative aspect-[3/4] overflow-hidden bg-surface-container-low">
-          <img
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src={product.imageUrl}
+          <SmartImage
             alt={product.name}
+            className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+            imgClassName="h-full w-full object-cover"
+            src={product.imageUrl}
           />
         </div>
       </Link>
@@ -43,4 +46,4 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
     </article>
   )
-}
+})

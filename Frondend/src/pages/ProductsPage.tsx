@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/common/ProductCard'
 import { ProductFilters } from '../components/common/ProductFilters'
-import { LoadingState, StateView } from '../components/common/StateView'
+import { StateView } from '../components/common/StateView'
+import { ProductGridSkeleton } from '../components/ui/Skeleton'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { ProductFilterService } from '../api/services/CollectionService'
@@ -68,6 +69,7 @@ export function ProductsPage() {
         ...(searchTerm ? { q: searchTerm } : {}),
         limit: CATALOG_PAGE_LIMIT,
       }),
+    keepPreviousData: true,
   })
 
   const filteredList = useMemo(() => listQuery.data ?? [], [listQuery.data])
@@ -253,7 +255,7 @@ export function ProductsPage() {
         </div>
 
         <div className="flex flex-1 flex-col gap-6">
-          {listQuery.isLoading ? <LoadingState /> : null}
+          {listQuery.isLoading ? <ProductGridSkeleton count={PAGE_SIZE} /> : null}
           {listQuery.isError ? (
             <StateView
               actionLabel="Retry"
@@ -277,7 +279,12 @@ export function ProductsPage() {
             />
           ) : null}
 
-          <section className="grid gap-gutter sm:grid-cols-2 xl:grid-cols-3">
+          <section
+            aria-busy={listQuery.isFetching}
+            className={`grid gap-gutter transition-opacity duration-200 sm:grid-cols-2 xl:grid-cols-3 ${
+              listQuery.isFetching && !listQuery.isLoading ? 'opacity-60' : 'opacity-100'
+            }`}
+          >
             {list.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

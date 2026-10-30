@@ -3,6 +3,7 @@ import { Button } from '../components/ui/Button'
 import { CheckoutLink } from '../components/auth/AuthGuards'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { useCart } from '../context/CartContext'
+import { SmartImage } from '../components/ui/SmartImage'
 import { formatCurrency } from '../utils/format'
 
 export function CartPage() {
@@ -33,10 +34,11 @@ export function CartPage() {
               className="grid grid-cols-[80px_1fr] gap-3.5 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-[0_1px_0_rgba(17,17,17,0.02)] sm:grid-cols-[120px_1fr_auto] sm:gap-4 sm:p-5"
               key={item.id}
             >
-              <img
-                className="aspect-[3/4] w-20 rounded-xl object-cover sm:w-full"
-                src={item.product.imageUrl}
+              <SmartImage
                 alt={item.product.name}
+                className="aspect-[3/4] w-20 rounded-xl sm:w-full"
+                imgClassName="h-full w-full object-cover"
+                src={item.product.imageUrl}
               />
 
               <div className="min-w-0">

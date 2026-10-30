@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AddProductModal } from '../components/admin/AddProductModal'
 import { Product } from '../types/models'
 import { Badge } from '../components/ui/Badge'
+import { SmartImage } from '../components/ui/SmartImage'
 import { useAdminCatalog } from '../context/AdminCatalogContext'
 
 const getStatus = (product: Product) => {
@@ -120,7 +121,12 @@ export function AdminProductsPage() {
                   <tr key={product.id} className="border-b border-slate-300 last:border-0 dark:border-slate-800">
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">
-                        <img src={product.imageUrl} alt={product.name} className="h-14 w-14 rounded-3xl object-cover" />
+                        <SmartImage
+                          alt={product.name}
+                          className="h-14 w-14 shrink-0 rounded-3xl"
+                          imgClassName="h-full w-full object-cover"
+                          src={product.imageUrl}
+                        />
                         <div>
                           <p className="font-semibold text-slate-900 dark:text-slate-100">{product.name}</p>
                           <p className="text-xs text-slate-600 dark:text-slate-400">{product.brand}</p>

@@ -1,9 +1,9 @@
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AccountSettingsShell } from '../components/common/AccountSettingsShell'
 import { StateView } from '../components/common/StateView'
 import { Button } from '../components/ui/Button'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
+import { SmartImage } from '../components/ui/SmartImage'
 import { HISTORY_MENU_ID, type SettingsTab } from '../hooks/useAccountSettings'
 import { useOrderHistory } from '../hooks/useOrderHistory'
 import { orderStatusClass } from '../utils/orderStatus'
@@ -21,9 +21,7 @@ const PREVIEW_LIMIT = 3
  * than a broken-image glyph.
  */
 function OrderPreviewThumb({ item }: { item: Order['items'][number] }) {
-  const [failed, setFailed] = useState(false)
-
-  if (!item.imageUrl || failed) {
+  if (!item.imageUrl) {
     return (
       <span
         aria-hidden="true"
@@ -35,12 +33,12 @@ function OrderPreviewThumb({ item }: { item: Order['items'][number] }) {
   }
 
   return (
-    <img
-      src={item.imageUrl}
+    <SmartImage
       alt={item.productName}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className="h-14 w-14 shrink-0 rounded-xl border border-[#ece5d8] object-cover"
+      className="h-14 w-14 shrink-0 rounded-xl border border-[#ece5d8]"
+      fallback={<MaterialIcon name="image_not_supported" className="text-[18px]" />}
+      imgClassName="h-full w-full object-cover"
+      src={item.imageUrl}
     />
   )
 }

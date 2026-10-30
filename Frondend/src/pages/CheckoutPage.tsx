@@ -6,6 +6,7 @@ import { AddressModal } from '../components/common/AddressModal'
 import { StateView } from '../components/common/StateView'
 import { Button } from '../components/ui/Button'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
+import { SmartImage } from '../components/ui/SmartImage'
 import { CHECKOUT_DRAFT_KEY } from '../constants/storage'
 import { useAddressBook } from '../hooks/useAddressBook'
 import { useAuth } from '../context/AuthContext'
@@ -79,28 +80,36 @@ const textareaClass =
  * glyph - the fallback is a designed state, not an error state.
  */
 function SummaryThumbnail({ item }: { item: CartItem }) {
-  const [failed, setFailed] = useState(false)
   const source = item.product.imageUrl
+  const monogram = (item.product.brand || item.product.name || 'Siora').trim().charAt(0) || 'S'
 
-  if (!source || failed) {
-    const monogram = (item.product.brand || item.product.name || 'Siora').trim().charAt(0)
+  const fallback = (
+    <span
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center rounded-lg bg-gradient-to-br from-[#f6efe3] to-[#e9dcc6] text-[17px] font-semibold uppercase text-[#a8843f]"
+    >
+      {monogram}
+    </span>
+  )
+
+  if (!source) {
     return (
       <span
         aria-hidden="true"
         className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#f6efe3] to-[#e9dcc6] text-[17px] font-semibold uppercase text-[#a8843f]"
       >
-        {monogram || 'S'}
+        {monogram}
       </span>
     )
   }
 
   return (
-    <img
-      src={source}
+    <SmartImage
       alt={item.product.name}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className="h-16 w-16 shrink-0 rounded-lg border border-[#eee7da] object-cover"
+      className="h-16 w-16 shrink-0 rounded-lg border border-[#eee7da]"
+      fallback={fallback}
+      imgClassName="h-full w-full object-cover"
+      src={source}
     />
   )
 }

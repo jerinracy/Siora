@@ -4,6 +4,7 @@ import { CheckoutLink } from '../components/auth/AuthGuards'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { useCart } from '../context/CartContext'
 import { formatCurrency } from '../utils/format'
+import { SmartImage } from '../components/ui/SmartImage'
 
 export function CartDrawerPage() {
   const { items, total } = useCart()
@@ -22,7 +23,12 @@ export function CartDrawerPage() {
             </div>
           ) : items.map((item) => (
             <article className="flex gap-4" key={item.id}>
-              <img className="h-28 w-20 object-cover" src={item.product.imageUrl} alt="" />
+              <SmartImage
+                alt={item.product.name}
+                className="h-28 w-20"
+                imgClassName="h-full w-full object-cover"
+                src={item.product.imageUrl}
+              />
               <div className="flex-1">
                 <h2 className="font-label-lg">{item.product.name}</h2>
                 <p className="text-sm text-on-surface-variant">{item.size}</p>

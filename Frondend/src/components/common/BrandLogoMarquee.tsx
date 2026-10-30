@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { resolveMediaUrl } from '../../api/utils/mediaUrl'
+import { SmartImage } from '../ui/SmartImage'
 import type { Brand } from '../../types/models'
 
 /**
@@ -26,10 +27,10 @@ function BrandTile({
   return (
     <div className="flex h-20 w-32 shrink-0 items-center justify-center bg-[#f4f4f4] p-4 sm:h-28 sm:w-44 sm:p-6">
       {logoUrl ? (
-        <img
+        <SmartImage
           alt={brand.name}
-          className="max-h-full max-w-full object-contain"
-          loading="lazy"
+          className="flex h-full w-full items-center justify-center"
+          imgClassName="max-h-full max-w-full object-contain"
           onError={onError}
           src={logoUrl}
         />

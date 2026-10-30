@@ -6,6 +6,7 @@ import { AccountSettingsShell } from '../components/common/AccountSettingsShell'
 import { Button } from '../components/ui/Button'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
+import { SmartImage } from '../components/ui/SmartImage'
 import { OrderService } from '../api/services/OrderService'
 import { useToast } from '../context/ToastContext'
 import { HISTORY_MENU_ID, type SettingsTab } from '../hooks/useAccountSettings'
@@ -17,9 +18,7 @@ import type { Order } from '../types/models'
 
 /** Line thumbnail. Falls back when the product was deleted after the order. */
 function LineThumbnail({ item }: { item: Order['items'][number] }) {
-  const [failed, setFailed] = useState(false)
-
-  if (!item.imageUrl || failed) {
+  if (!item.imageUrl) {
     return (
       <span
         aria-hidden="true"
@@ -31,12 +30,12 @@ function LineThumbnail({ item }: { item: Order['items'][number] }) {
   }
 
   return (
-    <img
-      src={item.imageUrl}
+    <SmartImage
       alt={item.productName}
-      loading="lazy"
-      onError={() => setFailed(true)}
-      className="h-16 w-16 shrink-0 rounded-xl border border-[#ece5d8] object-cover"
+      className="h-16 w-16 shrink-0 rounded-xl border border-[#ece5d8]"
+      fallback={<MaterialIcon name="image_not_supported" className="text-[20px]" />}
+      imgClassName="h-full w-full object-cover"
+      src={item.imageUrl}
     />
   )
 }

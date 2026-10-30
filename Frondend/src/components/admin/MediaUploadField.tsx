@@ -3,6 +3,7 @@ import { ImageIcon, Upload, Video } from 'lucide-react'
 import { MediaService } from '../../api/services/MediaService'
 import { resolveMediaUrl } from '../../api/utils/mediaUrl'
 import { inferMediaType, validateMediaFile, type MediaType } from '../../utils/mediaUpload'
+import { SmartImage } from '../ui/SmartImage'
 
 const labelClass = 'mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400'
 
@@ -142,7 +143,12 @@ export function MediaUploadField({
           {previewType === 'video' ? (
             <video src={resolvedUrl} className="h-40 w-full object-cover" muted controls playsInline />
           ) : (
-            <img alt={`${label} preview`} className="h-40 w-full object-cover" src={resolvedUrl} />
+            <SmartImage
+              alt={`${label} preview`}
+              className="h-40 w-full"
+              imgClassName="h-full w-full object-cover"
+              src={resolvedUrl}
+            />
           )}
           <div className="flex items-center justify-between gap-3 border-t border-slate-300 px-4 py-3 dark:border-slate-800">
             <p className="truncate text-xs text-slate-600 dark:text-slate-400">
@@ -168,5 +174,12 @@ export function SlideMediaPreview({ src, alt }: { src: string; alt: string }) {
     return <video src={resolvedUrl} className="h-24 w-full rounded-2xl object-cover sm:w-40" muted playsInline />
   }
 
-  return <img alt={alt} className="h-24 w-full rounded-2xl object-cover sm:w-40" src={resolvedUrl} />
+  return (
+    <SmartImage
+      alt={alt}
+      className="h-24 w-full rounded-2xl sm:w-40"
+      imgClassName="h-full w-full object-cover"
+      src={resolvedUrl}
+    />
+  )
 }

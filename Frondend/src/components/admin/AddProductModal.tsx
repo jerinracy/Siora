@@ -7,6 +7,7 @@ import { CollectionService } from '../../api/services/CollectionService'
 import { MediaService } from '../../api/services/MediaService'
 import { resolveMediaUrl } from '../../api/utils/mediaUrl'
 import { RichTextEditor } from './RichTextEditor'
+import { SmartImage } from '../ui/SmartImage'
 import { hasRichTextContent } from '../../utils/richText'
 import type { Brand, Category, Collection, Product } from '../../types/models'
 
@@ -671,7 +672,12 @@ export function AddProductModal({ open, onClose, onSubmit, existingProducts, pro
                     {visibleMediaItems.map((item) => (
                       <div key={item.id} className="group relative overflow-hidden rounded-3xl border border-slate-300 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
                         {item.mediaType === 'image' ? (
-                          <img src={resolveMediaUrl(item.previewUrl)} alt={item.name} className="h-28 w-full object-cover" />
+                          <SmartImage
+                            alt={item.name}
+                            className="h-28 w-full"
+                            imgClassName="h-full w-full object-cover"
+                            src={resolveMediaUrl(item.previewUrl)}
+                          />
                         ) : (
                           <video src={resolveMediaUrl(item.previewUrl)} className="h-28 w-full object-cover" muted />
                         )}

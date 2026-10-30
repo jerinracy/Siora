@@ -13,8 +13,14 @@ import './styles/index.css'
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 60_000,
+      // Catalog data is effectively static for a shopping session. Keeping it
+      // warm avoids refetch churn when navigating between pages, while staying
+      // short enough that admin dashboards do not go visibly stale.
+      staleTime: 2 * 60_000,
+      gcTime: 30 * 60_000,
+      retry: 1,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
     },
   },
 })

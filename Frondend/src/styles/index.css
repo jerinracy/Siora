@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -324,5 +321,155 @@ input[type='range']::-webkit-slider-runnable-track {
 
   .siora-rich-text h3 {
     font-size: 1.125rem;
+  }
+}
+
+/* ── Motion & loading primitives ─────────────────────────────────────────
+   Transform/opacity-only animations keep the storefront on the compositor.
+   Everything here is disabled by the reduced-motion block at the bottom. */
+
+@keyframes siora-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes siora-shimmer {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+@layer components {
+  .siora-page-enter {
+    animation: siora-page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .siora-skeleton,
+  .siora-img-skeleton {
+    background-color: #ece7df;
+    background-image: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 80%
+    );
+    background-repeat: no-repeat;
+    background-size: 220% 100%;
+    animation: siora-shimmer 1.5s ease-in-out infinite;
+  }
+
+  .siora-skeleton {
+    display: block;
+    border-radius: 0.5rem;
+  }
+
+  .siora-img-shell {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: #f1ece4;
+  }
+
+  .siora-img-shell[data-loaded='true'] {
+    background-color: transparent;
+  }
+
+  .siora-img-shell > .siora-img {
+    display: block;
+  }
+
+  .siora-img-shell:not([data-loaded='true']) > .siora-img {
+    visibility: hidden;
+  }
+
+  .siora-img-skeleton {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .siora-img-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1ece4;
+    color: #a8a29e;
+  }
+
+  /* Gentle lift for product cards; transform-only so it never triggers layout. */
+  .perfume-card {
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Search suggestions: short, local entrance so the panel feels attached to
+     the field instead of popping into existence. */
+  .siora-dropdown-enter {
+    animation: siora-dropdown-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .siora-img-shell[data-loaded='true'] > .siora-img {
+    animation: siora-image-in 260ms ease-out;
+  }
+}
+
+@keyframes siora-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes siora-image-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .perfume-card:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Keyboard users get the same affordance as mouse users. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #c9a24b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .siora-page-enter,
+  .siora-skeleton,
+  .siora-img-skeleton {
+    animation: none !important;
   }
 }

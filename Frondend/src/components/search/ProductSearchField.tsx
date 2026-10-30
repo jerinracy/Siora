@@ -5,6 +5,7 @@ import { useApiQuery } from '../../hooks/useApiQuery'
 import type { Product } from '../../types/models'
 import { formatCurrency } from '../../utils/format'
 import { MaterialIcon } from '../ui/MaterialIcon'
+import { SmartImage } from '../ui/SmartImage'
 
 /** Suggestions stay quiet until the shopper has typed something meaningful. */
 export const SEARCH_MIN_LENGTH = 3
@@ -170,7 +171,7 @@ export function ProductSearchField({
 
       {showDropdown ? (
         <div
-          className="absolute left-0 right-0 top-[calc(100%+0.55rem)] z-[60] overflow-hidden rounded-2xl border border-[#e7ddcf] bg-[#fffdfa] shadow-[0_24px_60px_rgba(17,17,17,0.18)]"
+          className="siora-dropdown-enter absolute left-0 right-0 top-[calc(100%+0.55rem)] z-[60] overflow-hidden rounded-2xl border border-[#e7ddcf] bg-[#fffdfa] shadow-[0_24px_60px_rgba(17,17,17,0.18)]"
           id={listId}
           role="listbox"
         >
@@ -202,10 +203,10 @@ export function ProductSearchField({
                   >
                     <span className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-container-low">
                       {product.imageUrl ? (
-                        <img
+                        <SmartImage
                           alt=""
-                          className="h-full w-full object-cover"
-                          loading="lazy"
+                          className="h-full w-full"
+                          imgClassName="h-full w-full object-cover"
                           src={product.imageUrl}
                         />
                       ) : (

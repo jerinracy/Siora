@@ -6,6 +6,7 @@ import { resolveMediaUrl } from '../api/utils/mediaUrl'
 import { BrandModal, type BrandFormValues } from '../components/admin/BrandModal'
 import { LoadingState, StateView } from '../components/common/StateView'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
+import { SmartImage } from '../components/ui/SmartImage'
 import { useApiQuery } from '../hooks/useApiQuery'
 import type { Brand, ID } from '../types/models'
 
@@ -189,10 +190,16 @@ export function AdminBrandsPage() {
                     <td className="py-4 pl-2">
                       <div className="flex items-center gap-3">
                         {brand.logoUrl ? (
-                          <img
-                            src={resolveMediaUrl(brand.logoUrl)}
+                          <SmartImage
                             alt={`${brand.name} logo`}
-                            className="h-12 w-12 rounded-2xl border border-slate-300 object-contain dark:border-slate-800"
+                            className="h-12 w-12 shrink-0 rounded-2xl border border-slate-300 dark:border-slate-800"
+                            fallback={(
+                              <span className={`flex h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br ${brand.accent ?? 'from-amber-400 to-orange-600'} text-sm font-semibold text-white`}>
+                                {brand.initials}
+                              </span>
+                            )}
+                            imgClassName="h-full w-full object-contain"
+                            src={resolveMediaUrl(brand.logoUrl)}
                           />
                         ) : (
                           <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${brand.accent ?? 'from-amber-400 to-orange-600'} text-sm font-semibold text-white`}>

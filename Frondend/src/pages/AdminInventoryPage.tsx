@@ -5,6 +5,7 @@ import { AddProductModal } from '../components/admin/AddProductModal'
 import { formatCurrency } from '../utils/format'
 import { Badge } from '../components/ui/Badge'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
+import { SmartImage } from '../components/ui/SmartImage'
 import { useAdminCatalog } from '../context/AdminCatalogContext'
 import type { ID, Product } from '../types/models'
 
@@ -124,7 +125,12 @@ export function AdminInventoryPage() {
                   <tr key={product.id} className="hover:bg-slate-50 dark:hover:bg-slate-900">
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-4">
-                        <img src={product.imageUrl} alt={product.name} className="h-16 w-16 rounded-3xl object-cover" />
+                        <SmartImage
+                          alt={product.name}
+                          className="h-16 w-16 shrink-0 rounded-3xl"
+                          imgClassName="h-full w-full object-cover"
+                          src={product.imageUrl}
+                        />
                         <div>
                           <p className="font-semibold text-slate-950 dark:text-slate-100">{product.name}</p>
                           <p className="text-sm text-slate-600 dark:text-slate-400">{product.brand}</p>

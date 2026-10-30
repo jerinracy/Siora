@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Badge } from '../ui/Badge'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
 import { MaterialIcon } from '../ui/MaterialIcon'
+import { SmartImage } from '../ui/SmartImage'
 import { resolveMediaUrl } from '../../api/utils/mediaUrl'
 import { useToast } from '../../context/ToastContext'
 import { deliveryAreaLabel } from '../../utils/deliveryQuote'
@@ -243,10 +244,11 @@ export function OrderDetailsModal({
                       >
                         <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900">
                           {item.imageUrl ? (
-                            <img
-                              src={resolveMediaUrl(item.imageUrl)}
+                            <SmartImage
                               alt={item.productName}
-                              className="h-full w-full object-cover"
+                              className="h-full w-full"
+                              imgClassName="h-full w-full object-cover"
+                              src={resolveMediaUrl(item.imageUrl)}
                             />
                           ) : (
                             <span className="flex h-full w-full items-center justify-center text-slate-400">

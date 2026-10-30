@@ -7,7 +7,8 @@ import 'swiper/css'
 import { ProductCard } from '../components/common/ProductCard'
 import { BrandLogoMarquee } from '../components/common/BrandLogoMarquee'
 import { HomePageMedia } from '../components/common/HomePageMedia'
-import { LoadingState, StateView } from '../components/common/StateView'
+import { StateView } from '../components/common/StateView'
+import { HomePageSkeleton, ProductCardSkeleton } from '../components/ui/Skeleton'
 import { Button } from '../components/ui/Button'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { useHomePageContent } from '../context/HomePageContentContext'
@@ -43,11 +44,7 @@ export function HomePage() {
   }
 
   if (homepageLoading) {
-    return (
-      <main>
-        <LoadingState />
-      </main>
-    )
+    return <HomePageSkeleton />
   }
 
   if (homepageError || !content) {
@@ -67,7 +64,7 @@ export function HomePage() {
       <section className="mx-auto max-w-container-max px-margin-mobile pt-4 md:px-margin-desktop md:pt-6">
         <div className="siora-hero-frame relative aspect-[1.91/1] w-full max-h-[582px] min-h-[322px] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-siora md:min-h-[462px]">
           <Swiper
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            autoplay={{ delay: 5500, disableOnInteraction: true, pauseOnMouseEnter: true }}
             className="h-full"
             loop
             modules={[Autoplay]}
@@ -77,13 +74,14 @@ export function HomePage() {
             }}
             speed={500}
           >
-            {heroSlides.map((slide) => (
+            {heroSlides.map((slide, index) => (
               <SwiperSlide key={slide.id}>
                 <div className="relative h-full w-full overflow-hidden">
                   <HomePageMedia
                     alt={slide.title}
                     autoPlay
                     className="h-full w-full object-cover opacity-85"
+                    eager={index === 0}
                     loop
                     muted
                     src={slide.image}
@@ -199,11 +197,17 @@ export function HomePage() {
             View All
           </Button>
         </div>
-        {productsQuery.isLoading ? <LoadingState /> : null}
+        {productsQuery.isLoading ? (
+          <div className="grid gap-gutter sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <ProductCardSkeleton key={index} />
+            ))}
+          </div>
+        ) : null}
         {productsQuery.isError ? <StateView title="Could not load products" description="Unable to load new arrivals." actionLabel="Retry" onAction={() => void productsQuery.refetch()} icon="error" /> : null}
         {products.length > 0 ? (
           <Swiper
-            autoplay={{ delay: 2000, disableOnInteraction: false }}
+            autoplay={{ delay: 4500, disableOnInteraction: true, pauseOnMouseEnter: true }}
             breakpoints={{
               640: { slidesPerView: 2 },
               1024: { slidesPerView: 4 },
@@ -212,6 +216,7 @@ export function HomePage() {
             modules={[Autoplay]}
             slidesPerView={1}
             spaceBetween={32}
+            speed={650}
           >
             {products.map((product) => (
               <SwiperSlide className="h-auto" key={product.id}>
