@@ -288,3 +288,46 @@ export interface NotificationFilters {
   skip?: number
   limit?: number
 }
+
+export interface CmsPage {
+  id: number
+  slug: string
+  title: string
+  content: string
+  metaDescription?: string | null
+  isPublished: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CmsPageListItem {
+  id: number
+  slug: string
+  title: string
+  metaDescription?: string | null
+  isPublished: boolean
+  updatedAt: string
+}
+
+export interface ContactInquiryPayload {
+  name: string
+  email: string
+  phone?: string
+  subject: string
+  order_id?: string
+  message: string
+}
+
+export interface ContactInquiryRecord {
+  id: number
+  name: string
+  email: string
+  phone?: string | null
+  subject: string
+  orderId?: string | null
+  message: string
+  isRead: boolean
+  createdAt: string
+}
+
+

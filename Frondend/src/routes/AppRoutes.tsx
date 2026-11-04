@@ -63,6 +63,12 @@ const OrderHistoryPage = lazy(() =>
 const OrderDetailsPage = lazy(() =>
   import('../pages/OrderDetailsPage').then((module) => ({ default: module.OrderDetailsPage })),
 )
+const ContentPage = lazy(() =>
+  import('../pages/ContentPage').then((module) => ({ default: module.ContentPage })),
+)
+const ContactPage = lazy(() =>
+  import('../pages/ContactPage').then((module) => ({ default: module.ContactPage })),
+)
 
 const AdminDashboardPage = lazy(() =>
   import('../pages/AdminDashboardPage').then((module) => ({ default: module.AdminDashboardPage })),
@@ -108,6 +114,9 @@ const AdminDeliverySettingsPage = lazy(() =>
 )
 const AdminSettingsPage = lazy(() =>
   import('../pages/AdminSettingsPage').then((module) => ({ default: module.AdminSettingsPage })),
+)
+const AdminPagesPage = lazy(() =>
+  import('../pages/AdminPagesPage').then((module) => ({ default: module.AdminPagesPage })),
 )
 
 function SuperAdminRouteGuard({ children }: { children: ReactElement }) {
@@ -212,6 +221,21 @@ export function AppRoutes() {
             </RequireAuth>
           )}
         />
+        {/* Dynamic & Policy Pages */}
+        <Route path="privacy-policy" element={<ContentPage slug="privacy-policy" />} />
+        <Route path="terms" element={<ContentPage slug="terms" />} />
+        <Route path="terms-and-conditions" element={<ContentPage slug="terms" />} />
+        <Route path="refund-policy" element={<ContentPage slug="refund-policy" />} />
+        <Route path="returns" element={<ContentPage slug="refund-policy" />} />
+        <Route path="shipping-policy" element={<ContentPage slug="shipping-policy" />} />
+        <Route path="delivery-info" element={<ContentPage slug="shipping-policy" />} />
+        <Route path="about" element={<ContentPage slug="about" />} />
+        <Route path="our-story" element={<ContentPage slug="about" />} />
+        <Route path="authenticity-guarantee" element={<ContentPage slug="authenticity-guarantee" />} />
+        <Route path="faq" element={<ContentPage slug="faq" />} />
+        <Route path="contact" element={<ContactPage />} />
+        <Route path="contact-us" element={<ContactPage />} />
+        <Route path="pages/:slug" element={<ContentPage />} />
       </Route>
       <Route
         path="login"
@@ -248,6 +272,7 @@ export function AppRoutes() {
         />
         <Route path="coupons" element={<AdminCouponsPage />} />
         <Route path="home-page" element={<AdminHomePageControlPage />} />
+        <Route path="pages" element={<AdminPagesPage />} />
         <Route path="reports" element={<AdminReportsPage />} />
         <Route path="delivery-charges" element={<AdminDeliverySettingsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />

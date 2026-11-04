@@ -3,6 +3,7 @@ import {
   BarChart3,
   Box,
   ChevronLeft,
+  FileText,
   FolderTree,
   Home,
   Layers,
@@ -40,6 +41,7 @@ const navItems = [
   { to: '/admin/coupons', label: 'Discounts', icon: Percent },
   { to: '/admin/delivery-charges', label: 'Delivery Charges', icon: Truck },
   { to: '/admin/home-page', label: 'Home Page Control', icon: LayoutPanelLeft },
+  { to: '/admin/pages', label: 'Pages & Content', icon: FileText },
   { to: '/admin/reports', label: 'Analytics', icon: BarChart3 },
 ]
 

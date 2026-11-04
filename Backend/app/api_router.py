@@ -10,6 +10,7 @@ from app.modules.media.router import router as media_router
 from app.modules.notifications.router import router as notifications_router
 from app.modules.notifications.ws import router as notifications_ws_router
 from app.modules.orders.router import router as orders_router
+from app.modules.pages.router import router as pages_router
 from app.modules.products.router import router as products_router
 from app.modules.superadmin.router import router as superadmin_router
 from app.modules.users.router import router as users_router
@@ -58,6 +59,10 @@ api_router.include_router(
 
 api_router.include_router(
     superadmin_router,
+)
+
+api_router.include_router(
+    pages_router,
 )
 
 api_router.include_router(

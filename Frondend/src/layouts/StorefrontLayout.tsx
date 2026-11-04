@@ -831,7 +831,8 @@ export function StorefrontHeader() {
 
 export function StorefrontLayout() {
   const { content } = useHomePageContent()
-  const { footer } = content ?? emptyHomePageContent
+  const footer = content?.footer?.brandTitle ? content.footer : emptyHomePageContent.footer
+  const footerSections = footer.sections && footer.sections.length > 0 ? footer.sections : emptyHomePageContent.footer.sections
   const location = useLocation()
 
   return (
@@ -871,7 +872,7 @@ export function StorefrontLayout() {
           </div>
 
           <div className="grid gap-8 sm:grid-cols-2 lg:min-w-[420px] lg:grid-cols-2">
-            {footer.sections.map((section) => (
+            {footerSections.map((section) => (
               <div key={section.id}>
                 <h4 className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-white/90">
                   {section.title}
@@ -896,8 +897,32 @@ export function StorefrontLayout() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 px-margin-mobile py-4 text-center text-sm text-white/60 md:px-margin-desktop">
-          {footer.copyright}
+        <div className="border-t border-white/10 px-margin-mobile py-6 text-sm text-white/60 md:px-margin-desktop">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <div>
+              <p>{footer.copyright || emptyHomePageContent.footer.copyright}</p>
+              <p className="mt-1 text-xs text-white/40">
+                100% Genuine Imported Perfumes · Hand-Inspected & Certified
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs tracking-wider text-white/60">
+              <Link to="/privacy-policy" className="transition hover:text-white">
+                Privacy Policy
+              </Link>
+              <span>·</span>
+              <Link to="/terms" className="transition hover:text-white">
+                Terms of Service
+              </Link>
+              <span>·</span>
+              <Link to="/refund-policy" className="transition hover:text-white">
+                Refunds & Exchanges
+              </Link>
+              <span>·</span>
+              <Link to="/shipping-policy" className="transition hover:text-white">
+                Shipping Policy
+              </Link>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

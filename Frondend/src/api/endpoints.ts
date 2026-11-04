@@ -59,4 +59,12 @@ export const endpoints = {
   mediaUpload: '/media/upload',
   superadminAdmins: '/superadmin/admins',
   superadminAdminDetails: (id: number | string) => `/superadmin/admins/${id}`,
+  pages: '/pages',
+  pageDetails: (slug: string) => `/pages/${slug}`,
+  contactInquiry: '/pages/contact-inquiry',
+  adminPages: '/admin/pages',
+  adminPageDetails: (id: number | string) => `/admin/pages/${id}`,
+  adminInquiries: '/admin/pages/inquiries',
+  adminInquiryDetails: (id: number | string) => `/admin/pages/inquiries/${id}`,
+  adminInquiryToggleRead: (id: number | string) => `/admin/pages/inquiries/${id}/read`,
 }
