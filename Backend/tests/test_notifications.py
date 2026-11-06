@@ -913,6 +913,29 @@ def test_websocket_delivers_notification_after_commit(client):
         assert data["created_at"].startswith("20")
 
 
+def test_websocket_accessible_both_with_and_without_api_prefix(client):
+    _, admin = make_admin(client)
+    ticket1 = client.post(
+        "/api/admin/notifications/ws-ticket",
+        headers=auth_header(admin["access_token"]),
+    ).json()["ticket"]
+
+    with client.websocket_connect(
+        f"/api/admin/notifications/ws?ticket={ticket1}"
+    ) as ws:
+        ws.send_text("ping")
+
+    ticket2 = client.post(
+        "/api/admin/notifications/ws-ticket",
+        headers=auth_header(admin["access_token"]),
+    ).json()["ticket"]
+
+    with client.websocket_connect(
+        f"/admin/notifications/ws?ticket={ticket2}"
+    ) as ws:
+        ws.send_text("ping")
+
+
 def test_notification_persists_without_any_websocket_client(client):
     """Delivery is best-effort; the row must exist even with no socket open."""
     _, admin = make_admin(client)

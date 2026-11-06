@@ -18,7 +18,7 @@ interface CartContextValue {
    * server-authoritative state that has already been applied to the context, so
    * navigating straight after the await can never show a stale bag.
    */
-  addToCart: (product: Product, size?: string, quantity?: number) => Promise<Cart>
+  addToCart: (product: Product, size?: string, quantity?: number, variantId?: ID) => Promise<Cart>
   updateQuantity: (itemId: ID, quantity: number) => Promise<void>
   removeFromCart: (itemId: ID) => Promise<void>
   clearCart: () => Promise<void>
@@ -74,11 +74,17 @@ export function CartProvider({ children }: PropsWithChildren) {
     [items],
   )
 
-  const addToCart = async (product: Product, size: string = product.sizes[0] ?? 'Standard', quantity: number = 1) => {
+  const addToCart = async (
+    product: Product,
+    size: string = product.sizes[0] ?? 'Standard',
+    quantity: number = 1,
+    variantId?: ID,
+  ) => {
     const cart = await CartService.add({
       productId: product.id,
       size,
       quantity: Math.max(1, quantity),
+      variantId,
     })
     applyCart(cart)
     return cart

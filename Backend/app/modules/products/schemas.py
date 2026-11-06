@@ -111,6 +111,41 @@ class ProductImageOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ProductVariantBase(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    sku: str | None = Field(default=None, max_length=100)
+    stock: int = Field(default=0, ge=0)
+    price: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
+    compare_at_price: Decimal | None = Field(default=None, max_digits=10, decimal_places=2)
+    image_url: str | None = Field(default=None, max_length=500)
+    description: str | None = None
+    is_active: bool = True
+
+
+class ProductVariantCreate(ProductVariantBase):
+    product_id: int | None = None
+
+
+class ProductVariantUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    sku: str | None = Field(default=None, max_length=100)
+    stock: int | None = Field(default=None, ge=0)
+    price: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
+    compare_at_price: Decimal | None = Field(default=None, max_digits=10, decimal_places=2)
+    image_url: str | None = Field(default=None, max_length=500)
+    description: str | None = None
+    is_active: bool | None = None
+
+
+class ProductVariantOut(ProductVariantBase):
+    id: int
+    product_id: int
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class ProductCreate(BaseModel):
     name: str = Field(min_length=1, max_length=255)
     slug: str | None = Field(default=None, max_length=255)
@@ -161,6 +196,7 @@ class ProductOut(BaseModel):
     is_active: bool
     is_featured: bool
     images: list[ProductImageOut]
+    variants: list[ProductVariantOut] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
 

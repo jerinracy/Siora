@@ -41,7 +41,7 @@ export function InquiryDetailModal({
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-950 sm:p-8">
+      <div className="relative w-full max-w-3xl rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-950 sm:p-8">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-5 dark:border-slate-800">
           <div>

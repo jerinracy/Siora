@@ -21,6 +21,10 @@ import type {
   SliderDestinationType,
 } from '../types/models'
 
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
+import { Sliders, Share2, PanelBottom } from 'lucide-react'
+
 interface SlideFormValues {
   image: string
   eyebrow: string
@@ -42,17 +46,16 @@ const emptySlideForm: SlideFormValues = {
 }
 
 const inputClass =
-  'w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+  'w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100'
 
-const labelClass = 'mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400'
+const labelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-slate-600 dark:text-slate-400'
 
-function SectionCard({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+function SectionCard({ title, children }: { title: string; description?: string; children: ReactNode }) {
   return (
-    <section className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-      <div className="mb-6">
-        <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">{title}</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{description}</p>
-      </div>
+    <section className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+      <h2 className="border-b border-slate-100 pb-2.5 mb-4 text-sm font-bold tracking-tight text-slate-900 dark:border-slate-800 dark:text-slate-100 sm:text-base">
+        {title}
+      </h2>
       {children}
     </section>
   )
@@ -379,16 +382,33 @@ function AdminHomePageControlForm({
   }
 
   return (
-    <div className="mx-auto max-w-container-max space-y-6">
-      <div className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <p className="text-sm uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">Storefront</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">Home Page Control</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-          Manage hero slider images, collection backgrounds, footer copy, and social links shown on the public homepage.
-        </p>
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Storefront" title="Home Page Control" />
+
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <AdminStatCard
+          label="Hero Slides"
+          value={content.heroSlides.length}
+          variant="purple"
+          icon={<Sliders />}
+        />
+        <AdminStatCard
+          label="Social Links"
+          value={content.footer.socialLinks.length}
+          variant="blue"
+          icon={<Share2 />}
+        />
+        <AdminStatCard
+          label="Footer Link Sections"
+          value={content.footer.sections.length}
+          variant="peach"
+          icon={<PanelBottom />}
+        />
       </div>
 
-      <SectionCard title="Hero Slider" description="Add, edit, or remove homepage carousel slides.">
+      <SectionCard title="Hero Slider">
         {slideFeedback.error ? (
           <div className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
             {slideFeedback.error}
@@ -404,28 +424,28 @@ function AdminHomePageControlForm({
           {content.heroSlides.map((slide) => (
             <div
               key={slide.id}
-              className="flex flex-col gap-4 rounded-3xl border border-slate-300 p-4 dark:border-slate-800 sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center"
             >
               <SlideMediaPreview alt={slide.title} src={slide.image} />
-              <div className="flex-1">
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-600">{slide.eyebrow}</p>
-                <p className="mt-1 font-semibold text-slate-950 dark:text-slate-100">{slide.title}</p>
+              <div className="flex-1 min-w-0">
+                <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">{slide.eyebrow}</p>
+                <p className="mt-0.5 text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">{slide.title}</p>
               </div>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => startEditSlide(slide)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
-                  <Pencil size={16} />
+                  <Pencil size={13} />
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => setSlideToRemove(slide.id)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-red-200 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50/50 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-100/50 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-400"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={13} />
                   Remove
                 </button>
               </div>
@@ -433,13 +453,13 @@ function AdminHomePageControlForm({
           ))}
 
           {content.heroSlides.length === 0 ? (
-            <p className="rounded-3xl border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-600 dark:border-slate-700">
+            <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-xs text-slate-500 dark:border-slate-700">
               No slider images yet. Add your first slide below.
             </p>
           ) : null}
         </div>
 
-        <form className="mt-6 grid gap-4 border-t border-slate-300 pt-6 dark:border-slate-800 md:grid-cols-2" onSubmit={(e) => void handleSlideSubmit(e)}>
+        <form className="mt-5 grid gap-3.5 border-t border-slate-100 pt-5 dark:border-slate-800 md:grid-cols-2" onSubmit={(e) => void handleSlideSubmit(e)}>
           <div className="md:col-span-2">
             <MediaUploadField
               label="Slide Media"
@@ -473,22 +493,22 @@ function AdminHomePageControlForm({
               onChange={(event) => setSlideForm((current) => ({ ...current, title: event.target.value }))}
             />
           </div>
-          <div className="md:col-span-2 rounded-3xl border border-slate-300 p-4 dark:border-slate-800">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400">
+          <div className="md:col-span-2 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               Button &amp; Product Destination
             </h3>
 
-            <label className="mt-4 flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200">
+            <label className="mt-3 flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
               <input
                 checked={slideForm.ctaEnabled}
-                className="h-4 w-4"
+                className="h-3.5 w-3.5 rounded border-slate-300 text-slate-900"
                 onChange={(event) => updateSlideForm({ ctaEnabled: event.target.checked })}
                 type="checkbox"
               />
               Enable Button
             </label>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
               <div>
                 <label className={labelClass} htmlFor="slide-cta-label">
                   Button Label
@@ -522,9 +542,9 @@ function AdminHomePageControlForm({
             </div>
 
             {slideForm.ctaEnabled && slideForm.ctaDestinationType === 'filtered_products' ? (
-              <div className="mt-4 space-y-3">
+              <div className="mt-3 space-y-2.5">
                 {slideForm.ctaFilters.map((filter, index) => (
-                  <div className="flex flex-wrap items-end gap-3" key={index}>
+                  <div className="flex flex-wrap items-end gap-2.5" key={index}>
                     <div className="min-w-40 flex-1">
                       <label className={labelClass} htmlFor={`slide-filter-type-${index}`}>
                         Filter Type
@@ -575,7 +595,7 @@ function AdminHomePageControlForm({
                       </select>
                     </div>
                     <button
-                      className="rounded-2xl border border-red-200 px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400"
+                      className="rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400"
                       onClick={() => removeFilter(index)}
                       type="button"
                     >
@@ -584,23 +604,19 @@ function AdminHomePageControlForm({
                   </div>
                 ))}
                 <button
-                  className="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
                   onClick={addFilter}
                   type="button"
                 >
                   Add Filter
                 </button>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Filters are combined with AND logic. Visitors land on the product listing page with these filters
-                  applied — no URLs to type.
-                </p>
               </div>
             ) : null}
 
             {slideForm.ctaEnabled ? (
-              <p className="mt-4 rounded-2xl bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+              <p className="mt-3 rounded-lg bg-slate-100 p-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 Destination preview:{' '}
-                <span className="font-mono">
+                <span className="font-mono text-slate-800 dark:text-slate-200">
                   {resolveSliderDestination(
                     {
                       id: editingSlide?.id ?? 0,
@@ -628,20 +644,20 @@ function AdminHomePageControlForm({
             ) : null}
           </div>
 
-          <div className="flex gap-3 md:col-span-2">
+          <div className="flex gap-2.5 md:col-span-2">
             <button
               type="submit"
               disabled={isSavingSlide}
-              className="inline-flex items-center gap-2 rounded-3xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
             >
-              <ImagePlus size={16} />
+              <ImagePlus size={14} />
               {isSavingSlide ? 'Saving...' : editingSlide ? 'Update Slide' : 'Add Slide'}
             </button>
             {editingSlide ? (
               <button
                 type="button"
                 onClick={resetSlideForm}
-                className="rounded-3xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+                className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
               >
                 Cancel
               </button>
@@ -650,19 +666,19 @@ function AdminHomePageControlForm({
         </form>
       </SectionCard>
 
-      <SectionCard title="Collection Backgrounds" description="Upload background media for the For Men and For Women sections.">
+      <SectionCard title="Collection Backgrounds">
         {collectionFeedback.error ? (
-          <div className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
+          <div className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-600 dark:bg-red-950/50 dark:text-red-400">
             {collectionFeedback.error}
           </div>
         ) : null}
         {collectionFeedback.success ? (
-          <div className="mb-4 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
+          <div className="mb-3 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
             {collectionFeedback.success}
           </div>
         ) : null}
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <MediaUploadField
             label="For Men Section"
             folder="homepage"
@@ -680,25 +696,25 @@ function AdminHomePageControlForm({
           type="button"
           disabled={isSavingCollection}
           onClick={() => void saveCollectionImages()}
-          className="mt-6 rounded-3xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+          className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
         >
           {isSavingCollection ? 'Saving...' : 'Save Collection Images'}
         </button>
       </SectionCard>
 
-      <SectionCard title="Footer Content" description="Edit footer brand copy, link groups, and copyright line.">
+      <SectionCard title="Footer Content">
         {footerFeedback.error ? (
-          <div className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
+          <div className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-600 dark:bg-red-950/50 dark:text-red-400">
             {footerFeedback.error}
           </div>
         ) : null}
         {footerFeedback.success ? (
-          <div className="mb-4 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
+          <div className="mb-3 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
             {footerFeedback.success}
           </div>
         ) : null}
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3.5 md:grid-cols-2">
           <div>
             <label className={labelClass} htmlFor="footer-brand">
               Brand Title
@@ -727,7 +743,7 @@ function AdminHomePageControlForm({
             </label>
             <textarea
               id="footer-description"
-              rows={4}
+              rows={3}
               className={inputClass}
               value={footerDraft.description}
               onChange={(event) => setFooterDraft((current) => ({ ...current, description: event.target.value }))}
@@ -735,21 +751,21 @@ function AdminHomePageControlForm({
           </div>
         </div>
 
-        <div className="mt-8 space-y-6">
+        <div className="mt-5 space-y-4">
           {footerDraft.sections.map((section) => (
-            <div key={section.id} className="rounded-3xl border border-slate-300 p-4 dark:border-slate-800">
+            <div key={section.id} className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
               <label className={labelClass} htmlFor={`section-title-${section.id}`}>
                 Section Title
               </label>
               <input
                 id={`section-title-${section.id}`}
-                className={`${inputClass} mb-4`}
+                className={`${inputClass} mb-3`}
                 value={section.title}
                 onChange={(event) => updateFooterSection(section.id, { title: event.target.value })}
               />
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {section.links.map((link) => (
-                  <div key={link.id} className="grid gap-3 md:grid-cols-2">
+                  <div key={link.id} className="grid gap-2.5 md:grid-cols-2">
                     <input
                       className={inputClass}
                       placeholder="Link label"
@@ -773,52 +789,52 @@ function AdminHomePageControlForm({
           type="button"
           disabled={isSavingFooter}
           onClick={() => void saveFooterContent()}
-          className="mt-6 rounded-3xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+          className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
         >
           {isSavingFooter ? 'Saving...' : 'Save Footer Content'}
         </button>
       </SectionCard>
 
-      <SectionCard title="Footer Social Media" description="Add, edit, or remove social media links in the footer.">
+      <SectionCard title="Footer Social Media">
         {socialFeedback.error ? (
-          <div className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
+          <div className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-600 dark:bg-red-950/50 dark:text-red-400">
             {socialFeedback.error}
           </div>
         ) : null}
         {socialFeedback.success ? (
-          <div className="mb-4 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
+          <div className="mb-3 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
             {socialFeedback.success}
           </div>
         ) : null}
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {content.footer.socialLinks.map((link) => (
             <div
               key={link.id}
-              className="flex flex-col gap-3 rounded-3xl border border-slate-300 p-4 dark:border-slate-800 sm:flex-row sm:items-center"
+              className="flex flex-col gap-2.5 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
-                <SocialIcon icon={link.icon} platform={link.platform} className="text-slate-700 dark:text-slate-200" size={18} />
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+                <SocialIcon icon={link.icon} platform={link.platform} className="text-slate-700 dark:text-slate-200" size={15} />
               </div>
-              <div className="flex-1">
-                <p className="font-semibold text-slate-950 dark:text-slate-100">{link.platform}</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{link.url}</p>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{link.platform}</p>
+                <p className="text-xs text-slate-500 truncate dark:text-slate-400">{link.url}</p>
               </div>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => startEditSocial(link)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
-                  <Pencil size={16} />
+                  <Pencil size={13} />
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => setSocialToRemove(link.id)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-red-200 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50/50 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-100/50 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-400"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={13} />
                   Delete
                 </button>
               </div>
@@ -826,7 +842,7 @@ function AdminHomePageControlForm({
           ))}
         </div>
 
-        <form className="mt-6 grid gap-4 border-t border-slate-300 pt-6 dark:border-slate-800 md:grid-cols-2" onSubmit={(e) => void handleSocialSubmit(e)}>
+        <form className="mt-5 grid gap-3.5 border-t border-slate-100 pt-5 dark:border-slate-800 md:grid-cols-2" onSubmit={(e) => void handleSocialSubmit(e)}>
           <div>
             <label className={labelClass} htmlFor="social-platform">
               Platform
@@ -864,11 +880,11 @@ function AdminHomePageControlForm({
               onChange={(event) => setSocialForm((current) => ({ ...current, url: event.target.value }))}
             />
           </div>
-          <div className="flex items-end gap-3 md:col-span-2">
+          <div className="flex items-end gap-2.5 md:col-span-2">
             <button
               type="submit"
               disabled={isSavingSocial}
-              className="rounded-3xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+              className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
             >
               {isSavingSocial ? 'Saving...' : editingSocial ? 'Update Social Link' : 'Add Social Link'}
             </button>
@@ -876,7 +892,7 @@ function AdminHomePageControlForm({
               <button
                 type="button"
                 onClick={resetSocialForm}
-                className="rounded-3xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
+                className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900"
               >
                 Cancel
               </button>

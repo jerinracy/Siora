@@ -61,6 +61,12 @@ def create_app() -> FastAPI:
         prefix=settings.api_prefix,
     )
 
+    # Mount the websocket router on the root app as well, so incoming WebSocket
+    # handshakes succeed whether or not the client/proxy includes the api_prefix.
+    from app.modules.notifications.ws import router as notifications_ws_router
+
+    app.include_router(notifications_ws_router)
+
     media_path = Path(settings.media_dir)
     media_path.mkdir(parents=True, exist_ok=True)
     app.mount(

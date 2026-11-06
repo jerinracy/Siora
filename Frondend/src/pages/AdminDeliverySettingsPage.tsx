@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
+import { MapPin, Sparkles, Truck } from 'lucide-react'
 import { DeliveryChargeService } from '../api/services/DeliveryChargeService'
 import { LoadingState, StateView } from '../components/common/StateView'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { DeliveryCharges } from '../types/models'
 import { deliveryAreaLabel } from '../utils/deliveryQuote'
-
-const fieldClassName =
-  'w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-400 focus:bg-white dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-900'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 
 type StatusMessage = { type: 'success' | 'error'; message: string }
 
@@ -16,10 +16,10 @@ function StatusBanner({ status }: { status: StatusMessage | null }) {
 
   return (
     <div
-      className={`mb-6 rounded-2xl border p-4 text-sm font-medium ${
+      className={`rounded-xl border p-3 text-xs font-semibold ${
         status.type === 'success'
-          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-          : 'border-red-200 bg-red-50 text-red-800'
+          ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300'
+          : 'border-red-200 bg-red-50 text-red-800 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300'
       }`}
       role="status"
     >
@@ -51,7 +51,7 @@ function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: Charge
       setInside(String(saved.insideDhakaCharge))
       setOutside(String(saved.outsideDhakaCharge))
       setThreshold(String(saved.freeShippingMinSubtotal))
-      onStatusChange({ type: 'success', message: 'Delivery charges saved.' })
+      onStatusChange({ type: 'success', message: 'Delivery charges saved successfully.' })
       onSaved(saved)
     },
     onError: () =>
@@ -86,25 +86,22 @@ function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: Charge
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-6 rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950 lg:grid-cols-[1fr_20rem] lg:items-start"
+      className="grid gap-4 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5 lg:grid-cols-[1fr_18rem] lg:items-start"
     >
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
-          Charges by delivery area
+      <div className="flex flex-col gap-4">
+        <h2 className="text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-base border-b border-slate-100 dark:border-slate-800 pb-2.5">
+          Delivery Rate Matrix
         </h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Amounts are in BDT and are charged per order, below the free delivery threshold.
-        </p>
 
         <StatusBanner status={status} />
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <label className="block">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-slate-600 dark:text-slate-400">
-              {deliveryAreaLabel('inside_dhaka')}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-xs">
+            <span className="mb-1.5 block font-semibold text-slate-700 dark:text-slate-300">
+              {deliveryAreaLabel('inside_dhaka')} (BDT)
             </span>
             <input
-              className={fieldClassName}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-champagne-gold dark:focus:bg-slate-800"
               type="number"
               min="0"
               step="0.01"
@@ -114,12 +111,12 @@ function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: Charge
             />
           </label>
 
-          <label className="block">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-slate-600 dark:text-slate-400">
-              {deliveryAreaLabel('outside_dhaka')}
+          <label className="block text-xs">
+            <span className="mb-1.5 block font-semibold text-slate-700 dark:text-slate-300">
+              {deliveryAreaLabel('outside_dhaka')} (BDT)
             </span>
             <input
-              className={fieldClassName}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-champagne-gold dark:focus:bg-slate-800"
               type="number"
               min="0"
               step="0.01"
@@ -130,12 +127,12 @@ function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: Charge
           </label>
         </div>
 
-        <label className="mt-6 block max-w-xs">
-          <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-slate-600 dark:text-slate-400">
-            Free delivery above (BDT)
+        <label className="block max-w-sm text-xs">
+          <span className="mb-1.5 block font-semibold text-slate-700 dark:text-slate-300">
+            Free Delivery Threshold (BDT)
           </span>
           <input
-            className={fieldClassName}
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-champagne-gold dark:focus:bg-slate-800"
             type="number"
             min="0"
             step="0.01"
@@ -143,40 +140,43 @@ function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: Charge
             value={threshold}
             onChange={(event) => setThreshold(event.target.value)}
           />
-          <span className="mt-2 block text-xs text-slate-600 dark:text-slate-400">
-            Set to 0 to make delivery free on every order.
+          <span className="mt-1 block text-[10px] text-slate-400">
+            Orders above this subtotal qualify for free shipping.
           </span>
         </label>
 
-        <button
-          type="submit"
-          disabled={saveMutation.isPending}
-          className="mt-8 inline-flex h-12 items-center justify-center rounded-3xl bg-slate-950 px-6 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
-        >
-          {saveMutation.isPending ? 'Saving...' : 'Save charges'}
-        </button>
+        <div>
+          <button
+            type="submit"
+            disabled={saveMutation.isPending}
+            className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+          >
+            {saveMutation.isPending ? 'Saving...' : 'Save Changes'}
+          </button>
+        </div>
       </div>
 
-      <aside className="rounded-3xl bg-slate-50 p-5 dark:bg-slate-900">
-        <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-950 dark:text-slate-100">
-          Checkout preview
+      {/* Checkout preview widget */}
+      <aside className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/60">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100 pb-2.5 border-b border-slate-200/60 dark:border-slate-700/60">
+          Checkout Quote Preview
         </h3>
-        <dl className="mt-4 space-y-3 text-sm">
-          <div className="flex items-center justify-between gap-4">
+        <dl className="mt-3 space-y-2.5 text-xs">
+          <div className="flex items-center justify-between">
             <dt className="text-slate-600 dark:text-slate-400">Inside Dhaka</dt>
-            <dd className="font-semibold text-slate-950 dark:text-slate-100">
+            <dd className="font-bold text-slate-900 dark:text-slate-100">
               {inside.trim() === '' ? '—' : `৳${inside}`}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between">
             <dt className="text-slate-600 dark:text-slate-400">Outside Dhaka</dt>
-            <dd className="font-semibold text-slate-950 dark:text-slate-100">
+            <dd className="font-bold text-slate-900 dark:text-slate-100">
               {outside.trim() === '' ? '—' : `৳${outside}`}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-4 border-t border-slate-300 pt-3 dark:border-slate-800">
-            <dt className="text-slate-600 dark:text-slate-400">Free delivery above</dt>
-            <dd className="font-semibold text-slate-950 dark:text-slate-100">
+          <div className="flex items-center justify-between border-t border-slate-200/60 pt-2.5 dark:border-slate-700/60">
+            <dt className="text-slate-600 dark:text-slate-400">Free delivery over</dt>
+            <dd className="font-bold text-emerald-700 dark:text-emerald-400">
               {threshold.trim() === '' ? '—' : `৳${threshold}`}
             </dd>
           </div>
@@ -186,16 +186,8 @@ function DeliveryChargeForm({ charges, onSaved, status, onStatusChange }: Charge
   )
 }
 
-/**
- * Delivery Charges — the admin source of truth for checkout pricing.
- *
- * Checkout reads these amounts from `GET /delivery-charges`, so saving here is
- * all it takes for the storefront to quote the new prices.
- */
 export function AdminDeliverySettingsPage() {
   const queryClient = useQueryClient()
-  // Kept above the form so a save's success banner survives the remount caused
-  // by the form's `key` changing when the refreshed values arrive.
   const [status, setStatus] = useState<StatusMessage | null>(null)
   const chargesQuery = useApiQuery({
     queryKey: ['delivery-charges'],
@@ -220,21 +212,31 @@ export function AdminDeliverySettingsPage() {
   if (!charges) return <LoadingState />
 
   return (
-    <div className="mx-auto max-w-container-max space-y-6">
-      <section className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div>
-          <p className="text-sm uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">
-            Checkout pricing
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
-            Delivery charges
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-            Customers see these exact amounts on the checkout page. Orders are always priced
-            server-side, so a stale browser tab can never change what an order costs.
-          </p>
-        </div>
-      </section>
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Checkout Pricing" title="Delivery Charges" />
+
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <AdminStatCard
+          label="Inside Dhaka"
+          value={`৳${charges.insideDhakaCharge}`}
+          variant="purple"
+          icon={<MapPin />}
+        />
+        <AdminStatCard
+          label="Outside Dhaka"
+          value={`৳${charges.outsideDhakaCharge}`}
+          variant="peach"
+          icon={<Truck />}
+        />
+        <AdminStatCard
+          label="Free Delivery Above"
+          value={`৳${charges.freeShippingMinSubtotal}`}
+          variant="green"
+          icon={<Sparkles />}
+        />
+      </div>
 
       <DeliveryChargeForm
         key={`${charges.insideDhakaCharge}-${charges.outsideDhakaCharge}-${charges.freeShippingMinSubtotal}`}

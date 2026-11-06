@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { ImageIcon, Upload, Video, X } from 'lucide-react'
+import { ImageIcon, Layers, Pencil, Plus, Trash2, Upload, Video, X } from 'lucide-react'
 import { BrandService } from '../../api/services/BrandService'
 import { CategoryService } from '../../api/services/CategoryService'
 import { CollectionService } from '../../api/services/CollectionService'
 import { MediaService } from '../../api/services/MediaService'
+import { VariantService } from '../../api/services/VariantService'
 import { resolveMediaUrl } from '../../api/utils/mediaUrl'
 import { RichTextEditor } from './RichTextEditor'
+import { VariantModal } from './VariantModal'
 import { SmartImage } from '../ui/SmartImage'
 import { hasRichTextContent } from '../../utils/richText'
-import type { Brand, Category, Collection, Product } from '../../types/models'
+import { formatCurrency } from '../../utils/format'
+import type { Brand, Category, Collection, ID, Product, ProductVariant } from '../../types/models'
 
 export type ProductStatus = 'In Stock' | 'Out Of Stock'
 export type MediaType = 'image' | 'video'
@@ -199,6 +202,10 @@ export function AddProductModal({ open, onClose, onSubmit, existingProducts, pro
   const [isSubmitting, setIsSubmitting] = useState(false)
   const isEditing = product != null
 
+  const [productVariants, setProductVariants] = useState<ProductVariant[]>(product?.variants ?? [])
+  const [variantModalOpen, setVariantModalOpen] = useState(false)
+  const [editingVariant, setEditingVariant] = useState<ProductVariant | null>(null)
+
   const visibleMediaItems = useMemo(
     () => form.mediaItems.filter((item) => item.mediaType === form.mediaType),
     [form.mediaItems, form.mediaType]
@@ -226,7 +233,29 @@ export function AddProductModal({ open, onClose, onSubmit, existingProducts, pro
       setForm(product ? productToFormValues(product) : emptyForm)
       setError(null)
     })
+    if (product?.id) {
+      VariantService.getByProduct(product.id)
+        .then(setProductVariants)
+        .catch(() => setProductVariants(product.variants ?? []))
+    } else {
+      setProductVariants([])
+    }
   }, [open, product])
+
+  const handleVariantSubmit = async (variantData: Partial<ProductVariant>, productId: ID) => {
+    if (editingVariant) {
+      const updated = await VariantService.update(editingVariant.id, variantData)
+      setProductVariants((prev) => prev.map((v) => (v.id === updated.id ? updated : v)))
+    } else {
+      const created = await VariantService.create(productId, variantData)
+      setProductVariants((prev) => [...prev, created])
+    }
+  }
+
+  const handleDeleteVariant = async (variantId: ID) => {
+    await VariantService.delete(variantId)
+    setProductVariants((prev) => prev.filter((v) => v.id !== variantId))
+  }
 
   useEffect(() => {
     if (!open) return
@@ -422,7 +451,7 @@ export function AddProductModal({ open, onClose, onSubmit, existingProducts, pro
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-product-title"
-        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-slate-300 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[32px] border border-slate-300 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
       >
         <div className="flex items-start justify-between border-b border-slate-300 px-6 py-5 dark:border-slate-800 sm:px-8">
           <div>
@@ -612,6 +641,144 @@ export function AddProductModal({ open, onClose, onSubmit, existingProducts, pro
               </label>
             </div>
 
+            {/* Product Variants (50ml, 100ml, 200ml) Section */}
+            <div className="sm:col-span-2 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/50">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-200/60 dark:border-slate-800">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                    <Layers size={15} />
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                      Product Variants &amp; Sizes
+                    </h3>
+                    <p className="text-[11px] text-slate-500">
+                      Set up 50ml, 100ml, 200ml or other sizes with individual stock and optional custom descriptions.
+                    </p>
+                  </div>
+                </div>
+
+                {isEditing && product ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingVariant(null)
+                      setVariantModalOpen(true)
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950"
+                  >
+                    <Plus size={13} />
+                    Add Variant
+                  </button>
+                ) : null}
+              </div>
+
+              {isEditing && product ? (
+                productVariants.length === 0 ? (
+                  <div className="py-6 text-center text-xs text-slate-500">
+                    No variants created yet for this product.{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingVariant(null)
+                        setVariantModalOpen(true)
+                      }}
+                      className="font-semibold text-slate-900 underline dark:text-slate-100"
+                    >
+                      Click here to add the first variant (e.g. 50ml).
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-3 overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-slate-200/60 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        <tr>
+                          <th className="py-1.5 px-2">Size</th>
+                          <th className="py-1.5 px-2">Stock</th>
+                          <th className="py-1.5 px-2">Price Override</th>
+                          <th className="py-1.5 px-2">Image</th>
+                          <th className="py-1.5 px-2">Description</th>
+                          <th className="py-1.5 px-2 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                        {productVariants.map((variant) => (
+                          <tr key={variant.id} className="hover:bg-slate-100/50 dark:hover:bg-slate-800/30">
+                            <td className="py-2 px-2 font-bold text-slate-900 dark:text-slate-100">
+                              {variant.name}
+                            </td>
+                            <td className="py-2 px-2">
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                  variant.stock > 0
+                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                    : 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
+                                }`}
+                              >
+                                {variant.stock} units
+                              </span>
+                            </td>
+                            <td className="py-2 px-2">
+                              {variant.price !== undefined && variant.price !== null ? (
+                                formatCurrency(variant.price)
+                              ) : (
+                                <span className="text-slate-400 italic">Inherits</span>
+                              )}
+                            </td>
+                            <td className="py-2 px-2">
+                              {variant.imageUrl ? (
+                                <img
+                                  src={variant.imageUrl}
+                                  alt=""
+                                  className="h-6 w-6 rounded object-cover border border-slate-200"
+                                />
+                              ) : (
+                                <span className="text-slate-400 italic">Default</span>
+                              )}
+                            </td>
+                            <td className="py-2 px-2">
+                              {variant.description ? (
+                                <span className="text-blue-600 font-medium">Custom</span>
+                              ) : (
+                                <span className="text-slate-400 italic">Default</span>
+                              )}
+                            </td>
+                            <td className="py-2 px-2 text-right">
+                              <div className="flex items-center justify-end gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingVariant(variant)
+                                    setVariantModalOpen(true)
+                                  }}
+                                  className="p-1 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                                  title="Edit"
+                                >
+                                  <Pencil size={12} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => void handleDeleteVariant(variant.id)}
+                                  className="p-1 text-red-500 hover:text-red-700"
+                                  title="Delete"
+                                >
+                                  <Trash2 size={12} />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              ) : (
+                <div className="py-3 text-xs text-slate-500">
+                  Save this new product first, then you can add multiple volume variants (e.g. 50ml, 100ml, 200ml) with separate stock counts and descriptions.
+                </div>
+              )}
+            </div>
+
             <div className="sm:col-span-2">
               <span className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">Media</span>
               <div className="mb-4 inline-flex rounded-2xl border border-slate-300 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-900">
@@ -718,6 +885,19 @@ export function AddProductModal({ open, onClose, onSubmit, existingProducts, pro
           </div>
         </form>
       </div>
+
+      {variantModalOpen && (
+        <VariantModal
+          open={variantModalOpen}
+          onClose={() => {
+            setVariantModalOpen(false)
+            setEditingVariant(null)
+          }}
+          onSubmit={handleVariantSubmit}
+          variant={editingVariant}
+          defaultProductId={product?.id}
+        />
+      )}
     </div>,
     document.body
   )

@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.modules.cart.models import Cart, CartItem, Favorite
@@ -12,11 +12,12 @@ from app.modules.cart.schemas import (
     FavoriteOut,
     ProductBrief,
 )
-from app.modules.products.models import Product
+from app.modules.products.models import Product, ProductVariant
 from app.modules.users.models import User
 
 _CART_OPTIONS = (
     selectinload(Cart.items).selectinload(CartItem.product).selectinload(Product.images),
+    selectinload(Cart.items).selectinload(CartItem.variant),
 )
 
 
@@ -45,12 +46,19 @@ def build_cart_out(cart: Cart) -> CartOut:
     subtotal = Decimal("0.00")
 
     for item in cart.items:
-        item_subtotal = item.quantity * item.product.price
+        unit_price = item.product.price
+        if item.variant and item.variant.price is not None:
+            unit_price = item.variant.price
+
+        item_subtotal = item.quantity * unit_price
         subtotal += item_subtotal
         items.append(
             CartItemOut(
                 id=item.id,
                 product_id=item.product_id,
+                variant_id=item.variant_id,
+                size=item.size or (item.variant.name if item.variant else None),
+                unit_price=unit_price,
                 quantity=item.quantity,
                 subtotal=item_subtotal,
                 product=_product_brief(item.product),
@@ -84,25 +92,54 @@ def add_to_cart(db: Session, user: User, data: CartItemCreate) -> CartOut:
     if not product or not product.is_active:
         raise ValueError("Product not found")
 
+    variant = None
+    if data.variant_id:
+        variant = db.get(ProductVariant, data.variant_id)
+        if not variant or variant.product_id != product.id or not variant.is_active:
+            raise ValueError("Product variant not found or inactive")
+    elif data.size:
+        variant = db.scalar(
+            select(ProductVariant).where(
+                ProductVariant.product_id == product.id,
+                func.lower(ProductVariant.name) == data.size.strip().lower(),
+                ProductVariant.is_active == True,
+            )
+        )
+
+    variant_id = variant.id if variant else None
+    size = data.size or (variant.name if variant else None)
+
     cart = get_or_create_cart(db, user)
 
-    item = db.scalar(
-        select(CartItem).where(
-            CartItem.cart_id == cart.id,
-            CartItem.product_id == data.product_id,
-        )
+    stmt = select(CartItem).where(
+        CartItem.cart_id == cart.id,
+        CartItem.product_id == data.product_id,
     )
+    if variant_id is not None:
+        stmt = stmt.where(CartItem.variant_id == variant_id)
+    else:
+        stmt = stmt.where(CartItem.variant_id.is_(None))
+
+    item = db.scalar(stmt)
 
     new_quantity = data.quantity + (item.quantity if item else 0)
-    if product.stock < new_quantity:
-        raise ValueError(f"Only {product.stock} available in stock")
+    effective_stock = variant.stock if variant else product.stock
+    if effective_stock < new_quantity:
+        raise ValueError(f"Only {effective_stock} available in stock")
 
     if item:
         item.quantity = new_quantity
+        if size and not item.size:
+            item.size = size
         db.add(item)
     else:
         cart.items.append(
-            CartItem(product_id=data.product_id, quantity=data.quantity)
+            CartItem(
+                product_id=data.product_id,
+                variant_id=variant_id,
+                size=size,
+                quantity=data.quantity,
+            )
         )
 
     db.commit()
@@ -117,15 +154,16 @@ def update_cart_item(
 ) -> CartOut:
     item = db.scalar(
         select(CartItem)
+        .options(selectinload(CartItem.variant), selectinload(CartItem.product))
         .join(Cart)
         .where(Cart.user_id == user.id, CartItem.id == item_id)
     )
     if not item:
         raise ValueError("Cart item not found")
 
-    product = db.get(Product, item.product_id)
-    if product and product.stock < data.quantity:
-        raise ValueError(f"Only {product.stock} available in stock")
+    effective_stock = item.variant.stock if item.variant else (item.product.stock if item.product else 0)
+    if effective_stock < data.quantity:
+        raise ValueError(f"Only {effective_stock} available in stock")
 
     item.quantity = data.quantity
     db.add(item)

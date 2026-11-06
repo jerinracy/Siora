@@ -24,7 +24,7 @@ from app.modules.orders.schemas import (
     OrderPaymentUpdate,
     OrderUpdate,
 )
-from app.modules.products.models import Product
+from app.modules.products.models import Product, ProductVariant
 from app.modules.users.models import User
 
 ALLOWED_ORDER_STATUSES = {
@@ -57,9 +57,11 @@ ALLOWED_PAYMENT_STATUSES = {"pending", "paid", "refunded"}
 
 _CART_OPTIONS = (
     selectinload(Cart.items).selectinload(CartItem.product),
+    selectinload(Cart.items).selectinload(CartItem.variant),
 )
 _ORDER_OPTIONS = (
     selectinload(Order.items).selectinload(OrderItem.product).selectinload(Product.images),
+    selectinload(Order.items).selectinload(OrderItem.variant),
 )
 
 
@@ -72,8 +74,11 @@ def _load_order(db: Session, order_id: int) -> Order | None:
         return None
 
     for item in order.items:
-        images = item.product.images if item.product else []
-        item.image_url = images[0].image_url if images else None
+        if item.variant and item.variant.image_url:
+            item.image_url = item.variant.image_url
+        else:
+            images = item.product.images if item.product else []
+            item.image_url = images[0].image_url if images else None
 
     return order
 
@@ -189,6 +194,11 @@ def _reconcile_stock_for_status(
         # transition. Cancelling returns the reserved units.
         delta = item.quantity if released_now else -item.quantity
         adjust_stock(db, item.product_id, delta)
+        if item.variant_id:
+            var = db.get(ProductVariant, item.variant_id)
+            if var:
+                var.stock = max(0, var.stock + delta)
+                db.add(var)
 
 
 def _resolve_coupon(db: Session, subtotal: Decimal, coupon_code: str | None) -> tuple[Coupon | None, Decimal]:
@@ -232,12 +242,19 @@ def checkout(db: Session, user: User, data: CheckoutRequest) -> Order:
             product = item.product
             if product is None or not product.is_active:
                 raise ValueError("An item in your cart is no longer available")
-            if product.stock < item.quantity:
-                raise ValueError(f"Insufficient stock for {product.name}")
+            
+            variant = item.variant
+            effective_stock = variant.stock if variant else product.stock
+            if effective_stock < item.quantity:
+                line_title = f"{product.name} ({variant.name})" if variant else product.name
+                raise ValueError(f"Insufficient stock for {line_title}")
 
-            line_subtotal = product.price * item.quantity
+            unit_price = (
+                variant.price if (variant and variant.price is not None) else product.price
+            )
+            line_subtotal = unit_price * item.quantity
             subtotal += line_subtotal
-            lines.append((product, item.quantity, line_subtotal))
+            lines.append((product, variant, item.size, item.quantity, unit_price, line_subtotal))
 
         address, delivery = _resolve_delivery(db, user, data)
 
@@ -263,17 +280,28 @@ def checkout(db: Session, user: User, data: CheckoutRequest) -> Order:
         if coupon:
             coupon.used_count += 1
 
-        for product, quantity, line_subtotal in lines:
+        for product, variant, size, quantity, unit_price, line_subtotal in lines:
+            line_name = (
+                f"{product.name} ({variant.name})"
+                if variant
+                else (f"{product.name} ({size})" if size else product.name)
+            )
             db.add(
                 OrderItem(
                     order_id=order.id,
                     product_id=product.id,
-                    product_name=product.name,
-                    unit_price=product.price,
+                    variant_id=variant.id if variant else None,
+                    size=size or (variant.name if variant else None),
+                    product_name=line_name,
+                    unit_price=unit_price,
                     quantity=quantity,
                     subtotal=line_subtotal,
                 )
             )
+            # Deduct variant stock if variant line
+            if variant:
+                variant.stock = max(0, variant.stock - quantity)
+                db.add(variant)
             # Locks the product row and raises low-stock / out-of-stock alerts
             # for the deduction, if this order is what crosses the threshold.
             adjust_stock(db, product.id, -quantity)

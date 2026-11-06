@@ -77,7 +77,7 @@ export function CollectionModal({ open, onClose, onSubmit, initialCollection }: 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-      <div className="w-full max-w-lg rounded-[28px] bg-white p-6 shadow-2xl dark:bg-slate-950">
+      <div className="w-full max-w-2xl rounded-[28px] bg-white p-6 shadow-2xl dark:bg-slate-950">
         <div className="mb-6 flex items-start justify-between">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">

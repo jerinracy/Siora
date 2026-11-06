@@ -22,6 +22,8 @@ class CheckoutRequest(BaseModel):
 class OrderItemOut(BaseModel):
     id: int
     product_id: int | None
+    variant_id: int | None = None
+    size: str | None = None
     product_name: str
     unit_price: Decimal
     quantity: int

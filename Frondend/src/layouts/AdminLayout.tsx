@@ -30,12 +30,12 @@ export function AdminLayout() {
       {/* One notification provider, so the whole dashboard shares a single
           WebSocket connection instead of one socket per page. */}
       <NotificationProvider>
-        <div className="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
           <div className="relative flex min-h-screen">
             <AdminSidebar {...sidebarProps} />
             <div className="flex min-w-0 flex-1 flex-col">
               <AdminTopBar user={user} onLogout={logout} onOpenSidebar={() => setMobileSidebarOpen(true)} />
-              <main className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8">
+              <main className="flex-1 overflow-y-auto px-3.5 py-4 sm:px-5 sm:py-5">
                 <Suspense fallback={<AdminPageSkeleton />}>
                   <div className="siora-page-enter" key={location.pathname}>
                     <Outlet />

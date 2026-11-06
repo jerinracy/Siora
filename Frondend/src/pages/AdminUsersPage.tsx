@@ -1,9 +1,22 @@
 import { FormEvent, useMemo, useState } from 'react'
+import {
+  CheckCircle2,
+  Pencil,
+  Power,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+  UserPlus,
+  X,
+} from 'lucide-react'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { LoadingState, StateView } from '../components/common/StateView'
+import { Badge } from '../components/ui/Badge'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { AdminUserService, AdminAccountPayload } from '../api/services/AdminUserService'
 import { AdminAccount } from '../api/mappers'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 
 interface AdminFormState {
   first_name: string
@@ -35,7 +48,7 @@ export function AdminUsersPage() {
   const [saving, setSaving] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<AdminAccount | null>(null)
 
-  const title = useMemo(() => (editing ? 'Edit admin' : 'Create admin'), [editing])
+  const title = useMemo(() => (editing ? 'Edit Admin' : 'Create Admin'), [editing])
 
   function openCreate() {
     setEditing(null)
@@ -122,100 +135,226 @@ export function AdminUsersPage() {
   const admins = adminsQuery.data ?? []
 
   return (
-    <main className="mx-auto max-w-container-max px-4 pb-12 pt-8 sm:px-6 lg:px-8">
-      <section className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">Admins</h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              SuperAdmin-only management of database admin accounts. SuperAdmin credentials stay in the server environment, not in PostgreSQL.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex h-11 items-center justify-center rounded-3xl bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
-          >
-            Create Admin
-          </button>
-        </div>
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Access Control" title="Admins">
+        <button
+          type="button"
+          onClick={openCreate}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+        >
+          <UserPlus size={15} />
+          <span>Create Admin</span>
+        </button>
+      </AdminPageHeader>
 
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <AdminStatCard
+          label="Total Admins"
+          value={admins.length}
+          variant="purple"
+          icon={<ShieldCheck />}
+        />
+        <AdminStatCard
+          label="Active Accounts"
+          value={admins.filter((a) => a.isActive).length}
+          variant="green"
+          icon={<CheckCircle2 />}
+        />
+        <AdminStatCard
+          label="Inactive"
+          value={admins.filter((a) => !a.isActive).length}
+          variant="slate"
+          icon={<ShieldAlert />}
+        />
+      </div>
+
+      {/* ── Admins Data Table ─────────────────────────────────────────────── */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-300 text-left text-sm dark:divide-slate-800">
-            <thead className="bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-400">
-              <tr>
-                <th className="px-4 py-3 font-semibold uppercase tracking-[0.18em]">Name</th>
-                <th className="px-4 py-3 font-semibold uppercase tracking-[0.18em]">Email</th>
-                <th className="px-4 py-3 font-semibold uppercase tracking-[0.18em]">Status</th>
-                <th className="px-4 py-3 text-right font-semibold uppercase tracking-[0.18em]">Actions</th>
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-500">
+                <th className="px-4 py-3 font-semibold">Name</th>
+                <th className="px-4 py-3 font-semibold">Email</th>
+                <th className="px-4 py-3 font-semibold">Phone</th>
+                <th className="px-4 py-3 font-semibold">Status</th>
+                <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-300 dark:divide-slate-800">
-              {admins.map((admin) => (
-                <tr key={String(admin.id)} className="bg-white transition-colors hover:bg-slate-50 dark:bg-slate-950 dark:hover:bg-slate-900">
-                  <td className="whitespace-nowrap px-4 py-4 font-medium text-slate-950 dark:text-slate-100">{admin.name}</td>
-                  <td className="px-4 py-4 text-slate-600 dark:text-slate-300">{admin.email}</td>
-                  <td className="px-4 py-4 text-slate-600 dark:text-slate-300">{admin.isActive ? 'Active' : 'Inactive'}</td>
-                  <td className="px-4 py-4">
-                    <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => openEdit(admin)} className="rounded-2xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800">
-                        Edit
-                      </button>
-                      <button type="button" onClick={() => void toggleActive(admin)} className="rounded-2xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800">
-                        {admin.isActive ? 'Deactivate' : 'Activate'}
-                      </button>
-                      <button type="button" onClick={() => setPendingDelete(admin)} className="rounded-2xl px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/20">
-                        Delete
-                      </button>
-                    </div>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              {admins.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-10 text-center text-slate-500">
+                    No admin accounts found
                   </td>
                 </tr>
-              ))}
+              ) : (
+                admins.map((admin) => (
+                  <tr
+                    key={String(admin.id)}
+                    className="group transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                  >
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          {admin.name?.[0] || 'A'}
+                        </span>
+                        <span className="font-semibold text-slate-900 transition-colors group-hover:text-champagne-gold dark:text-slate-100">
+                          {admin.name}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
+                      {admin.email}
+                    </td>
+                    <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
+                      {admin.phone || '—'}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      <Badge
+                        variant={admin.isActive ? 'success' : 'default'}
+                        className="px-2 py-0.5 text-[9px] tracking-wider"
+                      >
+                        {admin.isActive ? 'Active' : 'Inactive'}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-2.5 text-right">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openEdit(admin)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-champagne-gold hover:text-champagne-gold dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-champagne-gold dark:hover:text-amber-400"
+                        >
+                          <Pencil size={11} />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void toggleActive(admin)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                        >
+                          <Power size={11} />
+                          <span>{admin.isActive ? 'Deactivate' : 'Activate'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPendingDelete(admin)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-200/80 bg-white px-2.5 py-1 text-xs font-semibold text-red-600 shadow-2xs transition hover:bg-red-50 dark:border-red-900/50 dark:bg-slate-900 dark:text-red-400 dark:hover:bg-red-950/30"
+                        >
+                          <Trash2 size={11} />
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
 
+      {/* ── Admin Edit / Create Dialog ───────────────────────────────────── */}
       {formOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <button type="button" aria-label="Close dialog" className="absolute inset-0 bg-slate-900/50" onClick={() => setFormOpen(false)} />
+          <button
+            type="button"
+            aria-label="Close dialog"
+            className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"
+            onClick={() => setFormOpen(false)}
+          />
           <form
             onSubmit={(event) => void handleSubmit(event)}
-            className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[32px] border border-slate-300 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-950"
+            className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="text-2xl font-semibold text-slate-950 dark:text-slate-100">{title}</h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm">
-                <span className="mb-2 block text-slate-600">First name</span>
-                <input className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" value={form.first_name} onChange={(event) => setForm((current) => ({ ...current, first_name: event.target.value }))} required />
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">{title}</h2>
+              <button
+                type="button"
+                onClick={() => setFormOpen(false)}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <label className="block text-xs">
+                <span className="mb-1 block font-medium text-slate-600 dark:text-slate-400">First name</span>
+                <input
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-champagne-gold dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                  value={form.first_name}
+                  onChange={(event) => setForm((current) => ({ ...current, first_name: event.target.value }))}
+                  required
+                />
               </label>
-              <label className="block text-sm">
-                <span className="mb-2 block text-slate-600">Last name</span>
-                <input className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" value={form.last_name} onChange={(event) => setForm((current) => ({ ...current, last_name: event.target.value }))} required />
+              <label className="block text-xs">
+                <span className="mb-1 block font-medium text-slate-600 dark:text-slate-400">Last name</span>
+                <input
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-champagne-gold dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                  value={form.last_name}
+                  onChange={(event) => setForm((current) => ({ ...current, last_name: event.target.value }))}
+                  required
+                />
               </label>
-              <label className="block text-sm sm:col-span-2">
-                <span className="mb-2 block text-slate-600">Email</span>
-                <input type="email" className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" value={form.email} onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))} required />
+              <label className="block text-xs sm:col-span-2">
+                <span className="mb-1 block font-medium text-slate-600 dark:text-slate-400">Email address</span>
+                <input
+                  type="email"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-champagne-gold dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                  value={form.email}
+                  onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
+                  required
+                />
               </label>
-              <label className="block text-sm sm:col-span-2">
-                <span className="mb-2 block text-slate-600">{editing ? 'New password (optional)' : 'Password'}</span>
-                <input type="password" className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" value={form.password} onChange={(event) => setForm((current) => ({ ...current, password: event.target.value }))} minLength={editing ? undefined : 8} />
+              <label className="block text-xs sm:col-span-2">
+                <span className="mb-1 block font-medium text-slate-600 dark:text-slate-400">
+                  {editing ? 'New password (leave blank to keep current)' : 'Password'}
+                </span>
+                <input
+                  type="password"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-champagne-gold dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                  value={form.password}
+                  onChange={(event) => setForm((current) => ({ ...current, password: event.target.value }))}
+                  minLength={editing ? undefined : 8}
+                />
               </label>
-              <label className="block text-sm sm:col-span-2">
-                <span className="mb-2 block text-slate-600">Phone</span>
-                <input className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" value={form.phone} onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))} />
+              <label className="block text-xs sm:col-span-2">
+                <span className="mb-1 block font-medium text-slate-600 dark:text-slate-400">Phone</span>
+                <input
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-champagne-gold dark:border-slate-800 dark:bg-slate-800 dark:text-slate-100"
+                  value={form.phone}
+                  onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))}
+                />
               </label>
-              <label className="flex items-center gap-3 text-sm sm:col-span-2">
-                <input type="checkbox" checked={form.is_active} onChange={(event) => setForm((current) => ({ ...current, is_active: event.target.checked }))} />
-                Active
+              <label className="flex items-center gap-2 text-xs sm:col-span-2 pt-1">
+                <input
+                  type="checkbox"
+                  className="rounded border-slate-300"
+                  checked={form.is_active}
+                  onChange={(event) => setForm((current) => ({ ...current, is_active: event.target.checked }))}
+                />
+                <span className="font-medium text-slate-700 dark:text-slate-300">Active account</span>
               </label>
             </div>
-            {formError ? <p className="mt-4 text-sm text-red-600">{formError}</p> : null}
-            <div className="mt-6 flex justify-end gap-3">
-              <button type="button" onClick={() => setFormOpen(false)} className="rounded-3xl border border-slate-300 px-4 py-2 text-sm font-semibold">
+
+            {formError ? <p className="mt-3 text-xs text-red-600">{formError}</p> : null}
+
+            <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => setFormOpen(false)}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="rounded-3xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950">
+              <button
+                type="submit"
+                disabled={saving}
+                className="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950"
+              >
                 {saving ? 'Saving...' : 'Save'}
               </button>
             </div>
@@ -232,6 +371,6 @@ export function AdminUsersPage() {
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => void confirmDelete()}
       />
-    </main>
+    </div>
   )
 }

@@ -80,7 +80,7 @@ const textareaClass =
  * glyph - the fallback is a designed state, not an error state.
  */
 function SummaryThumbnail({ item }: { item: CartItem }) {
-  const source = item.product.imageUrl
+  const source = item.variant?.imageUrl || item.product.imageUrl
   const monogram = (item.product.brand || item.product.name || 'Siora').trim().charAt(0) || 'S'
 
   const fallback = (
@@ -467,7 +467,7 @@ export function CheckoutPage() {
                     </div>
 
                     <p className="shrink-0 whitespace-nowrap text-[14px] font-semibold tabular-nums text-onyx-black">
-                      {formatCurrency(item.product.price * item.quantity)}
+                      {formatCurrency((item.unitPrice ?? item.product.price) * item.quantity)}
                     </p>
                   </li>
                 ))}

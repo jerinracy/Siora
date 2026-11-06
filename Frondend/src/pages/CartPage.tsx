@@ -38,7 +38,7 @@ export function CartPage() {
                 alt={item.product.name}
                 className="aspect-[3/4] w-20 rounded-xl sm:w-full"
                 imgClassName="h-full w-full object-cover"
-                src={item.product.imageUrl}
+                src={item.variant?.imageUrl || item.product.imageUrl}
               />
 
               <div className="min-w-0">
@@ -46,7 +46,16 @@ export function CartPage() {
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-stone-500">{item.product.brand}</p>
                     <h2 className="mt-1 text-base font-medium text-stone-900 sm:mt-2 sm:text-lg md:text-xl">{item.product.name}</h2>
-                    <p className="mt-1 text-xs text-stone-500 sm:text-sm">{item.size}</p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <span className="inline-block rounded bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-700">
+                        {item.size}
+                      </span>
+                      {item.quantity > 1 && (
+                        <span className="text-xs text-stone-400">
+                          {formatCurrency(item.unitPrice ?? item.product.price)} each
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <button
                     className="text-stone-400 transition hover:text-red-500 sm:hidden"
@@ -78,7 +87,7 @@ export function CartPage() {
                   </div>
 
                   <p className="text-sm font-semibold text-stone-900 sm:hidden">
-                    {formatCurrency(item.product.price * item.quantity)}
+                    {formatCurrency((item.unitPrice ?? item.product.price) * item.quantity)}
                   </p>
                 </div>
               </div>
@@ -92,9 +101,16 @@ export function CartPage() {
                 >
                   <MaterialIcon name="close" className="text-[18px]" />
                 </button>
-                <p className="text-base font-semibold text-stone-900">
-                  {formatCurrency(item.product.price * item.quantity)}
-                </p>
+                <div className="text-right">
+                  <p className="text-base font-semibold text-stone-900">
+                    {formatCurrency((item.unitPrice ?? item.product.price) * item.quantity)}
+                  </p>
+                  {item.quantity > 1 && (
+                    <p className="text-xs text-stone-400">
+                      {formatCurrency(item.unitPrice ?? item.product.price)} each
+                    </p>
+                  )}
+                </div>
               </div>
             </article>
           ))}

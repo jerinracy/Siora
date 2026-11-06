@@ -9,6 +9,7 @@ import { displayOrderStatus } from '../utils/orderStatus'
 import type {
   Brand,
   Cart,
+  CartItem,
   Category,
   Collection,
   Customer,
@@ -22,6 +23,7 @@ import type {
   OrderItem,
   Payment,
   Product,
+  ProductVariant,
   SavedAddress,
   SavedAddressInput,
   User,
@@ -82,6 +84,36 @@ export function mapCollection(data: any): Collection {
   }
 }
 
+export function mapProductVariant(data: any): ProductVariant {
+  return {
+    id: data.id,
+    productId: data.product_id ?? data.productId,
+    name: data.name ?? '',
+    sku: data.sku ?? undefined,
+    stock: Number(data.stock ?? 0),
+    price: data.price !== null && data.price !== undefined ? Number(data.price) : undefined,
+    compareAtPrice: data.compare_at_price !== null && data.compare_at_price !== undefined ? Number(data.compare_at_price) : undefined,
+    imageUrl: data.image_url ? resolveMediaUrl(data.image_url) : undefined,
+    description: data.description ?? undefined,
+    isActive: data.is_active !== false,
+    createdAt: data.created_at ?? undefined,
+    updatedAt: data.updated_at ?? undefined,
+  }
+}
+
+export function mapProductVariantPayload(variant: Partial<ProductVariant>): any {
+  const payload: any = {}
+  if (variant.name !== undefined) payload.name = variant.name.trim()
+  if (variant.sku !== undefined) payload.sku = variant.sku ? variant.sku.trim() : null
+  if (variant.stock !== undefined) payload.stock = Number(variant.stock)
+  if (variant.price !== undefined) payload.price = variant.price !== undefined && variant.price !== null ? variant.price : null
+  if (variant.compareAtPrice !== undefined) payload.compare_at_price = variant.compareAtPrice !== undefined && variant.compareAtPrice !== null ? variant.compareAtPrice : null
+  if (variant.imageUrl !== undefined) payload.image_url = variant.imageUrl ? variant.imageUrl.trim() : null
+  if (variant.description !== undefined) payload.description = variant.description ? variant.description.trim() : null
+  if (variant.isActive !== undefined) payload.is_active = variant.isActive
+  return payload
+}
+
 export function mapProduct(data: any): Product {
   const brandName = data.brand?.name ?? data.brand_name ?? ''
   const categoryName = data.category?.name ?? data.category_name ?? ''
@@ -93,6 +125,10 @@ export function mapProduct(data: any): Product {
   if (gallery.length === 0 && primaryImage) gallery.push(primaryImage)
   const imageUrl = gallery[0] ?? primaryImage
   const collections: Collection[] = (data.collections ?? []).map(mapCollection)
+  const variants: ProductVariant[] = (data.variants ?? []).map(mapProductVariant)
+  const sizes = variants.length > 0
+    ? variants.filter((v) => v.isActive).map((v) => v.name)
+    : (data.sizes ?? ['100ml'])
 
   return {
     id: data.id,
@@ -117,16 +153,33 @@ export function mapProduct(data: any): Product {
     stock: Number(data.stock ?? 0),
     description: data.description ?? '',
     notes: data.notes ?? { top: [], heart: [], base: [] },
-    sizes: data.sizes ?? ['100ml'],
+    sizes,
+    variants,
   }
 }
 
-export function mapCartItem(data: any, product: Product) {
+export function mapCartItem(data: any, product: Product): CartItem {
+  const variantId = data.variant_id ?? data.variantId
+  const size = data.size ?? 'Standard'
+  const matchedVariant =
+    (variantId ? product.variants?.find((v) => String(v.id) === String(variantId)) : null) ||
+    (size ? product.variants?.find((v) => v.name.toLowerCase() === size.toLowerCase()) : null)
+
+  const unitPrice =
+    data.unit_price !== undefined && data.unit_price !== null
+      ? Number(data.unit_price)
+      : (matchedVariant?.price !== undefined && matchedVariant?.price !== null
+        ? matchedVariant.price
+        : product.price)
+
   return {
     id: data.id,
     product,
-    size: data.size ?? 'Standard',
+    variantId: variantId ?? matchedVariant?.id,
+    size,
     quantity: data.quantity,
+    unitPrice,
+    variant: matchedVariant || undefined,
   }
 }
 

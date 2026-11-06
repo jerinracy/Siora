@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { FolderPlus, FolderTree, Pencil, Search, Trash2 } from 'lucide-react'
+import { FolderCheck, FolderPlus, FolderTree, Pencil, Search, Trash2, X } from 'lucide-react'
 import { CategoryService } from '../api/services/CategoryService'
 import { CategoryModal } from '../components/admin/CategoryModal'
 import { LoadingState, StateView } from '../components/common/StateView'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { useApiQuery } from '../hooks/useApiQuery'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 import type { Category, ID } from '../types/models'
 
 export function AdminCategoriesPage() {
@@ -21,15 +23,21 @@ export function AdminCategoriesPage() {
   const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null)
 
   const createMutation = useMutation({
-    mutationFn: (data: { name: string; slug?: string; description?: string }) => CategoryService.create(data),
+    mutationFn: (data: { name: string; slug?: string; description?: string }) =>
+      CategoryService.create(data),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'categories'] })
     },
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: ID; data: { name: string; slug?: string; description?: string } }) =>
-      CategoryService.update(id, data),
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: ID
+      data: { name: string; slug?: string; description?: string }
+    }) => CategoryService.update(id, data),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['admin', 'categories'] })
     },
@@ -65,7 +73,11 @@ export function AdminCategoriesPage() {
     setModalOpen(true)
   }
 
-  const handleSubmitModal = async (data: { name: string; slug?: string; description?: string }) => {
+  const handleSubmitModal = async (data: {
+    name: string
+    slug?: string
+    description?: string
+  }) => {
     if (editingCategory) {
       await updateMutation.mutateAsync({ id: editingCategory.id, data })
     } else {
@@ -80,154 +92,167 @@ export function AdminCategoriesPage() {
   }
 
   if (categoriesQuery.isLoading) {
-    return (
-      <div className="mx-auto max-w-container-max space-y-6">
-        <LoadingState />
-      </div>
-    )
+    return <LoadingState />
   }
 
   if (categoriesQuery.isError) {
     return (
-      <div className="mx-auto max-w-container-max space-y-6">
-        <StateView
-          title="Could not load categories"
-          description="Unable to load categories from the API."
-          actionLabel="Retry"
-          onAction={() => void categoriesQuery.refetch()}
-          icon="error"
-        />
-      </div>
+      <StateView
+        title="Could not load categories"
+        description="Unable to load categories from the API."
+        actionLabel="Retry"
+        onAction={() => void categoriesQuery.refetch()}
+        icon="error"
+      />
     )
   }
 
   return (
-    <div className="mx-auto max-w-container-max space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">Inventory Management</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
-              Product Categories
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Organize products into categories for browsing, storefront navigation, and catalog filters.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleOpenAddModal}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
-          >
-            <FolderPlus size={18} />
-            Add Category
-          </button>
-        </div>
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Catalog Management" title="Categories">
+        <button
+          type="button"
+          onClick={handleOpenAddModal}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+        >
+          <FolderPlus size={15} />
+          <span>Add Category</span>
+        </button>
+      </AdminPageHeader>
+
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <AdminStatCard
+          label="Total Categories"
+          value={categories.length}
+          variant="purple"
+          icon={<FolderTree />}
+        />
+        <AdminStatCard
+          label="Active Slugs"
+          value={categories.filter((c) => !!c.slug).length}
+          variant="blue"
+          icon={<FolderCheck />}
+        />
+        <AdminStatCard
+          label="Filtered Count"
+          value={filteredCategories.length}
+          variant="peach"
+          icon={<Search />}
+        />
       </div>
 
-      {/* Metrics Card */}
-      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-        <div className="rounded-[28px] border border-slate-300 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
-              <FolderTree size={20} />
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400">Total Categories</p>
-              <p className="mt-1 text-2xl font-bold text-slate-950 dark:text-slate-100">{categories.length}</p>
-            </div>
-          </div>
+      {/* ── Search & Filter Controls ──────────────────────────────────────── */}
+      <div className="flex flex-col gap-2 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1 sm:max-w-md">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          />
+          <input
+            type="text"
+            placeholder="Search categories by name, slug, or description..."
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/80 py-1.5 pl-8 pr-8 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-champagne-gold dark:focus:bg-slate-800"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          {search ? (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              <X size={13} />
+            </button>
+          ) : null}
         </div>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          Showing <span className="font-semibold text-slate-900 dark:text-slate-100">{filteredCategories.length}</span> of {categories.length}
+        </p>
       </div>
 
-      {/* Main Content Area */}
-      <div className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative max-w-md flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
-            <input
-              type="text"
-              placeholder="Search categories by name, slug, or description..."
-              className="w-full rounded-2xl border border-slate-300 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
-            Showing <span className="font-semibold text-slate-900 dark:text-slate-100">{filteredCategories.length}</span> of {categories.length} categories
-          </p>
-        </div>
-
-        {filteredCategories.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 py-12 text-center dark:border-slate-800">
-            <FolderTree className="mx-auto text-slate-500" size={36} />
-            <h3 className="mt-3 text-lg font-semibold text-slate-900 dark:text-slate-100">No Categories Found</h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              {search ? 'No categories matched your search criteria.' : 'Create your first category to get started.'}
-            </p>
-            {!search ? (
-              <button
-                type="button"
-                onClick={handleOpenAddModal}
-                className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
-              >
-                <FolderPlus size={16} />
-                Add Category
-              </button>
-            ) : null}
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-700 dark:text-slate-300">
-              <thead className="border-b border-slate-300 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:text-slate-400">
+      {/* ── Categories Data Table ─────────────────────────────────────────── */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-500">
+                <th className="px-4 py-3 font-semibold">Name</th>
+                <th className="px-4 py-3 font-semibold">Slug</th>
+                <th className="px-4 py-3 font-semibold">Description</th>
+                <th className="px-4 py-3 text-right font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              {filteredCategories.length === 0 ? (
                 <tr>
-                  <th className="pb-4 pl-2">Name</th>
-                  <th className="pb-4">Slug</th>
-                  <th className="pb-4">Description</th>
-                  <th className="pb-4 pr-2 text-right">Actions</th>
+                  <td colSpan={4} className="py-10 text-center">
+                    <div className="mx-auto flex max-w-sm flex-col items-center justify-center">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
+                        <FolderTree size={20} />
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                        No categories found
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {search ? 'No categories matched your search criteria.' : 'Create your first category to get started.'}
+                      </p>
+                      {search ? (
+                        <button
+                          type="button"
+                          onClick={() => setSearch('')}
+                          className="mt-3 rounded-lg border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                        >
+                          Clear Search
+                        </button>
+                      ) : null}
+                    </div>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-300 dark:divide-slate-800/60">
-                {filteredCategories.map((category) => (
-                  <tr key={category.id} className="transition hover:bg-slate-50/50 dark:hover:bg-slate-900/40">
-                    <td className="py-4 pl-2 font-medium text-slate-950 dark:text-slate-100">
+              ) : (
+                filteredCategories.map((category) => (
+                  <tr
+                    key={category.id}
+                    className="group transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                  >
+                    <td className="px-4 py-2.5 font-semibold text-slate-900 transition-colors group-hover:text-champagne-gold dark:text-slate-100">
                       {category.name}
                     </td>
-                    <td className="py-4">
-                      <span className="inline-block rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-400">
+                    <td className="px-4 py-2.5">
+                      <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         {category.slug}
                       </span>
                     </td>
-                    <td className="py-4 text-slate-600 dark:text-slate-400 max-w-md truncate">
+                    <td className="max-w-md truncate px-4 py-2.5 text-slate-500 dark:text-slate-400">
                       {category.description || '—'}
                     </td>
-                    <td className="py-4 pr-2 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                    <td className="px-4 py-2.5 text-right">
+                      <div className="flex items-center justify-end gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleOpenEditModal(category)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-200 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-champagne-gold hover:text-champagne-gold dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-champagne-gold dark:hover:text-amber-400"
                         >
-                          <Pencil size={14} />
-                          Edit
+                          <Pencil size={11} />
+                          <span>Edit</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setCategoryToDelete(category)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-950 dark:text-red-400 dark:hover:bg-red-950/40"
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-200/80 bg-white px-2.5 py-1 text-xs font-semibold text-red-600 shadow-2xs transition hover:bg-red-50 dark:border-red-900/50 dark:bg-slate-900 dark:text-red-400 dark:hover:bg-red-950/30"
                         >
-                          <Trash2 size={14} />
-                          Delete
+                          <Trash2 size={11} />
+                          <span>Delete</span>
                         </button>
                       </div>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Add / Edit Category Modal */}
@@ -254,4 +279,3 @@ export function AdminCategoriesPage() {
     </div>
   )
 }
-

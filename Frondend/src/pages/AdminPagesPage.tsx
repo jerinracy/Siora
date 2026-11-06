@@ -1,19 +1,18 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  Check,
   CheckCircle2,
   ExternalLink,
   Eye,
   FilePlus,
   FileText,
-  Mail,
   MessageSquare,
   Pencil,
-  Phone,
   Search,
   ShoppingBag,
   Trash2,
+  Globe,
+  Send,
 } from 'lucide-react'
 import { PageService } from '../api/services/PageService'
 import { InquiryDetailModal } from '../components/admin/InquiryDetailModal'
@@ -21,6 +20,8 @@ import { PageModal } from '../components/admin/PageModal'
 import { LoadingState, StateView } from '../components/common/StateView'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { useApiQuery } from '../hooks/useApiQuery'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 import type { CmsPage, CmsPageListItem, ContactInquiryRecord } from '../types/models'
 
 export function AdminPagesPage() {
@@ -155,67 +156,50 @@ export function AdminPagesPage() {
 
   const handleOpenInquiry = (inquiry: ContactInquiryRecord) => {
     setSelectedInquiry(inquiry)
-    // Automatically mark read if unread when opened
     if (!inquiry.isRead) {
       toggleInquiryReadMutation.mutate(inquiry.id)
     }
   }
 
   return (
-    <div className="space-y-8">
-      {/* Top Heading & Action Row */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#937854] dark:text-[#c5a880]">
-              Content & Inquiries Studio
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-            {activeTab === 'pages' ? 'CMS Pages' : 'Customer Concierge Inquiries'}
-          </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {activeTab === 'pages'
-              ? 'Manage dynamic policy, informational, and concierge pages shown across the storefront.'
-              : 'Review and respond to messages submitted by customers through the Contact Concierge form.'}
-          </p>
-        </div>
-
+    <div className="space-y-4">
+      {/* Top Heading */}
+      <AdminPageHeader title="Pages & Content">
         {activeTab === 'pages' && (
           <button
             type="button"
             onClick={handleOpenAddPageModal}
-            className="flex items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-md transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
           >
-            <FilePlus size={16} />
-            Create New Page
+            <FilePlus size={14} />
+            Create Page
           </button>
         )}
-      </div>
+      </AdminPageHeader>
 
       {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-slate-200 pb-px dark:border-slate-800">
+      <div className="flex items-center gap-2 border-b border-slate-200/80 pb-px dark:border-slate-800">
         <button
           type="button"
           onClick={() => {
             setActiveTab('pages')
             setSearch('')
           }}
-          className={`relative pb-3 text-sm font-semibold transition ${
+          className={`relative pb-2.5 text-xs font-semibold transition ${
             activeTab === 'pages'
               ? 'text-slate-900 dark:text-white'
               : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
-          <div className="flex items-center gap-2">
-            <FileText size={16} />
+          <div className="flex items-center gap-1.5">
+            <FileText size={14} />
             <span>Pages & Policies</span>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
               {pages.length}
             </span>
           </div>
           {activeTab === 'pages' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#937854] dark:bg-[#c5a880]" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-900 dark:bg-slate-100" />
           )}
         </button>
 
@@ -225,71 +209,81 @@ export function AdminPagesPage() {
             setActiveTab('inquiries')
             setSearch('')
           }}
-          className={`relative pb-3 text-sm font-semibold transition ${
+          className={`relative pb-2.5 text-xs font-semibold transition ${
             activeTab === 'inquiries'
               ? 'text-slate-900 dark:text-white'
               : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
-          <div className="flex items-center gap-2">
-            <MessageSquare size={16} />
+          <div className="flex items-center gap-1.5">
+            <MessageSquare size={14} />
             <span>Customer Inquiries</span>
             {unreadInquiriesCount > 0 ? (
-              <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white animate-pulse">
+              <span className="rounded-full bg-emerald-600 px-1.5 py-0.2 text-[10px] font-bold text-white animate-pulse">
                 {unreadInquiriesCount} new
               </span>
             ) : (
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                 {inquiries.length}
               </span>
             )}
           </div>
           {activeTab === 'inquiries' && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#937854] dark:bg-[#c5a880]" />
+            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-900 dark:bg-slate-100" />
           )}
         </button>
       </div>
 
-      {/* Metrics Row */}
+      {/* KPI Stat Cards */}
       {activeTab === 'pages' ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Total Pages</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{pages.length}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <p className="text-xs font-medium uppercase tracking-wider text-emerald-600">Published</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{publishedCount}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <p className="text-xs font-medium uppercase tracking-wider text-amber-600">Drafts / Hidden</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{draftCount}</p>
-          </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <AdminStatCard
+            label="Total Pages"
+            value={pages.length}
+            variant="purple"
+            icon={<Globe />}
+          />
+          <AdminStatCard
+            label="Published Pages"
+            value={publishedCount}
+            variant="green"
+            icon={<CheckCircle2 />}
+          />
+          <AdminStatCard
+            label="Drafts / Hidden"
+            value={draftCount}
+            variant="peach"
+            icon={<FileText />}
+          />
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Total Inquiries</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{inquiries.length}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <p className="text-xs font-medium uppercase tracking-wider text-emerald-600">New / Unread</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">{unreadInquiriesCount}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Resolved / Read</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-100">
-              {inquiries.length - unreadInquiriesCount}
-            </p>
-          </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <AdminStatCard
+            label="Total Inquiries"
+            value={inquiries.length}
+            variant="blue"
+            icon={<MessageSquare />}
+          />
+          <AdminStatCard
+            label="New / Unread"
+            value={unreadInquiriesCount}
+            variant="peach"
+            icon={<Send />}
+          />
+          <AdminStatCard
+            label="Resolved / Read"
+            value={inquiries.length - unreadInquiriesCount}
+            variant="green"
+            icon={<CheckCircle2 />}
+          />
         </div>
       )}
 
-      {/* Search Bar */}
+      {/* Search Input Bar */}
       <div className="relative">
         <Search
-          size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+          size={14}
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
         />
         <input
           type="text"
@@ -300,21 +294,21 @@ export function AdminPagesPage() {
           }
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-2xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+          className="w-full rounded-lg border border-slate-200/80 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 shadow-2xs outline-none transition focus:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
         />
       </div>
 
       {/* TAB 1: Pages Table */}
       {activeTab === 'pages' && (
-        <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+        <div className="rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           {pagesQuery.isLoading ? (
-            <div className="p-12">
+            <div className="p-8">
               <LoadingState />
             </div>
           ) : null}
 
           {pagesQuery.isError ? (
-            <div className="p-12">
+            <div className="p-8">
               <StateView
                 title="Could not load pages"
                 description="Unable to connect to the pages API."
@@ -326,12 +320,12 @@ export function AdminPagesPage() {
           ) : null}
 
           {!pagesQuery.isLoading && !pagesQuery.isError && filteredPages.length === 0 ? (
-            <div className="p-12 text-center">
-              <FileText size={40} className="mx-auto text-slate-300 dark:text-slate-700" />
-              <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">
+            <div className="p-8 text-center">
+              <FileText size={32} className="mx-auto text-slate-300 dark:text-slate-700" />
+              <h3 className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
                 No pages found
               </h3>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500">
                 {search ? 'No pages matched your search filter.' : 'No CMS pages exist yet.'}
               </p>
             </div>
@@ -339,59 +333,59 @@ export function AdminPagesPage() {
 
           {!pagesQuery.isLoading && !pagesQuery.isError && filteredPages.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-100 bg-slate-50/75 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
                   <tr>
-                    <th className="px-6 py-4">Page Title & Slug</th>
-                    <th className="px-6 py-4">Status</th>
-                    <th className="px-6 py-4">Last Modified</th>
-                    <th className="px-6 py-4 text-right">Actions</th>
+                    <th className="px-3.5 py-2.5">Page Title & Slug</th>
+                    <th className="px-3.5 py-2.5">Status</th>
+                    <th className="px-3.5 py-2.5">Last Modified</th>
+                    <th className="px-3.5 py-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
                   {filteredPages.map((page) => (
                     <tr
                       key={page.id}
-                      className="transition hover:bg-slate-50/50 dark:hover:bg-slate-900/30"
+                      className="transition hover:bg-slate-50/50 dark:hover:bg-slate-800/30"
                     >
-                      <td className="px-6 py-4">
+                      <td className="px-3.5 py-2.5">
                         <div>
                           <p className="font-semibold text-slate-900 dark:text-slate-100">
                             {page.title}
                           </p>
-                          <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">
-                            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+                            <code className="rounded bg-slate-100 px-1 py-0.2 text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                               /{page.slug}
                             </code>
                             <a
                               href={`/${page.slug}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                              className="inline-flex items-center gap-0.5 text-[10px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                               title="Preview on storefront"
                             >
-                              <ExternalLink size={12} />
+                              <ExternalLink size={10} />
                               Preview
                             </a>
                           </div>
                         </div>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-3.5 py-2.5">
                         {page.isPublished ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                             Published
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                             <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
-                            Draft / Hidden
+                            Draft
                           </span>
                         )}
                       </td>
 
-                      <td className="px-6 py-4 text-xs text-slate-500">
+                      <td className="px-3.5 py-2.5 text-[11px] text-slate-500">
                         {new Date(page.updatedAt).toLocaleDateString('en-US', {
                           year: 'numeric',
                           month: 'short',
@@ -399,25 +393,25 @@ export function AdminPagesPage() {
                         })}
                       </td>
 
-                      <td className="px-6 py-4 text-right">
-                        <div className="flex items-center justify-end gap-2">
+                      <td className="px-3.5 py-2.5 text-right">
+                        <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleOpenEditPageModal(page)}
                             aria-label={`Edit ${page.title}`}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                            className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
                             title="Edit page content"
                           >
-                            <Pencil size={14} />
+                            <Pencil size={13} />
                           </button>
                           <button
                             type="button"
                             onClick={() => setPageToDelete(page)}
                             aria-label={`Delete ${page.title}`}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50 dark:border-red-900/40 dark:hover:bg-red-950/40"
+                            className="flex h-7 w-7 items-center justify-center rounded-lg border border-red-200 bg-red-50/50 text-red-600 shadow-2xs transition hover:bg-red-100/50 dark:border-red-900/40 dark:bg-red-950/20 dark:hover:bg-red-950/40"
                             title="Delete page"
                           >
-                            <Trash2 size={14} />
+                            <Trash2 size={13} />
                           </button>
                         </div>
                       </td>
@@ -432,15 +426,15 @@ export function AdminPagesPage() {
 
       {/* TAB 2: Customer Inquiries Table */}
       {activeTab === 'inquiries' && (
-        <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+        <div className="rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           {inquiriesQuery.isLoading ? (
-            <div className="p-12">
+            <div className="p-8">
               <LoadingState />
             </div>
           ) : null}
 
           {inquiriesQuery.isError ? (
-            <div className="p-12">
+            <div className="p-8">
               <StateView
                 title="Could not load inquiries"
                 description="Unable to connect to the customer inquiries API."
@@ -452,12 +446,12 @@ export function AdminPagesPage() {
           ) : null}
 
           {!inquiriesQuery.isLoading && !inquiriesQuery.isError && filteredInquiries.length === 0 ? (
-            <div className="p-12 text-center">
-              <MessageSquare size={40} className="mx-auto text-slate-300 dark:text-slate-700" />
-              <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">
+            <div className="p-8 text-center">
+              <MessageSquare size={32} className="mx-auto text-slate-300 dark:text-slate-700" />
+              <h3 className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
                 No inquiries found
               </h3>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500">
                 {search ? 'No inquiries matched your filter.' : 'No customer messages have been received yet.'}
               </p>
             </div>
@@ -465,53 +459,53 @@ export function AdminPagesPage() {
 
           {!inquiriesQuery.isLoading && !inquiriesQuery.isError && filteredInquiries.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-100 bg-slate-50/75 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
                   <tr>
-                    <th className="px-6 py-4">Customer</th>
-                    <th className="px-6 py-4">Subject & Message</th>
-                    <th className="px-6 py-4">Order Ref</th>
-                    <th className="px-6 py-4">Date</th>
-                    <th className="px-6 py-4">Status</th>
-                    <th className="px-6 py-4 text-right">Actions</th>
+                    <th className="px-3.5 py-2.5">Customer</th>
+                    <th className="px-3.5 py-2.5">Subject & Message</th>
+                    <th className="px-3.5 py-2.5">Order Ref</th>
+                    <th className="px-3.5 py-2.5">Date</th>
+                    <th className="px-3.5 py-2.5">Status</th>
+                    <th className="px-3.5 py-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
                   {filteredInquiries.map((inquiry) => (
                     <tr
                       key={inquiry.id}
-                      className={`cursor-pointer transition hover:bg-slate-50/75 dark:hover:bg-slate-900/40 ${
+                      className={`cursor-pointer transition hover:bg-slate-50/75 dark:hover:bg-slate-800/40 ${
                         !inquiry.isRead ? 'bg-emerald-50/20 dark:bg-emerald-950/10' : ''
                       }`}
                       onClick={() => handleOpenInquiry(inquiry)}
                     >
-                      <td className="px-6 py-4">
+                      <td className="px-3.5 py-2.5">
                         <div>
                           <p className={`font-semibold text-slate-900 dark:text-slate-100 ${!inquiry.isRead ? 'font-bold' : ''}`}>
                             {inquiry.name}
                           </p>
-                          <p className="text-xs text-slate-500">{inquiry.email}</p>
+                          <p className="text-[11px] text-slate-500">{inquiry.email}</p>
                           {inquiry.phone && (
-                            <p className="text-[11px] text-slate-400">{inquiry.phone}</p>
+                            <p className="text-[10px] text-slate-400">{inquiry.phone}</p>
                           )}
                         </div>
                       </td>
 
-                      <td className="px-6 py-4 max-w-xs sm:max-w-md">
+                      <td className="px-3.5 py-2.5 max-w-xs sm:max-w-md">
                         <div>
                           <p className={`text-slate-900 dark:text-slate-100 ${!inquiry.isRead ? 'font-semibold' : 'font-medium'}`}>
                             {inquiry.subject}
                           </p>
-                          <p className="mt-0.5 truncate text-xs text-slate-500">
+                          <p className="mt-0.5 truncate text-[11px] text-slate-500">
                             {inquiry.message}
                           </p>
                         </div>
                       </td>
 
-                      <td className="px-6 py-4 text-xs">
+                      <td className="px-3.5 py-2.5 text-xs">
                         {inquiry.orderId ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                            <ShoppingBag size={11} className="text-[#937854]" />
+                          <span className="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            <ShoppingBag size={10} className="text-slate-500" />
                             {inquiry.orderId}
                           </span>
                         ) : (
@@ -519,7 +513,7 @@ export function AdminPagesPage() {
                         )}
                       </td>
 
-                      <td className="px-6 py-4 text-xs text-slate-500 whitespace-nowrap">
+                      <td className="px-3.5 py-2.5 text-[11px] text-slate-500 whitespace-nowrap">
                         {new Date(inquiry.createdAt).toLocaleDateString('en-US', {
                           month: 'short',
                           day: 'numeric',
@@ -528,48 +522,39 @@ export function AdminPagesPage() {
                         })}
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-3.5 py-2.5">
                         {!inquiry.isRead ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             Unread
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
-                            <CheckCircle2 size={12} className="text-slate-400" />
+                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                            <CheckCircle2 size={11} className="text-slate-400" />
                             Read
                           </span>
                         )}
                       </td>
 
-                      <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-end gap-2">
+                      <td className="px-3.5 py-2.5 text-right" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleOpenInquiry(inquiry)}
                             aria-label={`View inquiry from ${inquiry.name}`}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-                            title="View inquiry"
+                            className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+                            title="View inquiry details"
                           >
-                            <Eye size={14} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => toggleInquiryReadMutation.mutate(inquiry.id)}
-                            aria-label={inquiry.isRead ? 'Mark as unread' : 'Mark as read'}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
-                            title={inquiry.isRead ? 'Mark as unread' : 'Mark as read'}
-                          >
-                            <Check size={14} />
+                            <Eye size={13} />
                           </button>
                           <button
                             type="button"
                             onClick={() => setInquiryToDelete(inquiry)}
                             aria-label={`Delete inquiry from ${inquiry.name}`}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50 dark:border-red-900/40 dark:hover:bg-red-950/40"
+                            className="flex h-7 w-7 items-center justify-center rounded-lg border border-red-200 bg-red-50/50 text-red-600 shadow-2xs transition hover:bg-red-100/50 dark:border-red-900/40 dark:bg-red-950/20 dark:hover:bg-red-950/40"
                             title="Delete inquiry"
                           >
-                            <Trash2 size={14} />
+                            <Trash2 size={13} />
                           </button>
                         </div>
                       </td>
@@ -582,43 +567,43 @@ export function AdminPagesPage() {
         </div>
       )}
 
-      {/* CMS Page Edit / Create Modal */}
+      {/* Page Modal */}
       <PageModal
         open={pageModalOpen}
         initialPage={editingPage}
-        onClose={() => setPageModalOpen(false)}
+        onClose={() => {
+          setPageModalOpen(false)
+          setEditingPage(null)
+        }}
         onSubmit={handlePageModalSubmit}
       />
 
       {/* Inquiry Detail Modal */}
       <InquiryDetailModal
-        open={Boolean(selectedInquiry)}
         inquiry={selectedInquiry}
+        open={selectedInquiry !== null}
         onClose={() => setSelectedInquiry(null)}
-        onToggleRead={(inq) => toggleInquiryReadMutation.mutate(inq.id)}
-        onDelete={(inq) => {
-          setSelectedInquiry(null)
-          setInquiryToDelete(inq)
-        }}
+        onToggleRead={(inquiry) => toggleInquiryReadMutation.mutate(inquiry.id)}
+        onDelete={(inquiry) => setInquiryToDelete(inquiry)}
       />
 
-      {/* Delete Page Confirmation Dialog */}
+      {/* Delete Page Confirmation */}
       <ConfirmDialog
-        open={Boolean(pageToDelete)}
-        title="Delete Page"
-        description={`Are you sure you want to delete the "${pageToDelete?.title}" page? This will permanently remove it from the storefront.`}
+        open={pageToDelete !== null}
+        title="Delete Page?"
+        description={`Are you sure you want to delete "${pageToDelete?.title}"? This page will no longer be visible on your storefront.`}
         confirmLabel="Delete Page"
         variant="danger"
         onCancel={() => setPageToDelete(null)}
         onConfirm={() => void handleDeletePageConfirm()}
       />
 
-      {/* Delete Inquiry Confirmation Dialog */}
+      {/* Delete Inquiry Confirmation */}
       <ConfirmDialog
-        open={Boolean(inquiryToDelete)}
-        title="Delete Inquiry"
-        description={`Are you sure you want to delete the inquiry from "${inquiryToDelete?.name}" regarding "${inquiryToDelete?.subject}"? This action cannot be undone.`}
-        confirmLabel="Delete Inquiry"
+        open={inquiryToDelete !== null}
+        title="Delete Inquiry?"
+        description={`Are you sure you want to delete the message from "${inquiryToDelete?.name}"?`}
+        confirmLabel="Delete Message"
         variant="danger"
         onCancel={() => setInquiryToDelete(null)}
         onConfirm={() => void handleDeleteInquiryConfirm()}
@@ -626,5 +611,3 @@ export function AdminPagesPage() {
     </div>
   )
 }
-
-export default AdminPagesPage

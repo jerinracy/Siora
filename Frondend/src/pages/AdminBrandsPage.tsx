@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Pencil, Plus, Search, Tag, Trash2 } from 'lucide-react'
+import { CheckCircle2, Pencil, Plus, Search, Tag, Trash2, X } from 'lucide-react'
 import { BrandService } from '../api/services/BrandService'
 import { resolveMediaUrl } from '../api/utils/mediaUrl'
 import { BrandModal, type BrandFormValues } from '../components/admin/BrandModal'
@@ -8,6 +8,8 @@ import { LoadingState, StateView } from '../components/common/StateView'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { SmartImage } from '../components/ui/SmartImage'
 import { useApiQuery } from '../hooks/useApiQuery'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 import type { Brand, ID } from '../types/models'
 
 function invalidateBrandQueries(queryClient: ReturnType<typeof useQueryClient>) {
@@ -81,120 +83,138 @@ export function AdminBrandsPage() {
   }
 
   if (brandsQuery.isLoading) {
-    return (
-      <div className="mx-auto max-w-container-max space-y-6">
-        <LoadingState />
-      </div>
-    )
+    return <LoadingState />
   }
 
   if (brandsQuery.isError) {
     return (
-      <div className="mx-auto max-w-container-max space-y-6">
-        <StateView
-          title="Could not load brands"
-          description="Unable to load brands from the API."
-          actionLabel="Retry"
-          onAction={() => void brandsQuery.refetch()}
-          icon="error"
-        />
-      </div>
+      <StateView
+        title="Could not load brands"
+        description="Unable to load brands from the API."
+        actionLabel="Retry"
+        onAction={() => void brandsQuery.refetch()}
+        icon="error"
+      />
     )
   }
 
   return (
-    <div className="mx-auto max-w-container-max space-y-6">
-      <div className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">Catalog Management</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">Brands</h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Manage the brand labels, descriptions, and logos used throughout your storefront.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleOpenAddModal}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
-          >
-            <Plus size={18} />
-            Add New Brand
-          </button>
-        </div>
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Catalog Management" title="Brands">
+        <button
+          type="button"
+          onClick={handleOpenAddModal}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+        >
+          <Plus size={15} />
+          <span>Add Brand</span>
+        </button>
+      </AdminPageHeader>
+
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <AdminStatCard
+          label="Total Brands"
+          value={brands.length}
+          variant="purple"
+          icon={<Tag />}
+        />
+        <AdminStatCard
+          label="With Brand Logo"
+          value={brands.filter((b) => !!b.logoUrl).length}
+          variant="blue"
+          icon={<CheckCircle2 />}
+        />
+        <AdminStatCard
+          label="Filtered Count"
+          value={filteredBrands.length}
+          variant="peach"
+          icon={<Search />}
+        />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-        <div className="rounded-[28px] border border-slate-300 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
-              <Tag size={20} />
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400">Total Brands</p>
-              <p className="mt-1 text-2xl font-bold text-slate-950 dark:text-slate-100">{brands.length}</p>
-            </div>
-          </div>
+      {/* ── Search Bar ────────────────────────────────────────────────────── */}
+      <div className="flex flex-col gap-2 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1 sm:max-w-md">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          />
+          <input
+            type="text"
+            placeholder="Search brands by name, slug, or description..."
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/80 py-1.5 pl-8 pr-8 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-champagne-gold dark:focus:bg-slate-800"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          {search ? (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              <X size={13} />
+            </button>
+          ) : null}
         </div>
+        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          Showing <span className="font-semibold text-slate-900 dark:text-slate-100">{filteredBrands.length}</span> of {brands.length}
+        </p>
       </div>
 
-      <div className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative max-w-md flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
-            <input
-              type="text"
-              placeholder="Search brands by name, slug, or description..."
-              className="w-full rounded-2xl border border-slate-300 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-          </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
-            Showing <span className="font-semibold text-slate-900 dark:text-slate-100">{filteredBrands.length}</span> of {brands.length} brands
-          </p>
-        </div>
-
-        {filteredBrands.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 py-12 text-center dark:border-slate-800">
-            <Tag className="mx-auto text-slate-500" size={36} />
-            <h3 className="mt-3 text-lg font-semibold text-slate-900 dark:text-slate-100">No Brands Found</h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              {search ? 'No brands matched your search criteria.' : 'Create your first brand to get started.'}
-            </p>
-            {!search ? (
-              <button
-                type="button"
-                onClick={handleOpenAddModal}
-                className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
-              >
-                <Plus size={16} />
-                Add New Brand
-              </button>
-            ) : null}
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-700 dark:text-slate-300">
-              <thead className="border-b border-slate-300 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:text-slate-400">
+      {/* ── Brands Data Table ─────────────────────────────────────────────── */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-500">
+                <th className="px-4 py-3 font-semibold">Brand</th>
+                <th className="px-4 py-3 font-semibold">Slug</th>
+                <th className="px-4 py-3 font-semibold">Description</th>
+                <th className="px-4 py-3 text-right font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              {filteredBrands.length === 0 ? (
                 <tr>
-                  <th className="pb-4 pl-2">Brand</th>
-                  <th className="pb-4">Slug</th>
-                  <th className="pb-4">Description</th>
-                  <th className="pb-4 pr-2 text-right">Actions</th>
+                  <td colSpan={4} className="py-10 text-center">
+                    <div className="mx-auto flex max-w-sm flex-col items-center justify-center">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
+                        <Tag size={20} />
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                        No brands found
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {search ? 'No brands matched your search criteria.' : 'Create your first brand to get started.'}
+                      </p>
+                      {search ? (
+                        <button
+                          type="button"
+                          onClick={() => setSearch('')}
+                          className="mt-3 rounded-lg border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                        >
+                          Clear Search
+                        </button>
+                      ) : null}
+                    </div>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-300 dark:divide-slate-800/60">
-                {filteredBrands.map((brand) => (
-                  <tr key={brand.id} className="transition hover:bg-slate-50/50 dark:hover:bg-slate-900/40">
-                    <td className="py-4 pl-2">
-                      <div className="flex items-center gap-3">
+              ) : (
+                filteredBrands.map((brand) => (
+                  <tr
+                    key={brand.id}
+                    className="group transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                  >
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2.5">
                         {brand.logoUrl ? (
                           <SmartImage
                             alt={`${brand.name} logo`}
-                            className="h-12 w-12 shrink-0 rounded-2xl border border-slate-300 dark:border-slate-800"
+                            className="h-9 w-9 shrink-0 rounded-lg border border-slate-200/80 bg-white p-0.5 dark:border-slate-800 dark:bg-slate-800"
                             fallback={(
-                              <span className={`flex h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br ${brand.accent ?? 'from-amber-400 to-orange-600'} text-sm font-semibold text-white`}>
+                              <span className={`flex h-full w-full items-center justify-center rounded-lg bg-gradient-to-br ${brand.accent ?? 'from-amber-400 to-orange-600'} text-[11px] font-bold text-white`}>
                                 {brand.initials}
                               </span>
                             )}
@@ -202,47 +222,49 @@ export function AdminBrandsPage() {
                             src={resolveMediaUrl(brand.logoUrl)}
                           />
                         ) : (
-                          <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${brand.accent ?? 'from-amber-400 to-orange-600'} text-sm font-semibold text-white`}>
+                          <div className={`flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br ${brand.accent ?? 'from-amber-400 to-orange-600'} text-[11px] font-bold text-white`}>
                             {brand.initials}
                           </div>
                         )}
-                        <span className="font-medium text-slate-950 dark:text-slate-100">{brand.name}</span>
+                        <span className="font-semibold text-slate-900 transition-colors group-hover:text-champagne-gold dark:text-slate-100">
+                          {brand.name}
+                        </span>
                       </div>
                     </td>
-                    <td className="py-4">
-                      <span className="inline-block rounded-xl bg-slate-100 px-3 py-1 font-mono text-xs text-slate-600 dark:bg-slate-900 dark:text-slate-400">
+                    <td className="px-4 py-2.5">
+                      <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                         {brand.slug}
                       </span>
                     </td>
-                    <td className="max-w-md truncate py-4 text-slate-600 dark:text-slate-400">
+                    <td className="max-w-md truncate px-4 py-2.5 text-slate-500 dark:text-slate-400">
                       {brand.description || '—'}
                     </td>
-                    <td className="py-4 pr-2 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                    <td className="px-4 py-2.5 text-right">
+                      <div className="flex items-center justify-end gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleOpenEditModal(brand)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-200 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-champagne-gold hover:text-champagne-gold dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-champagne-gold dark:hover:text-amber-400"
                         >
-                          <Pencil size={14} />
-                          Edit
+                          <Pencil size={11} />
+                          <span>Edit</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setBrandToDelete(brand)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-950 dark:text-red-400 dark:hover:bg-red-950/40"
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-200/80 bg-white px-2.5 py-1 text-xs font-semibold text-red-600 shadow-2xs transition hover:bg-red-50 dark:border-red-900/50 dark:bg-slate-900 dark:text-red-400 dark:hover:bg-red-950/30"
                         >
-                          <Trash2 size={14} />
-                          Delete
+                          <Trash2 size={11} />
+                          <span>Delete</span>
                         </button>
                       </div>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <BrandModal

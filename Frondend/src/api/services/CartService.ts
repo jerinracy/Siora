@@ -1,4 +1,4 @@
-import { Cart, CartItem, ID, Order, Product } from '../../types/models'
+import { Cart, CartItem, ID, Order, Product, ProductVariant } from '../../types/models'
 import { ACCESS_TOKEN_KEY } from '../../constants/storage'
 import { api } from '../axios'
 import { endpoints } from '../endpoints'
@@ -11,6 +11,9 @@ type GuestCartItem = {
   product: Product
   size: string
   quantity: number
+  variantId?: ID
+  unitPrice?: number
+  variant?: ProductVariant
 }
 
 function getGuestItems(): GuestCartItem[] {
@@ -32,8 +35,20 @@ function clearGuestCart() {
   localStorage.removeItem(GUEST_CART_KEY)
 }
 
+function getItemUnitPrice(item: GuestCartItem): number {
+  if (item.unitPrice !== undefined && item.unitPrice !== null) return item.unitPrice
+  if (item.variant?.price !== undefined && item.variant.price !== null) return item.variant.price
+  if (item.product.variants && item.size) {
+    const v = item.product.variants.find(
+      (x) => x.name.toLowerCase() === item.size.toLowerCase()
+    )
+    if (v?.price !== undefined && v.price !== null) return v.price
+  }
+  return item.product.price
+}
+
 function guestCartTotal(items: GuestCartItem[]): Pick<Cart, 'subtotal' | 'shipping' | 'discount' | 'total'> {
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
+  const subtotal = items.reduce((sum, item) => sum + getItemUnitPrice(item) * item.quantity, 0)
   const shipping = subtotal >= 1000 || items.length === 0 ? 0 : 60
   return {
     subtotal,
@@ -45,7 +60,10 @@ function guestCartTotal(items: GuestCartItem[]): Pick<Cart, 'subtotal' | 'shippi
 
 function guestCartToState(items: GuestCartItem[]): Cart {
   return {
-    items: items.map((item): CartItem => ({ ...item })),
+    items: items.map((item): CartItem => ({
+      ...item,
+      unitPrice: getItemUnitPrice(item),
+    })),
     ...guestCartTotal(items),
   }
 }
@@ -66,6 +84,8 @@ export const CartService = {
         guestItems.map((item) =>
           api.post(endpoints.cart, {
             product_id: item.product.id,
+            variant_id: item.variantId,
+            size: item.size,
             quantity: item.quantity,
           }),
         ),
@@ -80,24 +100,37 @@ export const CartService = {
     productId: ID
     size: string
     quantity: number
+    variantId?: ID
   }): Promise<Cart> => {
     if (!hasToken()) {
       const next = [...getGuestItems()]
       const existing = next.find(
         (item) =>
           item.product.id === payload.productId &&
-          item.size === payload.size,
+          (payload.variantId ? item.variantId === payload.variantId : item.size === payload.size),
       )
       const { data } = await api.get(endpoints.productDetails(payload.productId))
-      const product = data as any
+      const product = mapProduct(data)
+      const matchedVariant =
+        (payload.variantId ? product.variants?.find((v) => String(v.id) === String(payload.variantId)) : null) ||
+        (payload.size ? product.variants?.find((v) => v.name.toLowerCase() === payload.size.toLowerCase()) : null)
+
+      const unitPrice =
+        matchedVariant?.price !== undefined && matchedVariant?.price !== null
+          ? matchedVariant.price
+          : product.price
+
       if (existing) {
         existing.quantity += payload.quantity
       } else {
         next.push({
-          id: `${payload.productId}-${Date.now()}`,
-          product: mapProduct(product),
+          id: `${payload.productId}-${payload.size}-${Date.now()}`,
+          product,
           size: payload.size,
           quantity: payload.quantity,
+          variantId: payload.variantId ?? matchedVariant?.id,
+          unitPrice,
+          variant: matchedVariant || undefined,
         })
       }
       persistGuestItems(next)
@@ -106,7 +139,9 @@ export const CartService = {
 
     const cartBefore = mapCart((await api.get(endpoints.cart)).data)
     const existing = cartBefore.items.find(
-      (item) => item.product.id === payload.productId,
+      (item) =>
+        item.product.id === payload.productId &&
+        (payload.variantId ? item.variantId === payload.variantId : item.size.toLowerCase() === payload.size.toLowerCase()),
     )
     const cartItemId = existing?.id
 
@@ -119,6 +154,8 @@ export const CartService = {
 
     const { data: created } = await api.post(endpoints.cart, {
       product_id: payload.productId,
+      variant_id: payload.variantId,
+      size: payload.size,
       quantity: payload.quantity,
     })
     return mapCart(created)

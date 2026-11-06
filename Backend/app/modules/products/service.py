@@ -18,6 +18,7 @@ from app.modules.products.models import (
     Collection,
     Product,
     ProductImage,
+    ProductVariant,
     Review,
 )
 from app.modules.products.schemas import (
@@ -30,6 +31,8 @@ from app.modules.products.schemas import (
     ProductCreate,
     ProductFilterOptionsOut,
     ProductUpdate,
+    ProductVariantCreate,
+    ProductVariantUpdate,
     ReviewCreate,
 )
 from app.modules.users.models import User
@@ -41,6 +44,7 @@ _PRODUCT_OPTIONS = (
     selectinload(Product.category),
     selectinload(Product.images),
     selectinload(Product.collections),
+    selectinload(Product.variants),
 )
 
 
@@ -549,3 +553,77 @@ def get_product_review_average(db: Session, product_id: int) -> Decimal | None:
         select(func.avg(Review.rating)).where(Review.product_id == product_id)
     )
     return avg
+
+
+# ---------- Variants ----------
+
+
+def list_variants(db: Session, product_id: int | None = None) -> list[ProductVariant]:
+    stmt = select(ProductVariant).order_by(ProductVariant.id)
+    if product_id is not None:
+        stmt = stmt.where(ProductVariant.product_id == product_id)
+    return list(db.scalars(stmt).all())
+
+
+def get_variant(db: Session, variant_id: int) -> ProductVariant | None:
+    return db.get(ProductVariant, variant_id)
+
+
+def create_variant(
+    db: Session,
+    product_id: int,
+    data: ProductVariantCreate,
+) -> ProductVariant:
+    if db.get(Product, product_id) is None:
+        raise ValueError("Product not found")
+
+    variant = ProductVariant(
+        product_id=product_id,
+        name=data.name.strip(),
+        sku=data.sku.strip() if data.sku else None,
+        stock=data.stock,
+        price=data.price,
+        compare_at_price=data.compare_at_price,
+        image_url=data.image_url.strip() if data.image_url else None,
+        description=sanitize_html(data.description) if data.description else None,
+        is_active=data.is_active,
+    )
+    db.add(variant)
+    db.commit()
+    db.refresh(variant)
+    return variant
+
+
+def update_variant(
+    db: Session,
+    variant: ProductVariant,
+    data: ProductVariantUpdate,
+) -> ProductVariant:
+    values = data.model_dump(exclude_unset=True)
+
+    if "name" in values and values["name"] is not None:
+        variant.name = values["name"].strip()
+    if "sku" in values:
+        variant.sku = values["sku"].strip() if values["sku"] else None
+    if "stock" in values and values["stock"] is not None:
+        variant.stock = values["stock"]
+    if "price" in values:
+        variant.price = values["price"]
+    if "compare_at_price" in values:
+        variant.compare_at_price = values["compare_at_price"]
+    if "image_url" in values:
+        variant.image_url = values["image_url"].strip() if values["image_url"] else None
+    if "description" in values:
+        variant.description = sanitize_html(values["description"]) if values["description"] else None
+    if "is_active" in values and values["is_active"] is not None:
+        variant.is_active = values["is_active"]
+
+    db.add(variant)
+    db.commit()
+    db.refresh(variant)
+    return variant
+
+
+def delete_variant(db: Session, variant: ProductVariant) -> None:
+    db.delete(variant)
+    db.commit()

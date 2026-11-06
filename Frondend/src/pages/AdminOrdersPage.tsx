@@ -7,11 +7,22 @@ import {
   type CustomerOrderStats,
 } from '../components/admin/OrderDetailsModal'
 import { LoadingState, StateView } from '../components/common/StateView'
-import { ChevronRight } from 'lucide-react'
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Search,
+  ShoppingCart,
+  Wallet,
+  X,
+} from 'lucide-react'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { OrderService } from '../api/services/OrderService'
 import { useToast } from '../context/ToastContext'
 import { useSearchParams } from 'react-router-dom'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 import type { Order } from '../types/models'
 
 const orderStatusMap: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -37,6 +48,8 @@ const paymentStatusLabels: Record<string, string> = {
   failed: 'Failed',
 }
 
+const STATUS_FILTERS = ['All', 'Pending', 'Confirmed', 'Shipped', 'Delivered', 'Canceled']
+
 function errorDetail(error: unknown, fallback: string) {
   const detail = (error as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail
   return typeof detail === 'string' ? detail : fallback
@@ -50,6 +63,8 @@ export function AdminOrdersPage() {
     queryFn: () => OrderService.getAll(),
   })
   const [selectedOrderId, setSelectedOrderId] = useState<Order['id'] | null>(null)
+  const [search, setSearch] = useState('')
+  const [activeStatus, setActiveStatus] = useState('All')
   const [searchParams, setSearchParams] = useSearchParams()
   const requestedOrderId = searchParams.get('order')
 
@@ -96,9 +111,6 @@ export function AdminOrdersPage() {
 
   const ordersList = useMemo(() => ordersQuery.data ?? [], [ordersQuery.data])
 
-  // Deep link from a notification: /admin/orders?order=<id> opens that invoice.
-  // The requested order is derived from the URL rather than copied into state,
-  // so it can never disagree with the link that opened it.
   const requestedOrder = requestedOrderId
     ? ordersList.find((order) => String(order.id) === requestedOrderId)
     : undefined
@@ -113,9 +125,6 @@ export function AdminOrdersPage() {
   }
   const isSaving = statusMutation.isPending || paymentMutation.isPending
 
-  // Derived from the already-loaded list so the modal can show how much this
-  // customer has ordered before. Phone is the stronger identifier, with the
-  // name as a fallback for guest orders.
   const customerStats = useMemo<CustomerOrderStats | undefined>(() => {
     if (!activeOrder) return undefined
 
@@ -132,6 +141,35 @@ export function AdminOrdersPage() {
       lifetimeTotal: matches.reduce((sum, order) => sum + order.total, 0),
     }
   }, [activeOrder, ordersList])
+
+  // Filtered orders with search and status
+  const filteredOrders = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return ordersList.filter((order) => {
+      const matchesSearch =
+        !q ||
+        order.number.toLowerCase().includes(q) ||
+        order.customer.name.toLowerCase().includes(q) ||
+        (order.shippingAddress.phone && order.shippingAddress.phone.includes(q))
+      const matchesStatus =
+        activeStatus === 'All' || order.status.toLowerCase() === activeStatus.toLowerCase()
+      return matchesSearch && matchesStatus
+    })
+  }, [ordersList, search, activeStatus])
+
+  // Summary KPI values
+  const totalRevenue = useMemo(
+    () => ordersList.reduce((acc, order) => acc + (order.total || 0), 0),
+    [ordersList]
+  )
+  const pendingCount = useMemo(
+    () => ordersList.filter((o) => o.status === 'Pending' || o.status === 'Processing').length,
+    [ordersList]
+  )
+  const deliveredCount = useMemo(
+    () => ordersList.filter((o) => o.status === 'Delivered').length,
+    [ordersList]
+  )
 
   if (ordersQuery.isLoading) {
     return <LoadingState />
@@ -150,130 +188,200 @@ export function AdminOrdersPage() {
   }
 
   return (
-    <main className="mx-auto max-w-container-max space-y-6">
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
       {missingRequestedOrder && (
-        <p
+        <div
           role="status"
-          className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-300"
+          className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-800 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-amber-300"
         >
           That order is no longer available.
-        </p>
+        </div>
       )}
-      <section className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">Orders</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">Order fulfillment</h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Select any order to open its invoice, change the fulfillment status, or record a manual payment.
-            </p>
-          </div>
-          <button className="inline-flex h-11 items-center justify-center rounded-3xl bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200">
-            Export orders
-          </button>
+
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Sales & Fulfillment" title="Orders" />
+
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <AdminStatCard
+          label="Total Orders"
+          value={ordersList.length}
+          variant="purple"
+          icon={<ShoppingCart />}
+        />
+        <AdminStatCard
+          label="Total Sales Revenue"
+          value={formatCurrency(totalRevenue)}
+          variant="gold"
+          icon={<Wallet />}
+        />
+        <AdminStatCard
+          label="Pending / Processing"
+          value={pendingCount}
+          variant="peach"
+          icon={<Clock />}
+        />
+        <AdminStatCard
+          label="Delivered Orders"
+          value={deliveredCount}
+          variant="green"
+          icon={<CheckCircle2 />}
+        />
+      </div>
+
+      {/* ── Search & Filter Controls ──────────────────────────────────────── */}
+      <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1 sm:max-w-md">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          />
+          <input
+            type="text"
+            placeholder="Search orders by number, customer name, phone..."
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/80 py-1.5 pl-8 pr-8 text-xs text-slate-900 outline-none transition focus:border-champagne-gold focus:bg-white dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100 dark:focus:border-champagne-gold dark:focus:bg-slate-800"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          {search ? (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              <X size={13} />
+            </button>
+          ) : null}
         </div>
-      </section>
 
-      <section>
-        <div className="rounded-[32px] border border-slate-300 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-3">
-              {['All', 'Pending', 'Confirmed', 'Shipped', 'Delivered'].map((status) => (
-                <button
-                  key={status}
-                  type="button"
-                  className="rounded-full border border-slate-300 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-200 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800"
-                >
-                  {status}
-                </button>
-              ))}
-            </div>
-            <div className="relative w-full max-w-xs">
-              <input
-                type="search"
-                placeholder="Search orders"
-                className="w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-400 focus:bg-white dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:bg-slate-900 dark:focus:border-slate-700 dark:focus:text-slate-100"
-              />
-            </div>
-          </div>
+        <div className="flex flex-wrap items-center gap-1">
+          {STATUS_FILTERS.map((status) => {
+            const isActive = activeStatus === status
+            return (
+              <button
+                key={status}
+                type="button"
+                onClick={() => setActiveStatus(status)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all duration-150 ${
+                  isActive
+                    ? 'bg-slate-900 text-white shadow-xs dark:bg-slate-100 dark:text-slate-950'
+                    : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-200'
+                }`}
+              >
+                {status}
+              </button>
+            )
+          })}
+        </div>
+      </div>
 
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-300 text-left text-sm text-slate-700 dark:divide-slate-800 dark:text-slate-300">
-              <thead className="bg-slate-50 text-slate-600 dark:bg-slate-900 dark:text-slate-400">
+      {/* ── Orders Data Table ─────────────────────────────────────────────── */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-500">
+                <th className="px-4 py-3 font-semibold">Order</th>
+                <th className="px-4 py-3 font-semibold">Customer</th>
+                <th className="px-4 py-3 font-semibold">Items</th>
+                <th className="px-4 py-3 font-semibold">Date</th>
+                <th className="px-4 py-3 font-semibold">Payment</th>
+                <th className="px-4 py-3 font-semibold">Status</th>
+                <th className="px-4 py-3 text-right font-semibold">Total</th>
+                <th className="px-4 py-3 text-right font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              {filteredOrders.length === 0 ? (
                 <tr>
-                  <th className="px-6 py-3">Order</th>
-                  <th className="px-6 py-3">Customer</th>
-                  <th className="px-6 py-3">Items</th>
-                  <th className="px-6 py-3">Date</th>
-                  <th className="px-6 py-3">Payment</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Total</th>
-                  <th className="px-6 py-3" aria-label="Open details" />
+                  <td colSpan={8} className="py-10 text-center">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      No orders found matching criteria
+                    </p>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-300 dark:divide-slate-800">
-                {ordersList.map((order) => (
-                  <tr
-                    key={order.id}
-                    className="cursor-pointer transition hover:bg-slate-50 dark:hover:bg-slate-900"
-                    onClick={() => setSelectedOrderId(order.id)}
-                    tabIndex={0}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault()
-                        setSelectedOrderId(order.id)
-                      }
-                    }}
-                  >
-                    <td className="px-6 py-3 font-semibold text-slate-900 dark:text-slate-100">{order.number}</td>
-                    <td className="px-6 py-3">{order.customer.name}</td>
-                    <td className="px-6 py-3">
-                      {order.items.length === 0 ? (
-                        <span className="text-slate-500 dark:text-slate-400">&mdash;</span>
-                      ) : (
-                        <ul className="space-y-0.5">
-                          {order.items.slice(0, 2).map((item) => (
-                            <li key={String(item.id)} className="max-w-[16rem] truncate">
-                              <span className="text-slate-900 dark:text-slate-100">{item.productName}</span>
-                              <span className="ml-2 text-slate-600 dark:text-slate-400">x{item.quantity}</span>
-                            </li>
-                          ))}
-                          {order.items.length > 2 ? (
-                            <li className="text-xs text-slate-600 dark:text-slate-400">
-                              +{order.items.length - 2} more item{order.items.length - 2 === 1 ? '' : 's'}
-                            </li>
+              ) : (
+                filteredOrders.map((order) => {
+                  const initials =
+                    order.customer?.name
+                      ?.split(' ')
+                      .map((n) => n[0])
+                      .join('')
+                      .toUpperCase()
+                      .slice(0, 2) || 'CU'
+
+                  return (
+                    <tr
+                      key={order.id}
+                      onClick={() => setSelectedOrderId(order.id)}
+                      className="group cursor-pointer transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                    >
+                      <td className="px-4 py-2.5 font-semibold text-slate-900 transition-colors group-hover:text-champagne-gold dark:text-slate-100">
+                        {order.number}
+                      </td>
+                      <td className="px-4 py-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[9px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {initials}
+                          </span>
+                          <span className="truncate max-w-[120px] font-medium text-slate-800 dark:text-slate-200" title={order.customer.name}>
+                            {order.customer.name}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-2.5 text-slate-600 dark:text-slate-400">
+                        {order.items.length === 0 ? (
+                          <span>&mdash;</span>
+                        ) : (
+                          <span className="truncate max-w-[150px] inline-block">
+                            {order.items[0]?.productName}
+                            {order.items.length > 1 ? ` +${order.items.length - 1}` : ''}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-2.5 whitespace-nowrap text-slate-500 dark:text-slate-400">
+                        {formatDate(order.createdAt)}
+                      </td>
+                      <td className="px-4 py-2.5">
+                        <div className="flex flex-col">
+                          <Badge
+                            variant={paymentStatusMap[order.payment.status] ?? 'warning'}
+                            className="px-2 py-0.5 text-[9px] tracking-wider w-fit"
+                          >
+                            {paymentStatusLabels[order.payment.status] ?? 'Pending'}
+                          </Badge>
+                          {order.payment.methodLabel ? (
+                            <span className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                              {order.payment.methodLabel}
+                            </span>
                           ) : null}
-                        </ul>
-                      )}
-                    </td>
-                    <td className="px-6 py-3">{formatDate(order.createdAt)}</td>
-                    <td className="px-6 py-3">
-                      <Badge variant={paymentStatusMap[order.payment.status] ?? 'warning'}>
-                        {paymentStatusLabels[order.payment.status] ?? 'Pending'}
-                      </Badge>
-                      {order.payment.methodLabel ? (
-                        <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">
-                          {order.payment.methodLabel}
+                        </div>
+                      </td>
+                      <td className="px-4 py-2.5">
+                        <Badge
+                          variant={orderStatusMap[order.status] || 'info'}
+                          className="px-2 py-0.5 text-[9px] tracking-wider"
+                        >
+                          {order.status}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-2.5 text-right font-bold text-slate-900 dark:text-slate-100">
+                        {formatCurrency(order.total)}
+                      </td>
+                      <td className="px-4 py-2.5 text-right">
+                        <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 group-hover:text-champagne-gold transition-colors">
+                          <span>Details</span>
+                          <ChevronRight size={13} />
                         </span>
-                      ) : null}
-                    </td>
-                    <td className="px-6 py-3">
-                      <Badge variant={orderStatusMap[order.status] || 'info'}>{order.status}</Badge>
-                    </td>
-                    <td className="px-6 py-3 text-right font-semibold">{formatCurrency(order.total)}</td>
-                    <td className="px-6 py-3 text-right">
-                      <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition group-hover:text-slate-950 dark:text-slate-300 dark:hover:text-white">
-                        Details
-                        <ChevronRight size={16} />
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      </td>
+                    </tr>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
         </div>
-      </section>
+      </div>
 
       <OrderDetailsModal
         busy={isSaving}
@@ -286,6 +394,6 @@ export function AdminOrdersPage() {
         }
         order={activeOrder}
       />
-    </main>
+    </div>
   )
 }

@@ -156,7 +156,7 @@ export function AddCouponModal({ open, onClose, onSubmit, existingCoupons }: Add
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-coupon-title"
-        className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-[32px] border border-slate-300 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
+        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-slate-300 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
       >
         <div className="flex items-start justify-between border-b border-slate-300 px-6 py-5 dark:border-slate-800 sm:px-8">
           <div>

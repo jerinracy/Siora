@@ -82,13 +82,45 @@ export function ProductDetailsPage() {
     )
   }
 
-  const displayImage = activeImage ?? product.imageUrl
+  const availableVariants = (product.variants ?? []).filter((v) => v.isActive)
+  const sizesList =
+    availableVariants.length > 0
+      ? availableVariants.map((v) => v.name)
+      : product.sizes.length > 0
+      ? product.sizes
+      : ['100ml']
+
+  const selectedSize = size ?? sizesList[0] ?? '100ml'
+
+  const selectedVariant =
+    product.variants?.find((v) => v.name.toLowerCase() === selectedSize.toLowerCase()) ?? null
+
+  const effectiveStock = selectedVariant ? selectedVariant.stock : product.stock
+  const effectivePrice =
+    selectedVariant?.price !== undefined && selectedVariant?.price !== null
+      ? selectedVariant.price
+      : product.price
+  const effectiveCompareAtPrice =
+    selectedVariant?.compareAtPrice !== undefined && selectedVariant?.compareAtPrice !== null
+      ? selectedVariant.compareAtPrice
+      : product.compareAtPrice
+
+  const displayImage = activeImage ?? selectedVariant?.imageUrl ?? product.imageUrl
   const galleryImages = product.gallery.length > 0 ? product.gallery : [product.imageUrl]
-  const selectedSize = size ?? product.sizes[product.sizes.length - 1] ?? '100ml'
   const favorite = isFavorite(product.id)
-  const isPurchasable = product.isActive !== false && product.stock > 0
-  const maxQuantity = Math.max(1, product.stock)
+  const isPurchasable =
+    product.isActive !== false &&
+    (selectedVariant ? selectedVariant.isActive && effectiveStock > 0 : effectiveStock > 0)
+  const maxQuantity = Math.max(1, effectiveStock)
   const isCartBusy = cartAction !== 'idle'
+
+  // Description fallback logic:
+  // If variant has its own description, show variant description.
+  // Otherwise show product base description.
+  const effectiveDescription =
+    selectedVariant?.description && hasRichTextContent(selectedVariant.description)
+      ? selectedVariant.description
+      : product.description
 
   const openLightbox = () => {
     const currentIndex = galleryImages.indexOf(displayImage)
@@ -97,7 +129,13 @@ export function ProductDetailsPage() {
 
   /** Shared pre-flight checks for both bag actions; returns an error or null. */
   const validateSelection = (): string | null =>
-    validatePurchaseSelection({ isActive: product.isActive, stock: product.stock }, quantity)
+    validatePurchaseSelection(
+      {
+        isActive: product.isActive && (selectedVariant ? selectedVariant.isActive : true),
+        stock: effectiveStock,
+      },
+      quantity
+    )
 
   const handleAddToBag = async () => {
     if (cartActionInFlight.current) return
@@ -113,7 +151,7 @@ export function ProductDetailsPage() {
     setCartAction('adding')
     setCartError(null)
     try {
-      await addToCart(product, selectedSize, quantity)
+      await addToCart(product, selectedSize, quantity, selectedVariant?.id)
       notify(`${product.name} added to your bag.`)
     } catch (error) {
       const message = extractCartError(error, 'Could not add this fragrance to your bag.')
@@ -146,7 +184,7 @@ export function ProductDetailsPage() {
     setCartError(null)
     try {
       await addToCartThenNavigate({
-        add: () => addToCart(product, selectedSize, quantity),
+        add: () => addToCart(product, selectedSize, quantity, selectedVariant?.id),
         contains: (cart) => cart.items.some((item) => String(item.product.id) === String(product.id)),
         navigate: () => navigate(CHECKOUT_PATH),
         onError: (message) => {
@@ -262,9 +300,9 @@ export function ProductDetailsPage() {
           </div>
           <div className="mb-stack-lg flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-2xl font-semibold tracking-[-0.04em] text-stone-900 sm:text-[2rem]">{formatCurrency(product.price)}</span>
-              {product.compareAtPrice ? <span className="text-base text-stone-400 line-through">{formatCurrency(product.compareAtPrice)}</span> : null}
-              {product.compareAtPrice ? <span className="rounded-full bg-secondary-container px-2 py-1 text-[10px] font-medium text-on-secondary-fixed-variant">Sale</span> : null}
+              <span className="text-2xl font-semibold tracking-[-0.04em] text-stone-900 sm:text-[2rem]">{formatCurrency(effectivePrice)}</span>
+              {effectiveCompareAtPrice ? <span className="text-base text-stone-400 line-through">{formatCurrency(effectiveCompareAtPrice)}</span> : null}
+              {effectiveCompareAtPrice && effectiveCompareAtPrice > effectivePrice ? <span className="rounded-full bg-secondary-container px-2 py-1 text-[10px] font-medium text-on-secondary-fixed-variant">Sale</span> : null}
             </div>
             <button
               className={`rounded-full border p-2 transition ${favorite ? 'border-champagne-gold bg-champagne-gold/10 text-champagne-gold' : 'border-outline-variant bg-white text-on-surface-variant hover:border-champagne-gold hover:text-champagne-gold'}`}
@@ -275,25 +313,44 @@ export function ProductDetailsPage() {
               <MaterialIcon name="favorite" fill={favorite} className="text-[22px]" />
             </button>
           </div>
-          {hasRichTextContent(product.description) ? (
+          {hasRichTextContent(effectiveDescription) ? (
             <div
               className="siora-rich-text mb-stack-lg"
               // Description HTML is sanitised server-side before it is stored.
-              dangerouslySetInnerHTML={{ __html: product.description }}
+              dangerouslySetInnerHTML={{ __html: effectiveDescription }}
             />
           ) : null}
           <div className="mb-stack-lg">
-            <label className="mb-4 block font-label-lg text-label-lg uppercase tracking-wider">Select Size</label>
+            <div className="mb-3 flex items-center justify-between">
+              <label className="block font-label-lg text-label-lg uppercase tracking-wider">Select Size</label>
+              <span className={`text-xs font-medium ${effectiveStock > 0 ? 'text-emerald-700' : 'text-error'}`}>
+                {effectiveStock > 0 ? `${effectiveStock} units available` : 'Out of stock'}
+              </span>
+            </div>
             <div className="flex flex-wrap gap-3">
-              {product.sizes.map((item) => (
-                <button
-                  className={`px-6 py-2 font-label-lg text-label-lg transition-colors ${selectedSize === item ? 'border-2 border-champagne-gold bg-champagne-gold/5' : 'border border-outline-variant hover:border-champagne-gold'}`}
-                  key={item}
-                  onClick={() => setSize(item)}
-                >
-                  {item}
-                </button>
-              ))}
+              {sizesList.map((item) => {
+                const matchedVariant = product.variants?.find(
+                  (v) => v.name.toLowerCase() === item.toLowerCase()
+                )
+                const isOutOfStock = matchedVariant ? matchedVariant.stock <= 0 : false
+
+                return (
+                  <button
+                    className={`px-5 py-2.5 font-label-lg text-label-lg transition-all rounded-sm flex items-center gap-2 ${
+                      selectedSize.toLowerCase() === item.toLowerCase()
+                        ? 'border-2 border-champagne-gold bg-champagne-gold/5 font-semibold text-onyx-black shadow-2xs'
+                        : 'border border-outline-variant hover:border-champagne-gold text-on-surface-variant'
+                    } ${isOutOfStock ? 'opacity-50 line-through' : ''}`}
+                    key={item}
+                    onClick={() => {
+                      setSize(item)
+                      setActiveImage(null)
+                    }}
+                  >
+                    <span>{item}</span>
+                  </button>
+                )
+              })}
             </div>
           </div>
           <div className="mb-stack-lg flex flex-col space-y-4">
@@ -335,7 +392,7 @@ export function ProductDetailsPage() {
             </Button>
             {!isPurchasable ? (
               <p className="text-sm text-error">
-                {product.stock <= 0 ? 'This fragrance is currently out of stock.' : 'This fragrance is unavailable.'}
+                {effectiveStock <= 0 ? `This variant (${selectedSize}) is currently out of stock.` : 'This fragrance is unavailable.'}
               </p>
             ) : null}
             {cartError ? (

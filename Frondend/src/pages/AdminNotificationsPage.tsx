@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AlertTriangle, Bell, CheckCheck, PackageX, ShoppingCart } from 'lucide-react'
+import {
+  AlertTriangle,
+  Bell,
+  CheckCheck,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  PackageX,
+  ShoppingCart,
+} from 'lucide-react'
 
 import { NotificationService } from '../api/services/NotificationService'
 import { notificationTarget } from '../components/admin/NotificationBell'
@@ -9,6 +18,8 @@ import { useApiQuery } from '../hooks/useApiQuery'
 import { useNotifications } from '../context/NotificationContext'
 import { useToast } from '../context/ToastContext'
 import { formatDate, formatRelativeTime } from '../utils/format'
+import { AdminPageHeader } from '../components/admin/AdminPageHeader'
+import { AdminStatCard } from '../components/admin/AdminStatCard'
 import type { Notification, NotificationType } from '../types/models'
 
 const PAGE_SIZE = 20
@@ -32,16 +43,10 @@ const ICONS = {
   out_of_stock: PackageX,
 } as const
 
-const SEVERITY_LABELS: Record<string, string> = {
-  info: 'Info',
-  warning: 'Warning',
-  critical: 'Critical',
-}
-
 const SEVERITY_BADGES: Record<string, string> = {
-  info: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
-  warning: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-  critical: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
+  info: 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300',
+  warning: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300',
+  critical: 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300',
 }
 
 export function AdminNotificationsPage() {
@@ -63,15 +68,11 @@ export function AdminNotificationsPage() {
       }),
   })
 
-  // The query object is a fresh reference on every render, so it is kept in a
-  // ref instead of an effect dependency - otherwise this resync would loop.
   const refetchRef = useRef(query.refetch)
   useEffect(() => {
     refetchRef.current = query.refetch
   })
 
-  // A new notification can arrive over the WebSocket while this page is open;
-  // pull the persisted history forward so it matches the bell.
   useEffect(() => {
     if (unreadCount === 0) return
     const timer = setTimeout(() => {
@@ -108,96 +109,125 @@ export function AdminNotificationsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-container-max space-y-6">
-      <section className="rounded-[32px] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">
-              Notifications
-            </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
-              Notification center
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Every order and inventory alert recorded for this store, newest first. Reading an alert
-              here only clears it for you.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => void handleMarkAll()}
-            disabled={unreadCount === 0}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-3xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700"
-          >
-            <CheckCheck size={16} />
-            Mark all read
-          </button>
-        </div>
-      </section>
+    <div className="mx-auto flex max-w-container-max flex-col gap-4 pb-8">
+      {/* ── Page Header (Clean, no hint text) ─────────────────────────────── */}
+      <AdminPageHeader eyebrow="Activity & Alerts" title="Notifications">
+        <button
+          type="button"
+          onClick={() => void handleMarkAll()}
+          disabled={unreadCount === 0}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-champagne-gold hover:text-champagne-gold disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-champagne-gold"
+        >
+          <CheckCheck size={14} />
+          <span>Mark all read</span>
+        </button>
+      </AdminPageHeader>
 
-      <section className="rounded-[32px] border border-slate-300 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <div className="flex flex-wrap gap-2">
-            {TYPE_FILTERS.map((filter) => (
-              <button
-                key={filter.label}
-                type="button"
-                onClick={() => {
-                  setType(filter.value)
-                  setPage(0)
-                }}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
-                  type === filter.value
-                    ? 'border-slate-950 bg-slate-950 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
-                    : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
+      {/* ── Prominent KPI Cards ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <AdminStatCard
+          label="Total Notifications"
+          value={total}
+          variant="purple"
+          icon={<Bell />}
+        />
+        <AdminStatCard
+          label="Unread Alerts"
+          value={unreadCount}
+          variant="peach"
+          icon={<AlertTriangle />}
+        />
+        <AdminStatCard
+          label="Filtered Count"
+          value={items.length}
+          variant="blue"
+          icon={<CheckCircle2 />}
+        />
+      </div>
+
+      {/* ── Filter Controls ───────────────────────────────────────────────── */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Type filters */}
+          <div className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5 dark:border-slate-800 dark:bg-slate-800/60">
+            {TYPE_FILTERS.map((filter) => {
+              const isActive = type === filter.value
+              return (
+                <button
+                  key={filter.label}
+                  type="button"
+                  onClick={() => {
+                    setType(filter.value)
+                    setPage(0)
+                  }}
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 ${
+                    isActive
+                      ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-900 dark:text-slate-100'
+                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              )
+            })}
           </div>
-          <div className="flex flex-wrap gap-2">
-            {READ_FILTERS.map((filter) => (
-              <button
-                key={filter.label}
-                type="button"
-                onClick={() => {
-                  setIsRead(filter.value)
-                  setPage(0)
-                }}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
-                  isRead === filter.value
-                    ? 'border-slate-950 bg-slate-950 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
-                    : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
+
+          {/* Read status filters */}
+          <div className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5 dark:border-slate-800 dark:bg-slate-800/60">
+            {READ_FILTERS.map((filter) => {
+              const isActive = isRead === filter.value
+              return (
+                <button
+                  key={filter.label}
+                  type="button"
+                  onClick={() => {
+                    setIsRead(filter.value)
+                    setPage(0)
+                  }}
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-150 ${
+                    isActive
+                      ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-900 dark:text-slate-100'
+                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              )
+            })}
           </div>
-          <span className="ml-auto text-sm text-slate-600 dark:text-slate-400">
-            {total} notification{total === 1 ? '' : 's'} · {unreadCount} unread
-          </span>
         </div>
 
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          Page {page + 1} of {totalPages}
+        </span>
+      </div>
+
+      {/* ── Notifications Feed ────────────────────────────────────────────── */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
         {query.isLoading ? (
-          <StateView title="Loading notifications" description="Fetching the latest alerts." />
+          <div className="py-12">
+            <StateView title="Loading notifications" description="Fetching latest alerts." />
+          </div>
         ) : query.isError ? (
-          <StateView
-            title="Could not load notifications"
-            description="The notification service did not respond."
-            actionLabel="Retry"
-            onAction={() => void query.refetch()}
-            icon="error"
-          />
+          <div className="py-12">
+            <StateView
+              title="Could not load notifications"
+              description="The notification service did not respond."
+              actionLabel="Retry"
+              onAction={() => void query.refetch()}
+              icon="error"
+            />
+          </div>
         ) : items.length === 0 ? (
-          <StateView
-            title="Nothing to show"
-            description="No notification matches these filters yet."
-            icon="notifications_none"
-          />
+          <div className="py-12">
+            <StateView
+              title="Nothing to show"
+              description="No notifications match the active filter criteria."
+              icon="notifications_none"
+            />
+          </div>
         ) : (
-          <ul className="divide-y divide-slate-300 dark:divide-slate-800">
+          <ul className="divide-y divide-slate-100 dark:divide-slate-800/60">
             {items.map((notification) => {
               const Icon = ICONS[notification.type] ?? Bell
               return (
@@ -205,39 +235,33 @@ export function AdminNotificationsPage() {
                   <button
                     type="button"
                     onClick={() => handleSelect(notification)}
-                    className={`flex w-full items-start gap-4 px-2 py-4 text-left transition hover:bg-slate-50 dark:hover:bg-slate-900 ${
-                      notification.isRead ? '' : 'bg-slate-50/60 dark:bg-slate-950/60'
+                    className={`flex w-full items-start gap-3 p-3.5 text-left transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40 ${
+                      notification.isRead ? '' : 'bg-slate-50/50 dark:bg-slate-800/20'
                     }`}
                   >
                     <span
-                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${
+                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                         SEVERITY_BADGES[notification.severity] ?? SEVERITY_BADGES.info
                       }`}
                     >
-                      <Icon size={18} />
+                      <Icon size={16} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                           {notification.title}
                         </span>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-                          {SEVERITY_LABELS[notification.severity] ?? notification.severity}
-                        </span>
                         {!notification.isRead && (
-                          <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-700 dark:bg-red-500/15 dark:text-red-300">
+                          <span className="inline-flex items-center rounded-full bg-red-100 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wider text-red-700 dark:bg-red-500/20 dark:text-red-300">
                             New
                           </span>
                         )}
                       </span>
-                      <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">
+                      <span className="mt-0.5 block text-xs text-slate-600 dark:text-slate-400">
                         {notification.message}
                       </span>
-                      <span className="mt-2 block text-xs text-slate-500 dark:text-slate-500">
+                      <span className="mt-1.5 block text-[10px] text-slate-400 dark:text-slate-500">
                         {formatRelativeTime(notification.createdAt)} · {formatDate(notification.createdAt)}
-                        {notification.isRead && notification.readAt
-                          ? ` · read ${formatRelativeTime(notification.readAt)}`
-                          : ''}
                       </span>
                     </span>
                   </button>
@@ -247,28 +271,33 @@ export function AdminNotificationsPage() {
           </ul>
         )}
 
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            disabled={page === 0}
-            onClick={() => setPage((current) => Math.max(0, current - 1))}
-            className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-          >
-            Previous
-          </button>
-          <span className="text-sm text-slate-600 dark:text-slate-400">
-            Page {page + 1} of {totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={page + 1 >= totalPages}
-            onClick={() => setPage((current) => current + 1)}
-            className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-          >
-            Next
-          </button>
-        </div>
-      </section>
-    </main>
+        {/* Pagination bar */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between border-t border-slate-100 p-3 dark:border-slate-800/60">
+            <button
+              type="button"
+              disabled={page === 0}
+              onClick={() => setPage((current) => Math.max(0, current - 1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+            >
+              <ChevronLeft size={13} />
+              <span>Previous</span>
+            </button>
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Page {page + 1} of {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={page + 1 >= totalPages}
+              onClick={() => setPage((current) => current + 1)}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+            >
+              <span>Next</span>
+              <ChevronRight size={13} />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }

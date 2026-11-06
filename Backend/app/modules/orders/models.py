@@ -17,7 +17,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:  # pragma: no cover - import cycle guard
-    from app.modules.products.models import Product
+    from app.modules.products.models import Product, ProductVariant
 
 from app.core.database import Base
 
@@ -104,6 +104,10 @@ class OrderItem(Base):
     product_id: Mapped[int | None] = mapped_column(
         ForeignKey("products.id", ondelete="SET NULL"), nullable=True
     )
+    variant_id: Mapped[int | None] = mapped_column(
+        ForeignKey("product_variants.id", ondelete="SET NULL"), nullable=True
+    )
+    size: Mapped[str | None] = mapped_column(String(50), nullable=True)
     product_name: Mapped[str] = mapped_column(String(255), nullable=False)
     unit_price: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -112,5 +116,6 @@ class OrderItem(Base):
     order: Mapped[Order] = relationship(back_populates="items")
     # Loaded so the admin invoice can show a thumbnail; never written directly.
     product: Mapped["Product | None"] = relationship(lazy="selectin")
+    variant: Mapped["ProductVariant | None"] = relationship(lazy="selectin")
     # `image_url` is attached at read time by the orders service (same pattern as
     # Review.reviewer_name) rather than stored on the line.

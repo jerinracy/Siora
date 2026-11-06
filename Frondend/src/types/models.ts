@@ -39,6 +39,21 @@ export interface Collection {
   updatedAt?: string
 }
 
+export interface ProductVariant {
+  id: ID
+  productId: ID
+  name: string
+  sku?: string
+  stock: number
+  price?: number
+  compareAtPrice?: number
+  imageUrl?: string
+  description?: string
+  isActive: boolean
+  createdAt?: string
+  updatedAt?: string
+}
+
 export interface Product {
   id: ID
   slug: string
@@ -67,6 +82,7 @@ export interface Product {
     base: string[]
   }
   sizes: string[]
+  variants?: ProductVariant[]
 }
 
 export interface Customer {
@@ -176,6 +192,9 @@ export interface CartItem {
   product: Product
   size: string
   quantity: number
+  variantId?: ID
+  unitPrice?: number
+  variant?: ProductVariant
 }
 
 export interface Cart {

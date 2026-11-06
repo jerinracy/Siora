@@ -19,6 +19,8 @@ class ProductBrief(BaseModel):
 
 class CartItemCreate(BaseModel):
     product_id: int
+    variant_id: int | None = None
+    size: str | None = None
     quantity: int = Field(default=1, ge=1)
 
 
@@ -29,6 +31,9 @@ class CartItemQuantityUpdate(BaseModel):
 class CartItemOut(BaseModel):
     id: int
     product_id: int
+    variant_id: int | None = None
+    size: str | None = None
+    unit_price: Decimal
     quantity: int
     subtotal: Decimal
     product: ProductBrief

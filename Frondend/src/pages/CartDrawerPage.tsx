@@ -27,12 +27,12 @@ export function CartDrawerPage() {
                 alt={item.product.name}
                 className="h-28 w-20"
                 imgClassName="h-full w-full object-cover"
-                src={item.product.imageUrl}
+                src={item.variant?.imageUrl || item.product.imageUrl}
               />
               <div className="flex-1">
                 <h2 className="font-label-lg">{item.product.name}</h2>
                 <p className="text-sm text-on-surface-variant">{item.size}</p>
-                <p className="mt-2">{formatCurrency(item.product.price)}</p>
+                <p className="mt-2 font-medium">{formatCurrency(item.unitPrice ?? item.product.price)}</p>
               </div>
               <span className="text-on-surface-variant">x{item.quantity}</span>
             </article>

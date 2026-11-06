@@ -19,6 +19,9 @@ from app.modules.products.schemas import (
     ProductFilterOptionsOut,
     ProductOut,
     ProductUpdate,
+    ProductVariantCreate,
+    ProductVariantOut,
+    ProductVariantUpdate,
     ReviewCreate,
     ReviewOut,
 )
@@ -29,25 +32,30 @@ from app.modules.products.service import (
     create_collection,
     create_product,
     create_review,
+    create_variant,
     delete_brand,
     delete_category,
     delete_collection,
     delete_product,
+    delete_variant,
     get_brand,
     get_category,
     get_collection,
     get_product,
     get_product_filter_options,
+    get_variant,
     list_brands,
     list_categories,
     list_collections,
     list_products,
     list_reviews,
+    list_variants,
     resolve_products,
     update_brand,
     update_category,
     update_collection,
     update_product,
+    update_variant,
 )
 from app.modules.users.models import User
 
@@ -447,3 +455,92 @@ def post_product_review(
     if not product:
         raise _not_found()
     return create_review(db, product, current_user, data)
+
+
+# ---------- Variants ----------
+
+
+@router.get("/variants", response_model=list[ProductVariantOut])
+def get_all_variants(
+    product_id: int | None = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    return list_variants(db, product_id=product_id)
+
+
+@router.get("/products/{product_id}/variants", response_model=list[ProductVariantOut])
+def get_product_variants(
+    product_id: int,
+    db: Session = Depends(get_db),
+):
+    product = get_product(db, product_id, include_inactive=True)
+    if not product:
+        raise _not_found()
+    return list_variants(db, product_id=product_id)
+
+
+@router.post(
+    "/products/{product_id}/variants",
+    response_model=ProductVariantOut,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_product_variant(
+    product_id: int,
+    data: ProductVariantCreate,
+    db: Session = Depends(get_db),
+    _: User = AdminDep,
+):
+    product = get_product(db, product_id, include_inactive=True)
+    if not product:
+        raise _not_found()
+    try:
+        return create_variant(db, product_id, data)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)
+        )
+
+
+@router.get("/products/variants/{variant_id}", response_model=ProductVariantOut)
+def get_single_variant(
+    variant_id: int,
+    db: Session = Depends(get_db),
+):
+    variant = get_variant(db, variant_id)
+    if not variant:
+        raise _not_found("Variant not found")
+    return variant
+
+
+@router.put("/products/variants/{variant_id}", response_model=ProductVariantOut)
+def update_product_variant(
+    variant_id: int,
+    data: ProductVariantUpdate,
+    db: Session = Depends(get_db),
+    _: User = AdminDep,
+):
+    variant = get_variant(db, variant_id)
+    if not variant:
+        raise _not_found("Variant not found")
+    try:
+        return update_variant(db, variant, data)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)
+        )
+
+
+@router.delete(
+    "/products/variants/{variant_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_product_variant(
+    variant_id: int,
+    db: Session = Depends(get_db),
+    _: User = AdminDep,
+):
+    variant = get_variant(db, variant_id)
+    if not variant:
+        raise _not_found("Variant not found")
+    delete_variant(db, variant)
+    return None

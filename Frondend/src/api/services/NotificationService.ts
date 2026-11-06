@@ -55,8 +55,9 @@ function mapList(payload: {
  * hardcoded host.
  */
 export function getNotificationsWsUrl(ticket: string): string {
-  const base = getApiBaseUrl().replace(/\/api$/, '')
-  const url = `${base}${endpoints.notificationsWsTicket.replace('/ws-ticket', '/ws')}`
+  const base = getApiBaseUrl().replace(/\/+$/, '')
+  const wsPath = endpoints.notificationsWsTicket.replace('/ws-ticket', '/ws')
+  const url = `${base}${wsPath.startsWith('/') ? wsPath : `/${wsPath}`}`
 
   // A relative base (e.g. "/api", used by the Docker/nginx deployment so the
   // bundle stays host-agnostic) carries no scheme or host. Derive both from

@@ -12,6 +12,7 @@ import {
   Bell,
   Percent,
   ShoppingCart,
+  Sliders,
   Tag,
   Truck,
   Users,
@@ -30,6 +31,7 @@ interface AdminSidebarProps {
 const navItems = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: Home },
   { to: '/admin/products', label: 'Products', icon: Package },
+  { to: '/admin/variants', label: 'Variants', icon: Sliders },
   { to: '/admin/categories', label: 'Categories', icon: FolderTree },
   { to: '/admin/brands', label: 'Brands', icon: Tag },
   { to: '/admin/collections', label: 'Collections', icon: Layers },
