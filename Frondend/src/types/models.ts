@@ -170,6 +170,18 @@ export interface Payment {
   transactionId?: string
 }
 
+export type OrderStatus =
+  | 'Pending'
+  | 'Confirmed'
+  | 'Processing'
+  | 'Packaging'
+  | 'Shipped'
+  | 'In Transit'
+  | 'Out for Delivery'
+  | 'Delivered'
+  | 'Canceled'
+  | 'Refunded'
+
 export interface Order {
   id: ID
   number: string
@@ -179,7 +191,7 @@ export interface Order {
   discount: number
   deliveryCharge: number
   total: number
-  status: 'Pending' | 'Confirmed' | 'Processing' | 'Shipped' | 'Delivered' | 'Canceled' | 'Refunded'
+  status: OrderStatus
   payment: Payment
   shippingAddress: Address
   note?: string

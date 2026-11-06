@@ -26,12 +26,16 @@ import { AdminStatCard } from '../components/admin/AdminStatCard'
 import type { Order } from '../types/models'
 
 const orderStatusMap: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
-  Delivered: 'success',
-  Processing: 'warning',
-  Shipped: 'info',
   Pending: 'warning',
   Confirmed: 'info',
+  Processing: 'warning',
+  Packaging: 'info',
+  Shipped: 'info',
+  'In Transit': 'info',
+  'Out for Delivery': 'warning',
+  Delivered: 'success',
   Canceled: 'danger',
+  Refunded: 'danger',
 }
 
 const paymentStatusMap: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -48,7 +52,17 @@ const paymentStatusLabels: Record<string, string> = {
   failed: 'Failed',
 }
 
-const STATUS_FILTERS = ['All', 'Pending', 'Confirmed', 'Shipped', 'Delivered', 'Canceled']
+const STATUS_FILTERS = [
+  'All',
+  'Pending',
+  'Processing',
+  'Packaging',
+  'Shipped',
+  'In Transit',
+  'Out for Delivery',
+  'Delivered',
+  'Canceled',
+]
 
 function errorDetail(error: unknown, fallback: string) {
   const detail = (error as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail

@@ -65,6 +65,9 @@ function mapPaymentStatus(status: unknown): Payment['status'] {
  */
 const BACKEND_ORDER_STATUSES: Record<string, string> = {
   canceled: 'cancelled',
+  'order placed': 'pending',
+  'in transit': 'in_transit',
+  'out for delivery': 'out_for_delivery',
 }
 
 export function toBackendStatus(status: string): string {

@@ -177,15 +177,10 @@ def test_cancel_restores_inventory(client):
     _, customer = make_customer(client)
 
     product = make_product(client, admin)  # stock 5
-    client.post(
-        "/api/cart",
-        headers=auth_header(customer["access_token"]),
-        json={"product_id": product["id"], "quantity": 2},
-    )
-    order = checkout(client, customer).json()
+    order = place_order(client, customer, admin, product)
 
     token = admin["access_token"]
-    assert product_stock(client, admin, product["id"]) == 3
+    assert product_stock(client, admin, product["id"]) == 4
 
     cancelled = set_status(client, token, order["id"], "cancelled")
     assert cancelled.status_code == 200

@@ -6,6 +6,7 @@ import { MaterialIcon } from '../ui/MaterialIcon'
 import { SmartImage } from '../ui/SmartImage'
 import { resolveMediaUrl } from '../../api/utils/mediaUrl'
 import { useToast } from '../../context/ToastContext'
+import { OrderTimeline } from '../common/OrderTimeline'
 import { deliveryAreaLabel } from '../../utils/deliveryQuote'
 import { formatCurrency, formatDate } from '../../utils/format'
 import type { Order } from '../../types/models'
@@ -19,7 +20,17 @@ import type { Order } from '../../types/models'
  * record (method + transaction id) for payments taken outside the app.
  */
 
-const STATUS_OPTIONS: Order['status'][] = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Canceled']
+const STATUS_OPTIONS: Order['status'][] = [
+  'Pending',
+  'Confirmed',
+  'Processing',
+  'Packaging',
+  'Shipped',
+  'In Transit',
+  'Out for Delivery',
+  'Delivered',
+  'Canceled',
+]
 const PAYMENT_OPTIONS: Array<{ value: Order['payment']['status']; label: string }> = [
   { value: 'pending', label: 'Pending' },
   { value: 'paid', label: 'Paid' },
@@ -29,12 +40,16 @@ const PAYMENT_OPTIONS: Array<{ value: Order['payment']['status']; label: string 
 const PAYMENT_METHODS = ['bKash', 'Nagad', 'Rocket', 'Card', 'Cash on delivery', 'Bank transfer']
 
 const STATUS_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
-  Delivered: 'success',
-  Shipped: 'info',
   Pending: 'warning',
   Confirmed: 'info',
-  Canceled: 'danger',
   Processing: 'warning',
+  Packaging: 'info',
+  Shipped: 'info',
+  'In Transit': 'info',
+  'Out for Delivery': 'warning',
+  Delivered: 'success',
+  Canceled: 'danger',
+  Refunded: 'danger',
 }
 
 const PAYMENT_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -200,6 +215,9 @@ export function OrderDetailsModal({
         <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_23rem] xl:items-start">
             <div className="space-y-5">
+              {/* Order Processing Timeline */}
+              <OrderTimeline status={order.status} createdAt={order.createdAt} />
+
               {/* What was ordered — answered at a glance */}
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <SummaryTile

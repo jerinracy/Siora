@@ -7,6 +7,7 @@ import { Button } from '../components/ui/Button'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { SmartImage } from '../components/ui/SmartImage'
+import { OrderTimeline } from '../components/common/OrderTimeline'
 import { OrderService } from '../api/services/OrderService'
 import { useToast } from '../context/ToastContext'
 import { HISTORY_MENU_ID, type SettingsTab } from '../hooks/useAccountSettings'
@@ -259,6 +260,9 @@ export function OrderDetailsPage() {
               We could not cancel this order. Please try again.
             </p>
           ) : null}
+
+          {/* Order Processing Timeline */}
+          <OrderTimeline status={order.status} createdAt={order.createdAt} className="mt-6" />
 
           <div className="mt-6 space-y-6">
             {/* B. Ordered products */}

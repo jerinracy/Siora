@@ -30,17 +30,25 @@ from app.modules.users.models import User
 ALLOWED_ORDER_STATUSES = {
     "pending",
     "confirmed",
+    "processing",
+    "packaging",
     "shipped",
+    "in_transit",
+    "out_for_delivery",
     "delivered",
     "cancelled",
     "refunded",
 }
 
-# Statuses the API stores in the British spelling; clients that send the
-# American variant (or a bare "cancel") are mapped onto them.
+# Statuses the API stores in canonical format; clients that send common variants
+# are mapped onto them.
 _ORDER_STATUS_ALIASES = {
     "canceled": "cancelled",
     "cancel": "cancelled",
+    "order placed": "pending",
+    "order_placed": "pending",
+    "in transit": "in_transit",
+    "out for delivery": "out_for_delivery",
 }
 
 # Cancelling an order releases the reserved stock, so leaving this status puts
