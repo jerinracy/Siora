@@ -147,9 +147,6 @@ export function AddressBookSection() {
           <h2 className="font-headline-md text-xl font-semibold tracking-tight text-onyx-black md:text-2xl">
             Address Book
           </h2>
-          <p className="mt-1 text-sm text-on-surface-variant">
-            Save delivery addresses and pick your default for faster checkout.
-          </p>
         </div>
         {mode.kind === 'closed' ? (
           <Button

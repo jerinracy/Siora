@@ -222,6 +222,16 @@ def test_checkout_shipping_free_above_threshold(client):
     _, admin = make_admin(client)
     _, customer = make_customer(client)
 
+    client.put(
+        "/api/admin/delivery-charges",
+        headers=auth_header(admin["access_token"]),
+        json={
+            "inside_dhaka_charge": "60.00",
+            "outside_dhaka_charge": "120.00",
+            "free_shipping_min_subtotal": "1000.00",
+        },
+    )
+
     product = make_product(client, admin, price="1200.00", stock=5)
     add_to_cart(client, customer, product["id"], 1)
 

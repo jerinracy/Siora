@@ -33,7 +33,6 @@ export function AccountSettingsPage() {
               <div className="mb-6 flex flex-col gap-4 border-b border-outline-variant/30 pb-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="font-headline-md text-xl font-semibold tracking-tight text-onyx-black md:text-2xl">Profile Details</h2>
-                  <p className="mt-1 text-sm text-on-surface-variant">Update your personal profile information for account identification.</p>
                 </div>
                 <Button
                   type="submit"
@@ -89,7 +88,6 @@ export function AccountSettingsPage() {
               <div className="mb-6 flex flex-col gap-4 border-b border-outline-variant/30 pb-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="font-headline-md text-xl font-semibold tracking-tight text-onyx-black md:text-2xl">Security</h2>
-                  <p className="mt-1 text-sm text-on-surface-variant">Keep your account secure with a strong password and routine updates.</p>
                 </div>
                 <Button
                   type="submit"

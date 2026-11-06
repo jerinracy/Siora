@@ -54,6 +54,9 @@ const CartDrawerPage = lazy(() =>
 const CheckoutPage = lazy(() =>
   import('../pages/CheckoutPage').then((module) => ({ default: module.CheckoutPage })),
 )
+const OrderConfirmationPage = lazy(() =>
+  import('../pages/OrderConfirmationPage').then((module) => ({ default: module.OrderConfirmationPage })),
+)
 const AccountSettingsPage = lazy(() =>
   import('../pages/AccountSettingsPage').then((module) => ({ default: module.AccountSettingsPage })),
 )
@@ -200,6 +203,14 @@ export function AppRoutes() {
           element={(
             <RequireAuth notice={CHECKOUT_AUTH_MESSAGE}>
               <CheckoutPage />
+            </RequireAuth>
+          )}
+        />
+        <Route
+          path="order-confirmation/:orderId"
+          element={(
+            <RequireAuth notice={ORDER_HISTORY_AUTH_MESSAGE}>
+              <OrderConfirmationPage />
             </RequireAuth>
           )}
         />

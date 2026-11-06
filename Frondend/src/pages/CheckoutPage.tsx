@@ -229,13 +229,13 @@ export function CheckoutPage() {
     try {
       // Only the delivery *selection* is sent: the recipient details, the zone
       // and the totals are all recomputed server-side from trusted data.
-      await CartService.checkout({
+      const order = await CartService.checkout({
         addressId: selectedAddress.id,
         note: note.trim() || null,
       })
       clearCheckoutDraft()
       await refreshCart()
-      navigate('/')
+      navigate(`/order-confirmation/${order.id}`, { state: { order } })
     } catch (error) {
       if (isAxiosError(error) && error.response?.status === 401) {
         navigate('/login', { state: { from: '/checkout', notice: LOGIN_REQUIRED_MESSAGE } })

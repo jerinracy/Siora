@@ -21,8 +21,8 @@ interface AccountSettingsShellProps {
   activeSection: SettingsTab | typeof HISTORY_MENU_ID
   /** Rendered for the Profile / Security / Address Book entries. */
   onSelectTab: (tab: SettingsTab) => void
-  title: string
-  description: string
+  title?: string
+  description?: string
   /** Breadcrumb trail above the title; the last entry is the current page. */
   trail?: string[]
   children: ReactNode
@@ -36,34 +36,30 @@ export function AccountSettingsShell({
   trail,
   children,
 }: AccountSettingsShellProps) {
-  const crumbs = trail ?? ['Home', 'Settings', title]
+  const crumbs = trail ?? (title ? ['Home', 'Settings', title] : ['Home', 'Settings'])
 
   return (
     <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
-      <div className="mb-8 border-b border-outline-variant/30 pb-6">
-        <nav className="mb-4 flex flex-wrap" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center space-x-2">
-            {crumbs.map((crumb, index) => {
-              const isLast = index === crumbs.length - 1
-              return (
-                <li
-                  key={crumb}
-                  className={`font-label-sm text-label-sm uppercase tracking-widest ${
-                    isLast
-                      ? 'font-semibold text-onyx-black'
-                      : 'text-on-surface-variant'
-                  }`}
-                >
-                  {index > 0 ? <span className="mr-2">/</span> : null}
-                  {crumb}
-                </li>
-              )
-            })}
-          </ol>
-        </nav>
-        <h1 className="font-headline-lg text-2xl text-onyx-black md:text-headline-lg">{title}</h1>
-        <p className="mt-2 font-body-md text-body-md text-on-surface-variant">{description}</p>
-      </div>
+      <nav className="mb-5 flex flex-wrap" aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center space-x-2">
+          {crumbs.map((crumb, index) => {
+            const isLast = index === crumbs.length - 1
+            return (
+              <li
+                key={crumb}
+                className={`font-label-sm text-label-sm uppercase tracking-widest ${
+                  isLast
+                    ? 'font-semibold text-onyx-black'
+                    : 'text-on-surface-variant'
+                }`}
+              >
+                {index > 0 ? <span className="mr-2">/</span> : null}
+                {crumb}
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
         <aside className="rounded-[28px] border border-[#d8d3c8] bg-pure-white p-2.5 shadow-siora sm:p-4">
