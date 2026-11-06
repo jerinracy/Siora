@@ -26,6 +26,23 @@ import { useQueryClient } from '@tanstack/react-query'
 
 const CHECKOUT_PATH = '/checkout'
 
+function RatingStars({ rating, sizeClass = 'text-sm' }: { rating: number; sizeClass?: string }) {
+  return (
+    <div className="flex items-center">
+      {Array.from({ length: 5 }).map((_, index) => {
+        const starNumber = index + 1
+        if (rating >= starNumber) {
+          return <MaterialIcon key={index} name="star" className={`${sizeClass} text-champagne-gold`} fill />
+        }
+        if (rating >= starNumber - 0.5) {
+          return <MaterialIcon key={index} name="star_half" className={`${sizeClass} text-champagne-gold`} fill />
+        }
+        return <MaterialIcon key={index} name="star_border" className={`${sizeClass} text-stone-300`} />
+      })}
+    </div>
+  )
+}
+
 export function ProductDetailsPage() {
   const { slug } = useParams()
   const queryClient = useQueryClient()
@@ -42,6 +59,11 @@ export function ProductDetailsPage() {
 
   const product = productQuery.data
   const reviews = reviewsQuery.data ?? []
+  const reviewCount = reviews.length
+  const averageRating =
+    reviewCount > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
+      : 0
   const { addToCart } = useCart()
   const { notify } = useToast()
   const navigate = useNavigate()
@@ -230,6 +252,7 @@ export function ProductDetailsPage() {
       setReviewTitle('')
       setReviewText('')
       setReviewImage('')
+      notify('Thank you for your review!', 'success')
     } catch {
       setReviewError('Could not submit review')
     } finally {
@@ -291,12 +314,32 @@ export function ProductDetailsPage() {
           <span className="mb-2 font-label-lg text-label-lg uppercase tracking-[0.3em] text-on-surface-variant">{product.brand}</span>
           <h1 className="mb-stack-sm font-headline-lg text-2xl md:text-headline-lg italic text-onyx-black">{product.name}</h1>
           <div className="mb-stack-md flex flex-wrap items-center gap-2">
-            <div className="flex text-champagne-gold">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <MaterialIcon key={index} name={index === 4 ? 'star_half' : 'star'} className="text-sm" fill />
-              ))}
-            </div>
-            <span className="font-label-sm text-label-sm text-on-surface-variant">({product.rating}/5) • {product.reviewCount} Reviews</span>
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('reviews')
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' })
+                }
+              }}
+              className="group inline-flex items-center gap-2 text-left transition hover:opacity-85"
+              aria-label={
+                reviewCount > 0
+                  ? `${averageRating.toFixed(1)} out of 5 stars based on ${reviewCount} review${reviewCount === 1 ? '' : 's'}. Scroll to reviews.`
+                  : 'No reviews yet. Scroll to write a review.'
+              }
+            >
+              <RatingStars rating={averageRating} sizeClass="text-sm" />
+              <span className="font-label-sm text-label-sm text-on-surface-variant transition-colors group-hover:text-onyx-black">
+                {reviewCount > 0 ? (
+                  <>
+                    ({averageRating.toFixed(1)}/5) • {reviewCount} {reviewCount === 1 ? 'Review' : 'Reviews'}
+                  </>
+                ) : (
+                  'No reviews yet'
+                )}
+              </span>
+            </button>
           </div>
           <div className="mb-stack-lg flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-baseline gap-3">
@@ -404,17 +447,17 @@ export function ProductDetailsPage() {
         </div>
       </div>
 
-      <section className="mt-16 border-t border-stone-200 pt-10">
+      <section id="reviews" className="mt-16 border-t border-stone-200 pt-10">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-xs font-medium uppercase tracking-[0.22em] text-stone-500">Customer Reviews</p>
             <h2 className="text-2xl font-semibold tracking-tight text-stone-900">What people are saying</h2>
           </div>
-          <div className="flex items-center gap-2 text-champagne-gold">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <MaterialIcon key={index} name="star" className="text-[18px]" fill />
-            ))}
-            <span className="ml-1 text-sm font-medium text-stone-600">{product.rating}/5</span>
+          <div className="flex items-center gap-2">
+            <RatingStars rating={averageRating} sizeClass="text-[18px]" />
+            <span className="ml-1 text-sm font-medium text-stone-600">
+              {reviewCount > 0 ? `${averageRating.toFixed(1)}/5 (${reviewCount})` : 'No reviews yet'}
+            </span>
           </div>
         </div>
 
@@ -438,6 +481,24 @@ export function ProductDetailsPage() {
         ) : null}
         {reviewsQuery.isError ? <StateView title="Could not load reviews" description="Unable to load product reviews." icon="error" /> : null}
 
+        {!reviewsQuery.isLoading && reviews.length === 0 ? (
+          <div className="rounded-[24px] border border-dashed border-stone-200 bg-stone-50/50 p-8 text-center">
+            <MaterialIcon name="reviews" className="mx-auto mb-2 text-3xl text-stone-400" />
+            <p className="text-sm font-medium text-stone-800">No reviews yet</p>
+            <p className="mt-1 text-xs text-stone-500">Be the first to share your thoughts on this fragrance.</p>
+            {!showReviewForm && (
+              <button
+                type="button"
+                onClick={() => setShowReviewForm(true)}
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-800 transition hover:border-stone-400 hover:bg-stone-50"
+              >
+                <MaterialIcon name="edit" className="text-[16px]" />
+                Write the first review
+              </button>
+            )}
+          </div>
+        ) : null}
+
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reviews.map((review) => (
             <article key={review.id} className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-[0_10px_24px_rgba(17,17,17,0.03)]">
@@ -446,10 +507,8 @@ export function ProductDetailsPage() {
                   <p className="text-sm font-semibold text-stone-900">{review.name}</p>
                   <p className="text-xs text-stone-500">{review.date}</p>
                 </div>
-                <div className="flex items-center gap-1 text-champagne-gold">
-                  {Array.from({ length: review.rating }).map((_, index) => (
-                    <MaterialIcon key={index} name="star" className="text-[15px]" fill />
-                  ))}
+                <div className="flex items-center gap-0.5">
+                  <RatingStars rating={review.rating} sizeClass="text-[15px]" />
                 </div>
               </div>
 
