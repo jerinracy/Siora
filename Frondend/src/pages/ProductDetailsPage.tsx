@@ -13,6 +13,7 @@ import { useApiQuery } from '../hooks/useApiQuery'
 import { ProductService } from '../api/services/ProductService'
 import { ReviewService } from '../api/services/ReviewService'
 import { MediaService } from '../api/services/MediaService'
+import { resolveMediaUrl } from '../api/utils/mediaUrl'
 import { preloadImages } from '../utils/imageCache'
 import {
   addToCartThenNavigate,
@@ -520,7 +521,7 @@ export function ProductDetailsPage() {
                   alt={`${review.name} review`}
                   className="mt-5 h-40 w-full rounded-2xl"
                   imgClassName="h-full w-full object-cover"
-                  src={review.image}
+                  src={resolveMediaUrl(review.image)}
                 />
               ) : null}
             </article>
@@ -604,7 +605,7 @@ export function ProductDetailsPage() {
                     alt="Selected review preview"
                     className="mt-4 h-32 w-full rounded-2xl"
                     imgClassName="h-full w-full object-cover"
-                    src={reviewImage}
+                    src={resolveMediaUrl(reviewImage)}
                   />
                 ) : null}
               </div>

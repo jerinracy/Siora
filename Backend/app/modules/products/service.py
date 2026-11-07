@@ -37,6 +37,7 @@ from app.modules.products.schemas import (
 )
 from app.modules.users.models import User
 from app.utils.html_sanitize import sanitize_html
+from app.utils.storage import normalize_media_url
 from app.utils.slugify import slugify
 
 _PRODUCT_OPTIONS = (
@@ -83,7 +84,7 @@ def create_brand(db: Session, data: BrandCreate) -> Brand:
         name=data.name,
         slug=slug,
         description=data.description,
-        logo_url=data.logo_url or None,
+        logo_url=normalize_media_url(data.logo_url),
     )
     db.add(brand)
     db.commit()
@@ -110,7 +111,7 @@ def update_brand(db: Session, brand: Brand, data: BrandUpdate) -> Brand:
     if "description" in values:
         brand.description = values["description"]
     if "logo_url" in values:
-        brand.logo_url = values["logo_url"] or None
+        brand.logo_url = normalize_media_url(values["logo_url"])
 
     db.add(brand)
     db.commit()
@@ -426,9 +427,10 @@ def create_product(db: Session, data: ProductCreate) -> Product:
 
     for position, url in enumerate(data.image_urls):
         alt = data.alt_texts[position] if position < len(data.alt_texts) else None
+        cleaned_url = normalize_media_url(url) or url
         product.images.append(
             ProductImage(
-                image_url=url,
+                image_url=cleaned_url,
                 alt_text=alt,
                 position=position,
             )
@@ -486,9 +488,10 @@ def update_product(db: Session, product: Product, data: ProductUpdate) -> Produc
             db.delete(old)
         product.images.clear()
         for position, url in enumerate(values["image_urls"] or []):
+            cleaned_url = normalize_media_url(url) or url
             product.images.append(
                 ProductImage(
-                    image_url=url,
+                    image_url=cleaned_url,
                     position=position,
                 )
             )
@@ -584,7 +587,7 @@ def create_variant(
         stock=data.stock,
         price=data.price,
         compare_at_price=data.compare_at_price,
-        image_url=data.image_url.strip() if data.image_url else None,
+        image_url=normalize_media_url(data.image_url),
         description=sanitize_html(data.description) if data.description else None,
         is_active=data.is_active,
     )
@@ -612,7 +615,7 @@ def update_variant(
     if "compare_at_price" in values:
         variant.compare_at_price = values["compare_at_price"]
     if "image_url" in values:
-        variant.image_url = values["image_url"].strip() if values["image_url"] else None
+        variant.image_url = normalize_media_url(values["image_url"])
     if "description" in values:
         variant.description = sanitize_html(values["description"]) if values["description"] else None
     if "is_active" in values and values["is_active"] is not None:

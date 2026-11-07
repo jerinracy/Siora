@@ -1,6 +1,5 @@
 import { api } from '../axios'
 import { endpoints } from '../endpoints'
-import { resolveMediaUrl } from '../utils/mediaUrl'
 
 export const MediaService = {
   upload: async (file: File, folder?: string) => {
@@ -9,6 +8,6 @@ export const MediaService = {
     const { data } = await api.post<{ url: string }>(endpoints.mediaUpload, formData, {
       params: folder ? { folder } : undefined,
     })
-    return resolveMediaUrl(data.url)
+    return data.url
   },
 }

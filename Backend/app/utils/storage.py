@@ -73,3 +73,20 @@ def get_storage() -> MediaStorage:
     raise StorageError(
         f"Unsupported media storage backend: {settings.media_storage_backend}"
     )
+
+
+def normalize_media_url(url: str | None) -> str | None:
+    """Normalize any media URL to a relative path starting with /media/.
+
+    If an absolute URL (e.g. from localhost or another host) is submitted,
+    strips the scheme and domain so the database remains host-agnostic.
+    """
+    if not url:
+        return None
+    url = url.strip()
+    if not url:
+        return None
+    if "/media/" in url:
+        idx = url.find("/media/")
+        return url[idx:]
+    return url

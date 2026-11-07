@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.modules.homepage.models import HeroSlide, HeroSlideFilter, Homepage
 from app.modules.homepage.schemas import HomepageUpdate
 from app.modules.products.models import Category, Collection, Product
+from app.utils.storage import normalize_media_url
 
 _HOMEPAGE_OPTIONS = (
     selectinload(Homepage.hero_slides).selectinload(HeroSlide.cta_filters),
@@ -43,7 +44,10 @@ def update_homepage(db: Session, data: HomepageUpdate) -> Homepage:
         "footer_contact_phone",
     ):
         if field in values:
-            setattr(homepage, field, values[field])
+            val = values[field]
+            if field in ("promo_banner_image", "men_section_image", "women_section_image") and isinstance(val, str):
+                val = normalize_media_url(val)
+            setattr(homepage, field, val)
 
     if "featured_product_ids" in values:
         _validate_featured_products(db, values["featured_product_ids"])
@@ -59,7 +63,7 @@ def update_homepage(db: Session, data: HomepageUpdate) -> Homepage:
                 title=slide.title,
                 eyebrow=slide.eyebrow,
                 description=slide.description,
-                image=slide.image,
+                image=normalize_media_url(slide.image) if slide.image else slide.image,
                 link=slide.link,
                 position=slide.position,
                 is_active=slide.is_active,

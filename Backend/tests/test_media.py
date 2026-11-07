@@ -108,3 +108,16 @@ def test_upload_creates_uuid_names(client):
     assert first.status_code == 201
     assert second.status_code == 201
     assert first.json()["url"] != second.json()["url"]
+
+
+def test_normalize_media_url():
+    from app.utils.storage import normalize_media_url
+
+    assert normalize_media_url(None) is None
+    assert normalize_media_url("") is None
+    assert normalize_media_url("   ") is None
+    assert normalize_media_url("/media/products/img.png") == "/media/products/img.png"
+    assert normalize_media_url("http://localhost:8000/media/products/img.png") == "/media/products/img.png"
+    assert normalize_media_url("https://siora.store/media/brands/logo.png") == "/media/brands/logo.png"
+    assert normalize_media_url("//localhost:8000/media/homepage/hero.webp") == "/media/homepage/hero.webp"
+    assert normalize_media_url("https://external-cdn.com/image.jpg") == "https://external-cdn.com/image.jpg"
