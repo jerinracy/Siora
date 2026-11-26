@@ -131,8 +131,8 @@ export function MediaUploadField({
         </p>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
           {mediaType === 'image'
-            ? 'PNG, JPG, or WEBP up to 5MB'
-            : 'MP4 or WEBM up to 20MB'}
+            ? 'PNG, JPG, or WEBP up to 10MB'
+            : 'MP4 or WEBM up to 100MB'}
         </p>
       </label>
 

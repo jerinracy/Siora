@@ -12,7 +12,7 @@ router = APIRouter(
 )
 
 ALLOWED_FOLDERS = {"products", "homepage", "brands", "general"}
-ALLOWED_EXTENSIONS = {
+ALLOWED_IMAGE_EXTENSIONS = {
     ".jpg",
     ".jpeg",
     ".png",
@@ -21,7 +21,15 @@ ALLOWED_EXTENSIONS = {
     ".svg",
     ".avif",
 }
-ALLOWED_MIME_TYPES = {
+ALLOWED_VIDEO_EXTENSIONS = {
+    ".mp4",
+    ".webm",
+    ".mov",
+    ".ogg",
+}
+ALLOWED_EXTENSIONS = ALLOWED_IMAGE_EXTENSIONS | ALLOWED_VIDEO_EXTENSIONS
+
+ALLOWED_IMAGE_MIME_TYPES = {
     "image/jpeg",
     "image/png",
     "image/webp",
@@ -29,6 +37,13 @@ ALLOWED_MIME_TYPES = {
     "image/svg+xml",
     "image/avif",
 }
+ALLOWED_VIDEO_MIME_TYPES = {
+    "video/mp4",
+    "video/webm",
+    "video/quicktime",
+    "video/ogg",
+}
+ALLOWED_MIME_TYPES = ALLOWED_IMAGE_MIME_TYPES | ALLOWED_VIDEO_MIME_TYPES
 
 
 @router.post(
@@ -51,7 +66,9 @@ async def upload_media(
             detail=f"File type not allowed. Allowed: {sorted(ALLOWED_EXTENSIONS)}",
         )
 
-    if file.content_type not in ALLOWED_MIME_TYPES:
+    is_video = extension in ALLOWED_VIDEO_EXTENSIONS
+    allowed_mimes = ALLOWED_VIDEO_MIME_TYPES if is_video else ALLOWED_IMAGE_MIME_TYPES
+    if file.content_type not in allowed_mimes:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"MIME type {file.content_type} not allowed",
@@ -63,7 +80,8 @@ async def upload_media(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Empty file",
         )
-    if len(content) > settings.media_max_size_bytes:
+    max_bytes = settings.video_max_size_bytes if is_video else settings.media_max_size_bytes
+    if len(content) > max_bytes:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="File too large",
@@ -110,4 +128,10 @@ def _matches_signature(content: bytes, extension: str) -> bool:
         return len(content) >= 12 and content[4:8] == b"ftyp"
     if extension == ".svg":
         return b"<svg" in content[:512].lower()
+    if extension in (".mp4", ".mov"):
+        return len(content) >= 12 and content[4:8] in (b"ftyp", b"moov", b"mdat", b"wide", b"free")
+    if extension == ".webm":
+        return content[:4] == b"\x1a\x45\xdf\xa3"
+    if extension == ".ogg":
+        return content[:4] == b"OggS"
     return False

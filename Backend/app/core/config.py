@@ -34,7 +34,8 @@ class Settings(BaseSettings):
 
     media_dir: str = "media"
     media_storage_backend: str = "local"
-    media_max_size_bytes: int = 5 * 1024 * 1024
+    media_max_size_bytes: int = 10 * 1024 * 1024
+    video_max_size_bytes: int = 100 * 1024 * 1024
 
     # Delivery charges are per delivery area and live in the database so the
     # admin dashboard owns them - see `app/modules/addresses/`.

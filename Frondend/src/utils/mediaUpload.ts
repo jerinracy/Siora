@@ -1,7 +1,7 @@
 export type MediaType = 'image' | 'video'
 
-const IMAGE_MAX_BYTES = 5 * 1024 * 1024
-const VIDEO_MAX_BYTES = 20 * 1024 * 1024
+const IMAGE_MAX_BYTES = 10 * 1024 * 1024
+const VIDEO_MAX_BYTES = 100 * 1024 * 1024
 
 export function inferMediaType(source: string): MediaType {
   if (source.startsWith('data:video/')) return 'video'
