@@ -657,20 +657,22 @@ export function StorefrontHeader() {
                     {hasChildren ? <MaterialIcon name="expand_more" className="text-[16px]" /> : null}
                   </Link>
                   {hasChildren ? (
-                    <div className="invisible absolute left-0 top-full z-20 mt-2 w-52 rounded-card border border-stone-200 bg-white p-2 opacity-0 shadow-md transition-opacity duration-150 group-hover:visible group-hover:opacity-100">
-                      {categoriesQuery.isLoading ? <p className="px-3 py-2 text-xs text-stone-500">Loading categories...</p> : null}
-                      {categoriesQuery.isError ? <p className="px-3 py-2 text-xs text-red-600">Unable to load categories.</p> : null}
-                      {!categoriesQuery.isLoading && !categoriesQuery.isError && categoryItems.length === 0 ? <p className="px-3 py-2 text-xs text-stone-500">No categories available.</p> : null}
-                      {categoryItems.map((child) => (
-                        <Link
-                          className="flex items-center justify-between rounded-control px-3 py-2 text-xs font-medium uppercase tracking-[0.03em] text-stone-700 transition-colors hover:bg-stone-50 hover:text-onyx-black"
-                          key={child.id}
-                          to={child.to}
-                        >
-                          <span>{child.label}</span>
-                          <MaterialIcon name="arrow_forward" className="text-[14px] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
-                        </Link>
-                      ))}
+                    <div className="invisible pointer-events-none absolute left-0 top-full z-20 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                      <div className="w-52 rounded-card border border-stone-200 bg-white p-2 shadow-md">
+                        {categoriesQuery.isLoading ? <p className="px-3 py-2 text-xs text-stone-500">Loading categories...</p> : null}
+                        {categoriesQuery.isError ? <p className="px-3 py-2 text-xs text-red-600">Unable to load categories.</p> : null}
+                        {!categoriesQuery.isLoading && !categoriesQuery.isError && categoryItems.length === 0 ? <p className="px-3 py-2 text-xs text-stone-500">No categories available.</p> : null}
+                        {categoryItems.map((child) => (
+                          <Link
+                            className="group/item flex items-center justify-between rounded-control px-3 py-2 text-xs font-medium uppercase tracking-[0.03em] text-stone-700 transition-colors hover:bg-stone-50 hover:text-onyx-black"
+                            key={child.id}
+                            to={child.to}
+                          >
+                            <span>{child.label}</span>
+                            <MaterialIcon name="arrow_forward" className="text-[14px] opacity-0 transition-opacity duration-150 group-hover/item:opacity-100" />
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   ) : null}
                 </li>

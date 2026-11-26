@@ -1,10 +1,14 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StateView } from '../components/common/StateView'
 import { Skeleton } from '../components/ui/Skeleton'
+import { SmartImage } from '../components/ui/SmartImage'
 import { useApiQuery } from '../hooks/useApiQuery'
 import { BrandService } from '../api/services/BrandService'
+import { resolveMediaUrl } from '../api/utils/mediaUrl'
 
 export function BrandsPage() {
+  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({})
   const brandsQuery = useApiQuery({
     queryKey: ['brands'],
     queryFn: () => BrandService.getAll(),
@@ -55,24 +59,40 @@ export function BrandsPage() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {brands.map((brand) => (
-          <Link
-            key={brand.name}
-            to={brand.route}
-            className="group rounded-card border border-stone-200 bg-white p-5 shadow-xs transition-colors duration-150 hover:border-stone-300 hover:bg-stone-50/40"
-          >
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-lg font-medium text-stone-800">
-              {brand.initials}
-            </div>
+        {brands.map((brand) => {
+          const logoUrl = brand.logoUrl && !failedLogos[String(brand.id)] ? resolveMediaUrl(brand.logoUrl) : ''
 
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-medium text-stone-900">{brand.name}</h2>
-              <span className="text-sm text-stone-400 transition-opacity duration-150 group-hover:text-stone-700">→</span>
-            </div>
+          return (
+            <Link
+              key={brand.id}
+              to={brand.route}
+              className="group rounded-card border border-stone-200 bg-white p-5 shadow-xs transition-colors duration-150 hover:border-stone-300 hover:bg-stone-50/40"
+            >
+              <div className="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-100 p-2 text-lg font-medium text-stone-800">
+                {logoUrl ? (
+                  <SmartImage
+                    alt={brand.name}
+                    className="flex h-full w-full items-center justify-center"
+                    imgClassName="max-h-full max-w-full object-contain"
+                    onError={() =>
+                      setFailedLogos((current) => ({ ...current, [String(brand.id)]: true }))
+                    }
+                    src={logoUrl}
+                  />
+                ) : (
+                  <span>{brand.initials}</span>
+                )}
+              </div>
 
-            <p className="text-sm leading-relaxed text-stone-600">{brand.description}</p>
-          </Link>
-        ))}
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <h2 className="text-lg font-medium text-stone-900">{brand.name}</h2>
+                <span className="text-sm text-stone-400 transition-opacity duration-150 group-hover:text-stone-700">→</span>
+              </div>
+
+              <p className="text-sm leading-relaxed text-stone-600">{brand.description}</p>
+            </Link>
+          )
+        })}
       </div>
     </main>
   )
