@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/common/ProductCard'
 import { ProductFilters } from '../components/common/ProductFilters'
@@ -42,6 +42,15 @@ export function ProductsPage() {
   const searchTerm = searchParams.get('q')?.trim() || ''
   const activeFilterCount = countActiveFilters(selection)
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+
+  useEffect(() => {
+    if (!mobileFiltersOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [mobileFiltersOpen])
 
   // Page state is derived from the URL, so a filter change (or a refresh, or a
   // shared link) can never leave the user stranded on an out-of-range page.
@@ -119,39 +128,39 @@ export function ProductsPage() {
   )
 
   return (
-    <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
-      <section className="mb-stack-lg">
-        <nav className="mb-4 flex flex-wrap" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center space-x-2">
-            <li className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Home</li>
-            <li className="font-label-sm text-label-sm text-on-surface-variant">/</li>
-            <li className="font-label-sm text-label-sm font-semibold uppercase tracking-widest text-onyx-black">Siora Collection</li>
+    <main className="mx-auto max-w-container-max px-margin-mobile pb-16 pt-4 md:px-margin-desktop md:pb-section-gap md:pt-6">
+      <section className="mb-6">
+        <nav className="mb-3 flex flex-wrap" aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center space-x-2 text-xs font-medium">
+            <li className="text-on-surface-variant">Home</li>
+            <li className="text-on-surface-variant">/</li>
+            <li className="text-onyx-black">Siora Collection</li>
           </ol>
         </nav>
-        <div className="flex flex-col gap-4 border-b border-outline-variant/30 pb-stack-md md:flex-row md:items-baseline md:justify-between">
-          <div className="flex flex-wrap items-baseline gap-2 sm:gap-4">
-            <h1 className="font-headline-lg text-3xl md:text-headline-lg">Siora Collection</h1>
-            <span className="font-body-md text-body-md italic text-on-surface-variant">
-              {listQuery.isLoading ? '…' : `${filteredList.length} Products`}
+        <div className="flex flex-col gap-3 border-b border-outline-variant/30 pb-4 md:flex-row md:items-baseline md:justify-between">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-4">
+            <h1 className="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg">Siora Collection</h1>
+            <span className="font-body-md text-sm text-on-surface-variant tabular-nums">
+              {listQuery.isLoading ? '…' : `${filteredList.length} products`}
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 md:gap-8">
             <button
-              className="flex items-center gap-2 rounded-full border border-outline-variant/50 bg-pure-white px-4 py-2 font-label-sm text-label-sm uppercase tracking-wider text-onyx-black shadow-sm transition-colors hover:border-champagne-gold lg:hidden"
+              className="flex h-10 items-center gap-2 rounded-control border border-stone-200 bg-pure-white px-3.5 text-sm font-medium text-onyx-black shadow-2xs transition-colors hover:border-champagne-gold lg:hidden"
               onClick={() => setMobileFiltersOpen(true)}
               type="button"
             >
-              <MaterialIcon className="text-sm" name="tune" />
+              <MaterialIcon className="text-[18px]" name="tune" />
               <span>Filters</span>
               {activeFilterCount > 0 ? (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-champagne-gold text-[10px] font-bold text-pure-white">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-md bg-champagne-gold px-1 text-[11px] font-medium text-pure-white tabular-nums">
                   {activeFilterCount}
                 </span>
               ) : null}
             </button>
-            <button className="flex items-center space-x-2 font-label-lg text-label-lg uppercase tracking-wider" type="button">
-              <span>Sort By: Best Selling</span>
-              <MaterialIcon className="text-sm" name="expand_more" />
+            <button className="flex h-10 items-center gap-1.5 text-xs font-medium text-stone-700 sm:text-sm" type="button">
+              <span>Sort: Best selling</span>
+              <MaterialIcon className="text-[18px]" name="expand_more" />
             </button>
             <div className="hidden items-center space-x-4 border-l border-outline-variant/30 pl-8 md:flex">
               <MaterialIcon name="grid_view" />
@@ -162,28 +171,28 @@ export function ProductsPage() {
       </section>
 
       {chips.length > 0 ? (
-        <section className="mb-stack-lg flex flex-wrap items-center gap-2" aria-label="Active filters">
+        <section className="mb-6 flex flex-wrap items-center gap-2" aria-label="Active filters">
           {chips.map((chip) => (
             <button
-              className="flex items-center gap-2 rounded-full border border-outline-variant/30 bg-pure-white px-3.5 py-1.5 transition-colors hover:border-champagne-gold"
+              className="flex min-h-[36px] items-center gap-2 rounded-control border border-stone-200 bg-pure-white px-3 py-1.5 text-xs transition-colors hover:border-champagne-gold"
               key={`${chip.group}:${chip.value}`}
               onClick={() => removeChip(chip.group, chip.value)}
               title={`Remove ${FILTER_GROUP_TITLES[chip.group]} filter`}
               type="button"
             >
-              <span className="text-[10px] uppercase tracking-widest text-on-surface-variant">
-                {FILTER_GROUP_TITLES[chip.group]}
+              <span className="text-on-surface-variant">
+                {FILTER_GROUP_TITLES[chip.group]}:
               </span>
-              <span className="font-label-sm text-label-sm text-onyx-black">{chip.label}</span>
-              <MaterialIcon name="close" />
+              <span className="font-medium text-onyx-black">{chip.label}</span>
+              <MaterialIcon name="close" className="text-[15px] text-stone-400" />
             </button>
           ))}
           <button
-            className="ml-1 font-label-sm text-label-sm uppercase text-champagne-gold underline underline-offset-4 hover:text-onyx-black"
+            className="ml-1 min-h-[36px] px-2 text-xs font-medium text-champagne-gold underline underline-offset-4 hover:text-onyx-black"
             onClick={handleClearAll}
             type="button"
           >
-            Clear All
+            Clear all
           </button>
         </section>
       ) : null}
@@ -210,20 +219,20 @@ export function ProductsPage() {
             onClick={() => setMobileFiltersOpen(false)}
           />
           <aside
-            className={`absolute inset-y-0 right-0 flex w-full max-w-xs flex-col bg-pure-white shadow-2xl transition-transform duration-300 sm:max-w-sm ${
+            className={`absolute inset-y-0 right-0 flex h-[100dvh] w-[85vw] max-w-xs flex-col bg-pure-white shadow-2xl transition-transform duration-300 ease-siora sm:max-w-sm ${
               mobileFiltersOpen ? 'translate-x-0' : 'translate-x-full'
             }`}
           >
-            <div className="flex items-center justify-between border-b border-outline-variant/30 p-5">
+            <div className="flex items-center justify-between border-b border-outline-variant/30 px-5 py-4">
               <div className="flex items-center gap-2">
-                <MaterialIcon className="text-champagne-gold" name="tune" />
-                <h2 className="font-headline-md text-lg font-semibold tracking-wide text-onyx-black">
-                  Filter Fragrances
+                <MaterialIcon className="text-champagne-gold text-[20px]" name="tune" />
+                <h2 className="font-headline-md text-lg font-medium text-onyx-black">
+                  Filter fragrances
                 </h2>
               </div>
               <button
                 aria-label="Close filters"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition hover:bg-ivory-cream hover:text-onyx-black"
+                className="flex h-10 w-10 items-center justify-center rounded-control text-on-surface-variant transition-colors hover:bg-stone-100 hover:text-onyx-black"
                 onClick={() => setMobileFiltersOpen(false)}
                 type="button"
               >
@@ -231,7 +240,7 @@ export function ProductsPage() {
               </button>
             </div>
 
-            <div className="custom-scrollbar flex-1 space-y-8 overflow-y-auto p-5">
+            <div className="custom-scrollbar flex-1 space-y-6 overflow-y-auto overscroll-contain p-5">
               <ProductFilters
                 isLoadingOptions={filterOptionsQuery.isFetching}
                 isUpdating={filterOptionsQuery.isFetching}
@@ -239,16 +248,17 @@ export function ProductsPage() {
                 onToggle={handleToggle}
                 options={filterOptions ?? EMPTY_FILTER_OPTIONS}
                 selection={selection}
+                variant="mobile"
               />
             </div>
 
-            <div className="border-t border-outline-variant/30 bg-ivory-cream/50 p-4">
+            <div className="border-t border-outline-variant/30 bg-ivory-cream/60 p-4">
               <button
-                className="w-full rounded-full bg-onyx-black py-3 text-center text-xs font-semibold uppercase tracking-wider text-pure-white transition hover:bg-champagne-gold hover:text-onyx-black"
+                className="h-11 w-full rounded-control bg-onyx-black text-center text-sm font-medium text-pure-white transition-colors hover:bg-stone-800"
                 onClick={() => setMobileFiltersOpen(false)}
                 type="button"
               >
-                Show Results
+                Show {filteredList.length} results
               </button>
             </div>
           </aside>
@@ -281,7 +291,7 @@ export function ProductsPage() {
 
           <section
             aria-busy={listQuery.isFetching}
-            className={`grid gap-gutter transition-opacity duration-200 sm:grid-cols-2 xl:grid-cols-3 ${
+            className={`grid grid-cols-2 gap-3.5 transition-opacity duration-200 sm:gap-6 xl:grid-cols-3 ${
               listQuery.isFetching && !listQuery.isLoading ? 'opacity-60' : 'opacity-100'
             }`}
           >
@@ -292,12 +302,12 @@ export function ProductsPage() {
 
           {list.length > 0 ? (
             <div className="flex flex-wrap items-center justify-center gap-3 border-t border-outline-variant/30 pt-4 sm:justify-between">
-              <p className="text-center text-sm text-on-surface-variant sm:text-left">
+              <p className="text-center text-sm text-on-surface-variant tabular-nums sm:text-left">
                 Page {currentPage} of {totalPages} · {filteredList.length} shown
               </p>
               <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                 <button
-                  className="rounded-full border border-outline-variant/40 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-on-surface-variant transition-colors hover:border-champagne-gold hover:text-onyx-black disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                  className="h-10 rounded-control border border-stone-200 px-3.5 text-xs font-medium text-on-surface-variant transition-colors hover:border-champagne-gold hover:text-onyx-black disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
                   disabled={currentPage === 1 || listQuery.isFetching}
                   onClick={() => goToPage(Math.max(1, currentPage - 1))}
                   type="button"
@@ -306,10 +316,10 @@ export function ProductsPage() {
                 </button>
                 {pageNumbers.map((page) => (
                   <button
-                    className={`h-9 w-9 rounded-full text-xs font-semibold transition-colors sm:h-10 sm:w-10 sm:text-sm ${
+                    className={`h-10 w-10 rounded-control text-xs font-medium tabular-nums transition-colors sm:text-sm ${
                       page === currentPage
-                        ? 'bg-champagne-gold text-pure-white'
-                        : 'border border-outline-variant/40 text-on-surface-variant hover:border-champagne-gold hover:text-onyx-black'
+                        ? 'bg-onyx-black text-pure-white'
+                        : 'border border-stone-200 text-on-surface-variant hover:border-champagne-gold hover:text-onyx-black'
                     }`}
                     key={page}
                     onClick={() => goToPage(page)}
@@ -319,7 +329,7 @@ export function ProductsPage() {
                   </button>
                 ))}
                 <button
-                  className="rounded-full border border-outline-variant/40 px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-on-surface-variant transition-colors hover:border-champagne-gold hover:text-onyx-black disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                  className="h-10 rounded-control border border-stone-200 px-3.5 text-xs font-medium text-on-surface-variant transition-colors hover:border-champagne-gold hover:text-onyx-black disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
                   disabled={currentPage >= totalPages || listQuery.isFetching}
                   onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
                   type="button"

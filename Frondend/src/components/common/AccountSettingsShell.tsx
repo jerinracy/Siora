@@ -13,8 +13,8 @@ import { HISTORY_MENU_ID, SETTINGS_TABS, type SettingsTab } from '../../hooks/us
  */
 
 const MENU_ITEM_CLASS =
-  'flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl px-4 py-3 text-center text-xs font-medium uppercase tracking-[0.15em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold/70 focus-visible:ring-offset-2 sm:text-sm lg:justify-start lg:text-left'
-const MENU_ITEM_ACTIVE_CLASS = 'bg-onyx-black text-pure-white shadow-md'
+  'flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-control px-3.5 py-2.5 text-center text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold/70 focus-visible:ring-offset-2 sm:text-sm lg:justify-start lg:text-left'
+const MENU_ITEM_ACTIVE_CLASS = 'bg-onyx-black text-pure-white shadow-xs'
 const MENU_ITEM_IDLE_CLASS = 'text-on-surface-variant hover:bg-[#f2e6d8] hover:text-onyx-black'
 
 interface AccountSettingsShellProps {
@@ -39,7 +39,7 @@ export function AccountSettingsShell({
   const crumbs = trail ?? (title ? ['Home', 'Settings', title] : ['Home', 'Settings'])
 
   return (
-    <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
+    <main className="mx-auto max-w-container-max px-margin-mobile pb-16 pt-4 md:px-margin-desktop md:pb-section-gap md:pt-6">
       <nav className="mb-5 flex flex-wrap" aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center space-x-2">
           {crumbs.map((crumb, index) => {
@@ -47,9 +47,9 @@ export function AccountSettingsShell({
             return (
               <li
                 key={crumb}
-                className={`font-label-sm text-label-sm uppercase tracking-widest ${
+                className={`text-xs font-medium ${
                   isLast
-                    ? 'font-semibold text-onyx-black'
+                    ? 'text-onyx-black'
                     : 'text-on-surface-variant'
                 }`}
               >
@@ -61,9 +61,9 @@ export function AccountSettingsShell({
         </ol>
       </nav>
 
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
-        <aside className="rounded-[28px] border border-[#d8d3c8] bg-pure-white p-2.5 shadow-siora sm:p-4">
-          <nav aria-label="Account settings" className="flex flex-row gap-2 overflow-x-auto pb-1 custom-scrollbar lg:flex-col lg:space-y-1.5 lg:gap-0 lg:pb-0">
+      <div className="grid gap-5 lg:grid-cols-[260px_1fr] lg:gap-8">
+        <aside className="rounded-panel border border-[#d8d3c8] bg-pure-white p-2 shadow-siora sm:p-3">
+          <nav aria-label="Account settings" className="flex flex-row gap-1.5 overflow-x-auto pb-1 custom-scrollbar lg:flex-col lg:space-y-1 lg:gap-0 lg:pb-0">
             {SETTINGS_TABS.map((item) => {
               const isActive = activeSection === item.id
 
@@ -94,7 +94,7 @@ export function AccountSettingsShell({
           </nav>
         </aside>
 
-        <section className="rounded-[28px] border border-[#d8d3c8] bg-pure-white p-5 shadow-siora sm:p-6 md:p-8">
+        <section className="rounded-panel border border-[#d8d3c8] bg-pure-white p-4 shadow-siora sm:p-6 md:p-8">
           {children}
         </section>
       </div>

@@ -22,14 +22,14 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
           />
         </div>
       </Link>
-      <div className="space-y-1.5 pt-3.5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium tracking-[0.02em] text-on-surface-variant">{product.brand}</p>
-            <h3 className="font-headline-md text-xl leading-6 text-onyx-black">{product.name}</h3>
+      <div className="space-y-1 pt-2.5 sm:space-y-1.5 sm:pt-3.5">
+        <div className="flex items-start justify-between gap-2 sm:gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-medium tracking-[0.02em] text-on-surface-variant sm:text-xs">{product.brand}</p>
+            <h3 className="font-headline-md text-base leading-snug text-onyx-black sm:text-xl sm:leading-6">{product.name}</h3>
           </div>
           <button
-            className={`p-1 transition-colors ${favorite ? 'text-champagne-gold' : 'text-on-surface-variant hover:text-champagne-gold'}`}
+            className={`-mr-1.5 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-control transition-colors ${favorite ? 'text-champagne-gold' : 'text-on-surface-variant hover:text-champagne-gold'}`}
             aria-label={favorite ? 'Remove from wishlist' : 'Add to wishlist'}
             onClick={(event) => {
               event.preventDefault()
@@ -38,11 +38,11 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
             }}
             type="button"
           >
-            <MaterialIcon name="favorite" fill={favorite} />
+            <MaterialIcon name="favorite" fill={favorite} className="text-[20px]" />
           </button>
         </div>
-        <p className="font-body-md text-sm text-stone-500">{product.concentration}</p>
-        <p className="text-base font-medium tracking-tight text-stone-900 tabular-nums">{formatCurrency(product.price)}</p>
+        <p className="font-body-md text-xs text-stone-500 sm:text-sm">{product.concentration}</p>
+        <p className="text-sm font-medium tracking-tight text-stone-900 tabular-nums sm:text-base">{formatCurrency(product.price)}</p>
       </div>
     </article>
   )

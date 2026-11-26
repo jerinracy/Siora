@@ -123,116 +123,123 @@ export function NotificationBell({ onNavigate }: NotificationBellProps) {
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-label="Notifications"
-          className="absolute right-0 z-30 mt-2 w-80 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:w-96"
-        >
-          <div className="flex items-center justify-between gap-3 border-b border-slate-300 px-4 py-3 dark:border-slate-800">
-            <div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Notifications</p>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
-              </p>
-            </div>
-            {unreadCount > 0 && (
-              <button
-                type="button"
-                onClick={() => void handleMarkAll()}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-              >
-                <CheckCheck size={14} />
-                Mark all read
-              </button>
-            )}
-          </div>
-
-          <p
-            className={`flex items-center gap-1.5 border-b border-slate-100 px-4 py-1.5 text-[11px] dark:border-slate-800 ${
-              showOfflineNotice
-                ? 'text-amber-600 dark:text-amber-400'
-                : 'text-slate-500 dark:text-slate-400'
-            }`}
+        <>
+          <div
+            className="fixed inset-0 z-40 bg-slate-900/25 sm:hidden"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            role="dialog"
+            aria-label="Notifications"
+            className="fixed inset-x-3 top-16 z-50 flex max-h-[calc(100dvh-5rem)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:max-h-none sm:w-96"
           >
-            {showOfflineNotice ? <WifiOff size={12} /> : <RefreshCw size={12} />}
-            <span className="truncate">{connectionLabel}</span>
-          </p>
-
-          <div className="max-h-80 overflow-y-auto">
-            {isLoading ? (
-              <p className="px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">Loading notifications</p>
-            ) : error ? (
-              <div className="px-4 py-8 text-center">
-                <p className="text-sm text-slate-600 dark:text-slate-400">{error}</p>
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+              <div>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Notifications</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                  {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
+                </p>
+              </div>
+              {unreadCount > 0 && (
                 <button
                   type="button"
-                  onClick={() => void refresh()}
-                  className="mt-3 text-xs font-medium text-slate-700 transition hover:text-slate-950 dark:text-slate-300"
+                  onClick={() => void handleMarkAll()}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 >
-                  Try again
+                  <CheckCheck size={14} />
+                  Mark all read
                 </button>
-              </div>
-            ) : notifications.length === 0 ? (
-              <p className="px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
-                You are all caught up.
-              </p>
-            ) : (
-              notifications.map((notification) => {
-                const Icon = ICONS[notification.type] ?? Bell
-                return (
+              )}
+            </div>
+
+            <p
+              className={`flex shrink-0 items-center gap-1.5 border-b border-slate-100 px-4 py-1.5 text-xs dark:border-slate-800 ${
+                showOfflineNotice
+                  ? 'text-amber-600 dark:text-amber-400'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              {showOfflineNotice ? <WifiOff size={12} /> : <RefreshCw size={12} />}
+              <span className="truncate">{connectionLabel}</span>
+            </p>
+
+            <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain sm:max-h-80">
+              {isLoading ? (
+                <p className="px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">Loading notifications</p>
+              ) : error ? (
+                <div className="px-4 py-8 text-center">
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{error}</p>
                   <button
-                    key={notification.id}
                     type="button"
-                    onClick={() => handleSelect(notification)}
-                    className={`flex w-full gap-3 border-b border-slate-100 px-4 py-3 text-left transition last:border-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800 ${
-                      notification.isRead
-                        ? 'bg-white dark:bg-slate-900'
-                        : 'bg-slate-50 dark:bg-slate-950'
-                    }`}
+                    onClick={() => void refresh()}
+                    className="mt-3 min-h-[36px] rounded-lg px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
-                    <span
-                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${
-                        SEVERITY_STYLES[notification.severity] ?? SEVERITY_STYLES.info
+                    Try again
+                  </button>
+                </div>
+              ) : notifications.length === 0 ? (
+                <p className="px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
+                  You are all caught up.
+                </p>
+              ) : (
+                notifications.map((notification) => {
+                  const Icon = ICONS[notification.type] ?? Bell
+                  return (
+                    <button
+                      key={notification.id}
+                      type="button"
+                      onClick={() => handleSelect(notification)}
+                      className={`flex min-h-[56px] w-full gap-3 border-b border-slate-100 px-4 py-3 text-left transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800 ${
+                        notification.isRead
+                          ? 'bg-white dark:bg-slate-900'
+                          : 'bg-slate-50/80 dark:bg-slate-950'
                       }`}
                     >
-                      <Icon size={16} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2">
-                        <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          {notification.title}
+                      <span
+                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                          SEVERITY_STYLES[notification.severity] ?? SEVERITY_STYLES.info
+                        }`}
+                      >
+                        <Icon size={16} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-2">
+                          <span className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                            {notification.title}
+                          </span>
+                          {!notification.isRead && (
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" aria-label="Unread" />
+                          )}
                         </span>
-                        {!notification.isRead && (
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" aria-label="Unread" />
-                        )}
+                        <span className="mt-1 block text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
+                          {notification.message}
+                        </span>
+                        <span className="mt-1.5 block text-xs text-slate-500 dark:text-slate-500">
+                          {formatRelativeTime(notification.createdAt)}
+                        </span>
                       </span>
-                      <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">
-                        {notification.message}
-                      </span>
-                      <span className="mt-2 block text-xs text-slate-500 dark:text-slate-500">
-                        {formatRelativeTime(notification.createdAt)}
-                      </span>
-                    </span>
-                  </button>
-                )
-              })
-            )}
-          </div>
+                    </button>
+                  )
+                })
+              )}
+            </div>
 
-          <div className="border-t border-slate-300 dark:border-slate-800">
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false)
-                onNavigate?.()
-                navigate('/admin/notifications')
-              }}
-              className="w-full px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-            >
-              View all notifications
-            </button>
+            <div className="shrink-0 border-t border-slate-200 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  onNavigate?.()
+                  navigate('/admin/notifications')
+                }}
+                className="min-h-[44px] w-full px-4 py-2.5 text-center text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100"
+              >
+                View all notifications
+              </button>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   )

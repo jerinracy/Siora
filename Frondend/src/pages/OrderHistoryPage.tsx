@@ -47,7 +47,7 @@ function OrderPreviewThumb({ item }: { item: Order['items'][number] }) {
 export function OrderStatusBadge({ status }: { status: Order['status'] }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] ${orderStatusClass(status)}`}
+      className={`inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-xs font-medium ${orderStatusClass(status)}`}
     >
       {status}
     </span>
@@ -81,13 +81,13 @@ function OrderRow({ order }: { order: Order }) {
         {/* Reference, date, status */}
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
-            <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-stone-500">
+            <p className="text-xs font-medium text-stone-500">
               Order
             </p>
-            <p className="mt-0.5 truncate text-[14px] font-semibold text-onyx-black">
+            <p className="mt-0.5 truncate text-sm font-medium text-onyx-black tabular-nums">
               {order.number}
             </p>
-            <p className="mt-0.5 text-[12px] text-stone-500">{formatDate(order.createdAt)}</p>
+            <p className="mt-0.5 text-xs text-stone-500">{formatDate(order.createdAt)}</p>
           </div>
 
           <div className="flex flex-col items-start gap-2 sm:items-end">

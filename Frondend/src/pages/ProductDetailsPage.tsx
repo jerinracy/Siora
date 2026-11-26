@@ -262,9 +262,9 @@ export function ProductDetailsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
-      <nav className="mb-8 md:mb-10">
-        <ol className="flex flex-wrap items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
+    <main className="mx-auto max-w-container-max px-margin-mobile pb-16 pt-4 md:px-margin-desktop md:pb-section-gap md:pt-6">
+      <nav className="mb-6 md:mb-8" aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-on-surface-variant">
           <li>Home</li>
           <li><MaterialIcon name="chevron_right" className="text-[14px]" /></li>
           <li>Siora Collection</li>
@@ -312,9 +312,9 @@ export function ProductDetailsPage() {
           </div>
         </div>
         <div className="flex flex-col pt-0 md:pt-1">
-          <span className="mb-2 font-label-lg text-label-lg uppercase tracking-[0.3em] text-on-surface-variant">{product.brand}</span>
-          <h1 className="mb-stack-sm font-headline-lg text-2xl md:text-headline-lg italic text-onyx-black">{product.name}</h1>
-          <div className="mb-stack-md flex flex-wrap items-center gap-2">
+          <span className="mb-1.5 text-xs font-medium uppercase tracking-[0.06em] text-on-surface-variant">{product.brand}</span>
+          <h1 className="mb-2 font-headline-lg text-2xl font-medium text-onyx-black sm:text-3xl md:text-headline-lg">{product.name}</h1>
+          <div className="mb-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => {
@@ -323,7 +323,7 @@ export function ProductDetailsPage() {
                   el.scrollIntoView({ behavior: 'smooth' })
                 }
               }}
-              className="group inline-flex items-center gap-2 text-left transition hover:opacity-85"
+              className="group inline-flex min-h-[36px] items-center gap-2 text-left transition-opacity hover:opacity-85"
               aria-label={
                 reviewCount > 0
                   ? `${averageRating.toFixed(1)} out of 5 stars based on ${reviewCount} review${reviewCount === 1 ? '' : 's'}. Scroll to reviews.`
@@ -331,10 +331,10 @@ export function ProductDetailsPage() {
               }
             >
               <RatingStars rating={averageRating} sizeClass="text-sm" />
-              <span className="font-label-sm text-label-sm text-on-surface-variant transition-colors group-hover:text-onyx-black">
+              <span className="text-xs font-medium text-on-surface-variant transition-colors group-hover:text-onyx-black tabular-nums">
                 {reviewCount > 0 ? (
                   <>
-                    ({averageRating.toFixed(1)}/5) • {reviewCount} {reviewCount === 1 ? 'Review' : 'Reviews'}
+                    ({averageRating.toFixed(1)}/5) · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
                   </>
                 ) : (
                   'No reviews yet'
@@ -342,36 +342,36 @@ export function ProductDetailsPage() {
               </span>
             </button>
           </div>
-          <div className="mb-stack-lg flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-2xl font-semibold tracking-[-0.04em] text-stone-900 sm:text-[2rem]">{formatCurrency(effectivePrice)}</span>
-              {effectiveCompareAtPrice ? <span className="text-base text-stone-400 line-through">{formatCurrency(effectiveCompareAtPrice)}</span> : null}
-              {effectiveCompareAtPrice && effectiveCompareAtPrice > effectivePrice ? <span className="rounded-full bg-secondary-container px-2 py-1 text-[10px] font-medium text-on-secondary-fixed-variant">Sale</span> : null}
+              <span className="text-2xl font-medium tracking-tight text-stone-900 tabular-nums sm:text-[2rem]">{formatCurrency(effectivePrice)}</span>
+              {effectiveCompareAtPrice ? <span className="text-base text-stone-400 line-through tabular-nums">{formatCurrency(effectiveCompareAtPrice)}</span> : null}
+              {effectiveCompareAtPrice && effectiveCompareAtPrice > effectivePrice ? <span className="rounded-md bg-secondary-container px-2 py-0.5 text-xs font-medium text-on-secondary-fixed-variant">Sale</span> : null}
             </div>
             <button
-              className={`rounded-full border p-2 transition ${favorite ? 'border-champagne-gold bg-champagne-gold/10 text-champagne-gold' : 'border-outline-variant bg-white text-on-surface-variant hover:border-champagne-gold hover:text-champagne-gold'}`}
+              className={`flex h-10 w-10 items-center justify-center rounded-control border transition-colors ${favorite ? 'border-champagne-gold bg-champagne-gold/10 text-champagne-gold' : 'border-outline-variant bg-white text-on-surface-variant hover:border-champagne-gold hover:text-champagne-gold'}`}
               aria-label={favorite ? 'Remove from favorites' : 'Add to favorites'}
               onClick={() => void handleFavoriteToggle(product)}
               type="button"
             >
-              <MaterialIcon name="favorite" fill={favorite} className="text-[22px]" />
+              <MaterialIcon name="favorite" fill={favorite} className="text-[20px]" />
             </button>
           </div>
           {hasRichTextContent(effectiveDescription) ? (
             <div
-              className="siora-rich-text mb-stack-lg"
+              className="siora-rich-text mb-6"
               // Description HTML is sanitised server-side before it is stored.
               dangerouslySetInnerHTML={{ __html: effectiveDescription }}
             />
           ) : null}
-          <div className="mb-stack-lg">
+          <div className="mb-6">
             <div className="mb-3 flex items-center justify-between">
-              <label className="block font-label-lg text-label-lg uppercase tracking-wider">Select Size</label>
-              <span className={`text-xs font-medium ${effectiveStock > 0 ? 'text-emerald-700' : 'text-error'}`}>
+              <label className="block text-sm font-medium text-onyx-black">Select size</label>
+              <span className={`text-xs font-medium tabular-nums ${effectiveStock > 0 ? 'text-emerald-700' : 'text-error'}`}>
                 {effectiveStock > 0 ? `${effectiveStock} units available` : 'Out of stock'}
               </span>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {sizesList.map((item) => {
                 const matchedVariant = product.variants?.find(
                   (v) => v.name.toLowerCase() === item.toLowerCase()
@@ -380,10 +380,10 @@ export function ProductDetailsPage() {
 
                 return (
                   <button
-                    className={`px-5 py-2.5 font-label-lg text-label-lg transition-all rounded-sm flex items-center gap-2 ${
+                    className={`flex min-h-[44px] items-center gap-2 rounded-control px-4 py-2 text-sm font-medium transition-colors ${
                       selectedSize.toLowerCase() === item.toLowerCase()
-                        ? 'border-2 border-champagne-gold bg-champagne-gold/5 font-semibold text-onyx-black shadow-2xs'
-                        : 'border border-outline-variant hover:border-champagne-gold text-on-surface-variant'
+                        ? 'border-2 border-champagne-gold bg-champagne-gold/5 text-onyx-black'
+                        : 'border border-outline-variant text-on-surface-variant hover:border-champagne-gold'
                     } ${isOutOfStock ? 'opacity-50 line-through' : ''}`}
                     key={item}
                     onClick={() => {
@@ -397,20 +397,20 @@ export function ProductDetailsPage() {
               })}
             </div>
           </div>
-          <div className="mb-stack-lg flex flex-col space-y-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex shrink-0 items-center border border-outline-variant">
+          <div className="mb-6 flex flex-col space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="flex shrink-0 items-center rounded-control border border-outline-variant bg-white">
                 <button
-                  className="flex h-12 w-12 items-center justify-center hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-11 w-11 items-center justify-center rounded-l-control transition-colors hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-40"
                   disabled={isCartBusy || quantity <= 1}
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   type="button"
                 >
                   <MaterialIcon name="remove" />
                 </button>
-                <span className="w-12 text-center font-label-lg">{quantity}</span>
+                <span className="w-10 text-center text-sm font-medium tabular-nums">{quantity}</span>
                 <button
-                  className="flex h-12 w-12 items-center justify-center hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-11 w-11 items-center justify-center rounded-r-control transition-colors hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-40"
                   disabled={isCartBusy || quantity >= maxQuantity}
                   onClick={() => setQuantity(Math.min(maxQuantity, quantity + 1))}
                   type="button"
@@ -419,20 +419,20 @@ export function ProductDetailsPage() {
                 </button>
               </div>
               <Button
-                className="h-12 min-w-[160px] flex-1"
+                className="h-11 flex-1"
                 disabled={isCartBusy || !isPurchasable}
                 onClick={() => void handleAddToBag()}
               >
-                {cartAction === 'adding' ? 'Adding…' : 'Add to Bag'}
+                {cartAction === 'adding' ? 'Adding…' : 'Add to bag'}
               </Button>
             </div>
             <Button
               variant="secondary"
-              className="w-full"
+              className="h-11 w-full"
               disabled={isCartBusy || !isPurchasable}
               onClick={() => void handleBuyNow()}
             >
-              {cartAction === 'buying' ? 'Preparing checkout…' : 'Buy Now'}
+              {cartAction === 'buying' ? 'Preparing checkout…' : 'Buy now'}
             </Button>
             {!isPurchasable ? (
               <p className="text-sm text-error">
@@ -448,15 +448,15 @@ export function ProductDetailsPage() {
         </div>
       </div>
 
-      <section id="reviews" className="mt-16 border-t border-stone-200 pt-10">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <section id="reviews" className="mt-12 border-t border-stone-200 pt-8 md:mt-16 md:pt-10">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-8">
           <div>
-            <p className="mb-2 text-xs font-medium uppercase tracking-[0.22em] text-stone-500">Customer Reviews</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-stone-900">What people are saying</h2>
+            <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.06em] text-stone-500">Customer reviews</p>
+            <h2 className="text-xl font-medium tracking-tight text-stone-900 sm:text-2xl">What people are saying</h2>
           </div>
           <div className="flex items-center gap-2">
             <RatingStars rating={averageRating} sizeClass="text-[18px]" />
-            <span className="ml-1 text-sm font-medium text-stone-600">
+            <span className="ml-1 text-sm font-medium text-stone-600 tabular-nums">
               {reviewCount > 0 ? `${averageRating.toFixed(1)}/5 (${reviewCount})` : 'No reviews yet'}
             </span>
           </div>
@@ -466,7 +466,7 @@ export function ProductDetailsPage() {
           <button
             type="button"
             onClick={() => setShowReviewForm(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition hover:border-stone-400 hover:bg-stone-50"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-control border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-stone-400 hover:bg-stone-50"
           >
             <MaterialIcon name="edit" className="text-[18px]" />
             Write a review
@@ -474,16 +474,16 @@ export function ProductDetailsPage() {
         </div>
 
         {reviewsQuery.isLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton className="h-40 w-full rounded-[24px]" key={index} />
+              <Skeleton className="h-40 w-full rounded-card" key={index} />
             ))}
           </div>
         ) : null}
         {reviewsQuery.isError ? <StateView title="Could not load reviews" description="Unable to load product reviews." icon="error" /> : null}
 
         {!reviewsQuery.isLoading && reviews.length === 0 ? (
-          <div className="rounded-[24px] border border-dashed border-stone-200 bg-stone-50/50 p-8 text-center">
+          <div className="rounded-card border border-dashed border-stone-200 bg-stone-50/50 p-8 text-center">
             <MaterialIcon name="reviews" className="mx-auto mb-2 text-3xl text-stone-400" />
             <p className="text-sm font-medium text-stone-800">No reviews yet</p>
             <p className="mt-1 text-xs text-stone-500">Be the first to share your thoughts on this fragrance.</p>
@@ -491,7 +491,7 @@ export function ProductDetailsPage() {
               <button
                 type="button"
                 onClick={() => setShowReviewForm(true)}
-                className="mt-4 inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-800 transition hover:border-stone-400 hover:bg-stone-50"
+                className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-control border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-800 transition-colors hover:border-stone-400 hover:bg-stone-50"
               >
                 <MaterialIcon name="edit" className="text-[16px]" />
                 Write the first review
@@ -500,9 +500,9 @@ export function ProductDetailsPage() {
           </div>
         ) : null}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {reviews.map((review) => (
-            <article key={review.id} className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-[0_10px_24px_rgba(17,17,17,0.03)]">
+            <article key={review.id} className="rounded-card border border-stone-200 bg-white p-5 shadow-2xs">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-stone-900">{review.name}</p>

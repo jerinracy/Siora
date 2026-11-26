@@ -11,12 +11,12 @@ export function CartPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-4 md:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col gap-2 border-b border-stone-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col gap-2 border-b border-stone-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
         <div>
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-stone-500">Your bag</p>
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900 md:text-3xl">Shopping Bag</h1>
+          <p className="mb-1.5 text-xs font-medium uppercase tracking-[0.06em] text-stone-500">Your bag</p>
+          <h1 className="text-2xl font-medium tracking-tight text-stone-900 md:text-3xl">Shopping bag</h1>
         </div>
-        <span className="text-sm text-stone-500">{items.length} items</span>
+        <span className="text-sm text-stone-500 tabular-nums">{items.length} {items.length === 1 ? 'item' : 'items'}</span>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
@@ -44,21 +44,21 @@ export function CartPage() {
               <div className="min-w-0">
                 <div className="flex items-start justify-between gap-2 sm:block">
                   <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-stone-500">{item.product.brand}</p>
-                    <h2 className="mt-1 text-base font-medium text-stone-900 sm:mt-2 sm:text-lg md:text-xl">{item.product.name}</h2>
-                    <div className="mt-1 flex items-center gap-2">
-                      <span className="inline-block rounded bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-700">
+                    <p className="text-xs font-medium tracking-[0.02em] text-stone-500">{item.product.brand}</p>
+                    <h2 className="mt-1 text-base font-medium text-stone-900 sm:mt-1.5 sm:text-lg md:text-xl">{item.product.name}</h2>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <span className="inline-block rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700">
                         {item.size}
                       </span>
                       {item.quantity > 1 && (
-                        <span className="text-xs text-stone-400">
+                        <span className="text-xs text-stone-400 tabular-nums">
                           {formatCurrency(item.unitPrice ?? item.product.price)} each
                         </span>
                       )}
                     </div>
                   </div>
                   <button
-                    className="text-stone-400 transition hover:text-red-500 sm:hidden"
+                    className="-mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-control text-stone-400 transition-colors hover:bg-stone-100 hover:text-red-500 sm:hidden"
                     aria-label="Remove item"
                     onClick={() => removeFromCart(item.id)}
                     type="button"
@@ -68,25 +68,25 @@ export function CartPage() {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:mt-5 sm:justify-start">
-                  <div className="inline-flex items-center overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
+                  <div className="inline-flex items-center overflow-hidden rounded-control border border-stone-200 bg-stone-50">
                     <button
-                      className="flex h-8 w-8 items-center justify-center text-stone-600 transition hover:bg-stone-100 sm:h-9 sm:w-9"
+                      className="flex h-10 w-10 items-center justify-center text-stone-600 transition-colors hover:bg-stone-100"
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
                       type="button"
                     >
-                      <MaterialIcon name="remove" className="text-[16px] sm:text-[18px]" />
+                      <MaterialIcon name="remove" className="text-[18px]" />
                     </button>
-                    <span className="w-8 text-center text-xs font-medium text-stone-700 sm:w-10 sm:text-sm">{item.quantity}</span>
+                    <span className="w-9 text-center text-sm font-medium text-stone-700 tabular-nums">{item.quantity}</span>
                     <button
-                      className="flex h-8 w-8 items-center justify-center text-stone-600 transition hover:bg-stone-100 sm:h-9 sm:w-9"
+                      className="flex h-10 w-10 items-center justify-center text-stone-600 transition-colors hover:bg-stone-100"
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       type="button"
                     >
-                      <MaterialIcon name="add" className="text-[16px] sm:text-[18px]" />
+                      <MaterialIcon name="add" className="text-[18px]" />
                     </button>
                   </div>
 
-                  <p className="text-sm font-semibold text-stone-900 sm:hidden">
+                  <p className="text-sm font-medium text-stone-900 tabular-nums sm:hidden">
                     {formatCurrency((item.unitPrice ?? item.product.price) * item.quantity)}
                   </p>
                 </div>

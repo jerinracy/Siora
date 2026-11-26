@@ -446,6 +446,15 @@ export function StorefrontHeader() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [mobileMenuOpen])
+
   const handleSearchSubmit = (term: string) => {
     const query = term.trim()
     if (!query) return
@@ -471,9 +480,9 @@ export function StorefrontHeader() {
           />
 
           {/* Mobile Menu & Search Buttons */}
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-0.5 md:hidden">
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream"
+              className="flex h-10 w-10 items-center justify-center rounded-control text-onyx-black transition-colors hover:bg-stone-100"
               aria-label="Open navigation menu"
               onClick={() => setMobileMenuOpen(true)}
               type="button"
@@ -481,7 +490,7 @@ export function StorefrontHeader() {
               <MaterialIcon name="menu" className="text-[24px]" />
             </button>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream"
+              className="flex h-10 w-10 items-center justify-center rounded-control text-onyx-black transition-colors hover:bg-stone-100"
               aria-label="Toggle search bar"
               onClick={() => setMobileSearchOpen((prev) => !prev)}
               type="button"
@@ -494,7 +503,7 @@ export function StorefrontHeader() {
           <Link className="flex items-center justify-center justify-self-center" to="/">
             <img 
               alt="SIORA Logo" 
-              className="h-auto w-[90px] object-contain sm:w-[100px] md:w-[120px]" 
+              className="h-auto w-[88px] object-contain sm:w-[100px] md:w-[120px]" 
               decoding="async"
               fetchPriority="high"
               height={340}
@@ -504,21 +513,21 @@ export function StorefrontHeader() {
           </Link>
 
           {/* User / Bag / Wishlist Actions */}
-          <div className="flex items-center justify-end gap-3 sm:gap-4 md:gap-6">
+          <div className="flex items-center justify-end gap-1 sm:gap-2 md:gap-4">
             {isAuthenticated ? (
               <>
-                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
-                  <MaterialIcon name="favorite" className="text-[22px] sm:text-[23px]" />
+                <Link className="relative flex h-10 w-10 items-center justify-center rounded-control transition-colors duration-150 hover:bg-stone-100 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
+                  <MaterialIcon name="favorite" className="text-[22px]" />
                   {favoriteItems.length > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
+                    <span className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {favoriteItems.length}
                     </span>
                   ) : null}
                 </Link>
-                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
-                  <MaterialIcon name="shopping_bag" className="text-[22px] sm:text-[23px]" />
+                <Link className="relative flex h-10 w-10 items-center justify-center rounded-control transition-colors duration-150 hover:bg-stone-100 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
+                  <MaterialIcon name="shopping_bag" className="text-[22px]" />
                   {itemCount > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
+                    <span className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {itemCount}
                     </span>
                   ) : null}
@@ -526,22 +535,22 @@ export function StorefrontHeader() {
                 <div className="relative flex items-center justify-end">
                   <button
                     aria-label="Profile menu"
-                    className="relative transition-colors duration-150 hover:text-champagne-gold"
+                    className="relative flex h-10 w-10 items-center justify-center rounded-control transition-colors duration-150 hover:bg-stone-100 hover:text-champagne-gold"
                     onClick={() => setShowUserMenu((current) => !current)}
                     type="button"
                   >
-                    <MaterialIcon name="person" className="text-[22px] sm:text-[23px]" />
+                    <MaterialIcon name="person" className="text-[22px]" />
                   </button>
 
                   {showUserMenu ? (
-                    <div className="absolute -right-2 top-full z-50 mt-2 w-56 overflow-hidden rounded-card border border-stone-200 bg-pure-white shadow-md">
+                    <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-card border border-stone-200 bg-pure-white shadow-md">
                       <div className="border-b border-stone-100 px-4 py-3">
                         <p className="text-sm font-medium text-onyx-black">{user?.name ?? 'Customer'}</p>
-                        <p className="text-xs text-on-surface-variant">{user?.email ?? 'customer@siora.com'}</p>
+                        <p className="truncate text-xs text-on-surface-variant">{user?.email ?? 'customer@siora.com'}</p>
                       </div>
                       <div className="py-1.5">
                         <Link
-                          className="flex items-center gap-3 px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
+                          className="flex min-h-[40px] items-center gap-3 px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           to="/profile"
                           onClick={() => setShowUserMenu(false)}
                         >
@@ -549,7 +558,7 @@ export function StorefrontHeader() {
                           <span>Profile</span>
                         </Link>
                         <Link
-                          className="flex items-center gap-3 px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
+                          className="flex min-h-[40px] items-center gap-3 px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           to="/settings"
                           onClick={() => setShowUserMenu(false)}
                         >
@@ -557,7 +566,7 @@ export function StorefrontHeader() {
                           <span>Settings</span>
                         </Link>
                         <button
-                          className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
+                          className="flex min-h-[40px] w-full items-center gap-3 px-4 py-2 text-left text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           onClick={() => {
                             logout()
                             setShowUserMenu(false)
@@ -573,25 +582,25 @@ export function StorefrontHeader() {
                 </div>
               </>
             ) : (
-              <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4">
-                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
-                  <MaterialIcon name="favorite" className="text-[22px] sm:text-[23px]" />
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Link className="relative flex h-10 w-10 items-center justify-center rounded-control transition-colors duration-150 hover:bg-stone-100 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
+                  <MaterialIcon name="favorite" className="text-[22px]" />
                   {favoriteItems.length > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
+                    <span className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {favoriteItems.length}
                     </span>
                   ) : null}
                 </Link>
-                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
-                  <MaterialIcon name="shopping_bag" className="text-[22px] sm:text-[23px]" />
+                <Link className="relative flex h-10 w-10 items-center justify-center rounded-control transition-colors duration-150 hover:bg-stone-100 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
+                  <MaterialIcon name="shopping_bag" className="text-[22px]" />
                   {itemCount > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
+                    <span className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {itemCount}
                     </span>
                   ) : null}
                 </Link>
                 <button
-                  className="rounded-control border border-stone-200 px-3.5 py-1.5 text-xs font-medium text-onyx-black transition-colors duration-150 hover:border-stone-400 sm:px-4 sm:py-2"
+                  className="ml-1 rounded-control border border-stone-200 px-3 py-2 text-xs font-medium text-onyx-black transition-colors duration-150 hover:border-stone-400 sm:px-4"
                   onClick={() => {
                     setAuthMode('login')
                     setShowAuthModal(true)
@@ -608,23 +617,24 @@ export function StorefrontHeader() {
         {/* Mobile Search Expandable Bar */}
         {mobileSearchOpen ? (
           <div className="border-b border-[#d8d3c8] bg-ivory-cream/70 px-margin-mobile py-2.5 md:hidden">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               <ProductSearchField
                 autoFocus
-                className="flex-1 rounded-full border border-[#d8d3c8] bg-pure-white px-3.5 py-2 shadow-sm"
+                className="flex-1 rounded-control border border-stone-200 bg-pure-white px-3.5 py-2.5 shadow-2xs"
                 iconClassName="shrink-0 text-[18px] text-onyx-black/70"
                 inputClassName="ml-2 w-full border-none bg-transparent text-sm text-[#2f2f2f] outline-none ring-0 placeholder:text-xs placeholder:text-on-surface-variant/80"
                 onChange={setSearchTerm}
                 onSearch={handleSearchSubmit}
-                placeholder="Search for a scent or brand..."
+                placeholder="Search fragrances or brands"
                 value={searchTerm}
               />
               <button
                 type="button"
+                aria-label="Close search"
                 onClick={() => setMobileSearchOpen(false)}
-                className="ml-1 text-xs uppercase text-on-surface-variant"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-on-surface-variant transition-colors hover:bg-stone-200/60"
               >
-                <MaterialIcon name="close" className="text-[18px]" />
+                <MaterialIcon name="close" className="text-[20px]" />
               </button>
             </div>
           </div>
@@ -691,11 +701,11 @@ export function StorefrontHeader() {
           onClick={() => setMobileMenuOpen(false)}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-full max-w-xs flex-col bg-[#fffdfa] shadow-2xl transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 flex h-[100dvh] w-[85vw] max-w-xs flex-col bg-[#fffdfa] shadow-2xl transition-transform duration-300 ease-siora ${
             mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[#e7ddcf] p-5">
+          <div className="flex items-center justify-between border-b border-[#e7ddcf] px-5 py-4">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
               <img
                 alt="SIORA Logo"
@@ -709,29 +719,29 @@ export function StorefrontHeader() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-onyx-black/70 transition hover:bg-[#f2e6d8] hover:text-onyx-black"
+              className="flex h-10 w-10 items-center justify-center rounded-control text-onyx-black/70 transition-colors hover:bg-stone-100 hover:text-onyx-black"
               aria-label="Close menu"
             >
               <MaterialIcon name="close" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-6 overflow-y-auto p-5 custom-scrollbar">
+          <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 custom-scrollbar">
             {/* Search in Drawer */}
             <ProductSearchField
-              className="rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-sm"
+              className="rounded-control border border-stone-200 bg-pure-white px-3.5 py-2.5 shadow-2xs"
               enabled={mobileMenuOpen}
               iconClassName="shrink-0 text-[18px] text-onyx-black/60"
               inputClassName="ml-2 w-full bg-transparent text-sm text-onyx-black outline-none placeholder:text-on-surface-variant/70"
               onChange={setSearchTerm}
               onNavigate={() => setMobileMenuOpen(false)}
               onSearch={handleSearchSubmit}
-              placeholder="Search for a scent..."
+              placeholder="Search fragrances"
               value={searchTerm}
             />
 
             {/* Navigation Links */}
-            <nav className="space-y-1.5">
+            <nav className="space-y-1">
               {navItems.map((item) => {
                 const active = isNavItemActive(item, location)
                 const hasChildren = item.label === 'Siora Collection'
@@ -741,17 +751,17 @@ export function StorefrontHeader() {
                     <Link
                       to={item.to}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 font-label-sm text-sm uppercase tracking-[0.16em] transition-colors ${
+                      className={`flex min-h-[44px] items-center justify-between rounded-control px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         active
-                          ? 'bg-champagne-gold/15 font-semibold text-onyx-black'
-                          : 'text-on-surface-variant hover:bg-[#f6efe5] hover:text-onyx-black'
+                          ? 'bg-champagne-gold/15 text-onyx-black'
+                          : 'text-on-surface-variant hover:bg-stone-100/70 hover:text-onyx-black'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <MaterialIcon name="chevron_right" className="text-sm opacity-50" />
+                      <MaterialIcon name="chevron_right" className="text-[18px] opacity-50" />
                     </Link>
                     {hasChildren ? (
-                      <div className="ml-3 space-y-1 border-l-2 border-[#e7ddcf] pl-3">
+                      <div className="ml-3 space-y-0.5 border-l border-[#e7ddcf] pl-3">
                         {categoriesQuery.isLoading ? <p className="px-3 py-2 text-xs text-on-surface-variant">Loading categories...</p> : null}
                         {categoriesQuery.isError ? <p className="px-3 py-2 text-xs text-red-600">Unable to load categories.</p> : null}
                         {!categoriesQuery.isLoading && !categoriesQuery.isError && categoryItems.length === 0 ? <p className="px-3 py-2 text-xs text-on-surface-variant">No categories available.</p> : null}
@@ -760,7 +770,7 @@ export function StorefrontHeader() {
                             key={child.id}
                             to={child.to}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center justify-between rounded-xl px-3 py-2 text-xs uppercase tracking-[0.16em] text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                            className="flex min-h-[40px] items-center justify-between rounded-control px-3 py-2 text-xs font-medium text-on-surface-variant transition-colors hover:bg-stone-100/70 hover:text-onyx-black"
                           >
                             <span>{child.label}</span>
                           </Link>
@@ -774,25 +784,25 @@ export function StorefrontHeader() {
           </div>
 
           {/* Drawer Bottom Actions */}
-          <div className="border-t border-[#e7ddcf] bg-[#faf6ef] p-5">
+          <div className="border-t border-[#e7ddcf] bg-[#faf6ef] p-4">
             {isAuthenticated ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-champagne-gold text-sm font-bold text-pure-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-control bg-champagne-gold text-sm font-medium text-pure-white">
                     {user?.name?.[0] ?? 'C'}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-onyx-black">{user?.name ?? 'Customer'}</p>
+                    <p className="truncate text-sm font-medium text-onyx-black">{user?.name ?? 'Customer'}</p>
                     <p className="truncate text-xs text-on-surface-variant">{user?.email}</p>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2 pt-2">
+                <div className="grid grid-cols-2 gap-2 pt-1">
                   <Link
                     to="/settings"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#d8d3c8] bg-pure-white py-2.5 text-xs font-medium uppercase tracking-wider text-onyx-black"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-control border border-[#d8d3c8] bg-pure-white py-2 text-xs font-medium text-onyx-black transition-colors hover:bg-stone-50"
                   >
-                    <MaterialIcon name="settings" className="text-sm" />
+                    <MaterialIcon name="settings" className="text-[16px]" />
                     Settings
                   </Link>
                   <button
@@ -801,9 +811,9 @@ export function StorefrontHeader() {
                       logout()
                       setMobileMenuOpen(false)
                     }}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-pure-white py-2.5 text-xs font-medium uppercase tracking-wider text-red-600"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-control border border-red-200 bg-pure-white py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50"
                   >
-                    <MaterialIcon name="logout" className="text-sm" />
+                    <MaterialIcon name="logout" className="text-[16px]" />
                     Logout
                   </button>
                 </div>
@@ -816,10 +826,10 @@ export function StorefrontHeader() {
                   setAuthMode('login')
                   setShowAuthModal(true)
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-onyx-black py-3 text-xs font-semibold uppercase tracking-[0.2em] text-pure-white transition hover:bg-champagne-gold hover:text-onyx-black"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-control bg-onyx-black py-2.5 text-sm font-medium text-pure-white transition-colors hover:bg-stone-800"
               >
-                <MaterialIcon name="login" className="text-sm" />
-                Login / Sign Up
+                <MaterialIcon name="login" className="text-[18px]" />
+                Login / Sign up
               </button>
             )}
           </div>
@@ -840,7 +850,7 @@ export function StorefrontLayout() {
   return (
     <div className="min-h-screen bg-ivory-cream text-onyx-black">
       <StorefrontHeader />
-      <div className="pt-[120px]" key={location.pathname}>
+      <div className="pt-[68px] md:pt-[120px]" key={location.pathname}>
         <Suspense fallback={<PageSkeleton />}>
           <div className="siora-page-enter">
             <Outlet />
@@ -851,7 +861,7 @@ export function StorefrontLayout() {
       <footer className="mt-10 border-t border-white/10 bg-[#0f0f0f] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-margin-mobile py-10 md:px-margin-desktop lg:flex-row lg:justify-between">
           <div className="max-w-md space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-white/90">
+            <h3 className="text-sm font-medium uppercase tracking-[0.08em] text-white/90">
               {footer.brandTitle}
             </h3>
             <p className="text-sm leading-7 text-white/70">
