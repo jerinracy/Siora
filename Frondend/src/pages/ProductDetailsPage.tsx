@@ -277,12 +277,12 @@ export function ProductDetailsPage() {
           <button
             type="button"
             aria-label="View full size image"
-            className="group relative mx-auto block aspect-[4/5] w-full max-w-[360px] cursor-zoom-in overflow-hidden bg-pure-white shadow-[0_12px_30px_rgba(17,17,17,0.04)]"
+            className="group relative mx-auto block aspect-[4/5] w-full max-w-[360px] cursor-zoom-in overflow-hidden rounded-card bg-pure-white shadow-[0_12px_30px_rgba(17,17,17,0.04)]"
             onClick={openLightbox}
           >
             <SmartImage
               alt={product.name}
-              className="h-full w-full transition-all duration-500 group-hover:scale-105"
+              className="h-full w-full transition-opacity duration-300 group-hover:opacity-95"
               eager
               imgClassName="h-full w-full object-cover"
               src={displayImage}
@@ -558,7 +558,7 @@ export function ProductDetailsPage() {
                         key={value}
                         type="button"
                         onClick={() => setRating(value)}
-                        className="transition hover:scale-105"
+                        className="transition-colors hover:text-champagne-gold"
                         aria-label={`Rate ${value} star${value > 1 ? 's' : ''}`}
                       >
                         <MaterialIcon name={value <= rating ? 'star' : 'star_border'} fill={value <= rating ? true : false} className="text-[28px]" />

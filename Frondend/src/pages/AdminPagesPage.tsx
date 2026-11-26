@@ -219,7 +219,7 @@ export function AdminPagesPage() {
             <MessageSquare size={14} />
             <span>Customer Inquiries</span>
             {unreadInquiriesCount > 0 ? (
-              <span className="rounded-full bg-emerald-600 px-1.5 py-0.2 text-[10px] font-bold text-white animate-pulse">
+              <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-medium text-white">
                 {unreadInquiriesCount} new
               </span>
             ) : (
@@ -525,7 +525,7 @@ export function AdminPagesPage() {
                       <td className="px-3.5 py-2.5">
                         {!inquiry.isRead ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                             Unread
                           </span>
                         ) : (

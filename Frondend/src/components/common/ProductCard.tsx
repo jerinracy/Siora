@@ -13,23 +13,23 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
   return (
     <article className="perfume-card group relative bg-pure-white">
       <Link to={`/products/${product.slug}`} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden bg-surface-container-low">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-card bg-surface-container-low">
           <SmartImage
             alt={product.name}
-            className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full transition-opacity duration-300 group-hover:opacity-95"
             imgClassName="h-full w-full object-cover"
             src={product.imageUrl}
           />
         </div>
       </Link>
-      <div className="space-y-2 pt-4">
-        <div className="flex items-start justify-between gap-4">
+      <div className="space-y-1.5 pt-3.5">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">{product.brand}</p>
-            <h3 className="font-headline-md text-[22px] leading-7 text-onyx-black">{product.name}</h3>
+            <p className="text-xs font-medium tracking-[0.02em] text-on-surface-variant">{product.brand}</p>
+            <h3 className="font-headline-md text-xl leading-6 text-onyx-black">{product.name}</h3>
           </div>
           <button
-            className={`transition-colors ${favorite ? 'text-champagne-gold' : 'text-on-surface-variant hover:text-champagne-gold'}`}
+            className={`p-1 transition-colors ${favorite ? 'text-champagne-gold' : 'text-on-surface-variant hover:text-champagne-gold'}`}
             aria-label={favorite ? 'Remove from wishlist' : 'Add to wishlist'}
             onClick={(event) => {
               event.preventDefault()
@@ -41,8 +41,8 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
             <MaterialIcon name="favorite" fill={favorite} />
           </button>
         </div>
-        <p className="font-body-md text-body-md text-on-surface-variant">{product.concentration}</p>
-        <p className="text-base font-medium tracking-[0.02em] text-stone-900">{formatCurrency(product.price)}</p>
+        <p className="font-body-md text-sm text-stone-500">{product.concentration}</p>
+        <p className="text-base font-medium tracking-tight text-stone-900 tabular-nums">{formatCurrency(product.price)}</p>
       </div>
     </article>
   )

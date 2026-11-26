@@ -62,7 +62,7 @@ export function HomePage() {
   return (
     <main>
       <section className="mx-auto max-w-container-max px-margin-mobile pt-4 md:px-margin-desktop md:pt-6">
-        <div className="siora-hero-frame relative aspect-[1.91/1] w-full max-h-[582px] min-h-[322px] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-siora md:min-h-[462px]">
+        <div className="siora-hero-frame relative aspect-[1.91/1] w-full max-h-[580px] min-h-[320px] overflow-hidden rounded-2xl border border-[#d8d3c8] bg-onyx-black shadow-xs md:min-h-[460px]">
           <Swiper
             autoplay={{ delay: 5500, disableOnInteraction: true, pauseOnMouseEnter: true }}
             className="h-full"
@@ -88,12 +88,12 @@ export function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-onyx-black/70 via-onyx-black/15 to-transparent" />
                   <div className="absolute inset-y-0 left-0 flex w-full items-center px-8 md:px-14">
-                    <div className="max-w-xl space-y-5">
-                      <span className="block font-label-lg text-label-lg uppercase tracking-[0.32em] text-champagne-gold">{slide.eyebrow}</span>
-                      <h1 className="font-display-lg text-4xl leading-tight text-pure-white md:text-6xl">{slide.title}</h1>
+                    <div className="max-w-xl space-y-4">
+                      <span className="block text-xs font-medium uppercase tracking-[0.08em] text-[#d4af37]">{slide.eyebrow}</span>
+                      <h1 className="font-display-lg text-4xl leading-tight text-pure-white md:text-6xl font-medium">{slide.title}</h1>
                       {hasSliderCta(slide) ? (
                         <Link
-                          className="inline-block bg-pure-white px-8 py-3 font-label-lg text-label-lg uppercase tracking-widest text-onyx-black transition-all duration-300 hover:bg-champagne-gold hover:text-pure-white"
+                          className="inline-block rounded-control bg-pure-white px-6 py-2.5 text-sm font-medium text-onyx-black transition-colors duration-150 hover:bg-stone-100"
                           to={resolveSliderDestination(slide, slideLookup).to}
                         >
                           {resolveSliderDestination(slide, slideLookup).label}
@@ -107,7 +107,7 @@ export function HomePage() {
           </Swiper>
           <button
             type="button"
-            className="absolute left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/15 text-pure-white backdrop-blur-sm transition-colors hover:bg-white hover:text-onyx-black md:flex"
+            className="absolute left-5 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/10 text-pure-white backdrop-blur-sm transition-colors hover:bg-white hover:text-onyx-black md:flex"
             aria-label="Previous slide"
             onClick={() => swiperRef.current?.slidePrev()}
           >
@@ -115,18 +115,18 @@ export function HomePage() {
           </button>
           <button
             type="button"
-            className="absolute right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/15 text-pure-white backdrop-blur-sm transition-colors hover:bg-white hover:text-onyx-black md:flex"
+            className="absolute right-5 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/10 text-pure-white backdrop-blur-sm transition-colors hover:bg-white hover:text-onyx-black md:flex"
             aria-label="Next slide"
             onClick={() => swiperRef.current?.slideNext()}
           >
             <MaterialIcon name="chevron_right" />
           </button>
-          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2.5">
+          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2">
             {heroSlides.map((slide, index) => (
               <button
                 type="button"
                 aria-label={`Go to slide ${index + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${index === activeSlide ? 'w-8 bg-pure-white' : 'w-2 bg-pure-white/55'}`}
+                className={`h-1.5 rounded-full transition-all duration-200 ${index === activeSlide ? 'w-6 bg-pure-white' : 'w-1.5 bg-pure-white/50'}`}
                 key={slide.id}
                 onClick={() => swiperRef.current?.slideToLoop(index)}
               />
@@ -137,44 +137,44 @@ export function HomePage() {
 
       <section className="mx-auto max-w-container-max px-margin-mobile py-section-gap md:px-margin-desktop">
         <div className="mb-stack-lg border-b border-outline-variant/30 pb-stack-md">
-          <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">Featured Collections</p>
-          <h2 className="mt-2 font-headline-lg text-headline-lg text-onyx-black">Curated for every signature mood</h2>
+          <p className="text-xs font-medium uppercase tracking-[0.06em] text-stone-500">Featured collections</p>
+          <h2 className="mt-1.5 font-headline-lg text-3xl font-medium text-onyx-black md:text-4xl">Curated for every signature mood</h2>
         </div>
         <div className="grid gap-gutter md:grid-cols-2">
-          <Link className="group relative aspect-[1.95/1] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" to="/products?gender=men">
+          <Link className="group relative aspect-[1.95/1] overflow-hidden rounded-card border border-stone-200/90 bg-onyx-black shadow-xs transition-colors duration-150" to="/products?gender=men">
             <HomePageMedia
               alt="For Men collection"
               autoPlay
-              className="h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover opacity-70 transition-opacity duration-300 group-hover:opacity-80"
               loop
               muted
               src={menSectionImage}
             />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-8">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-7">
               <div>
-                <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">Collections</p>
-                <h3 className="mt-2 font-headline-lg text-headline-lg text-pure-white">For Men</h3>
-                <span className="mt-4 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-pure-white backdrop-blur-sm">
-                  Explore Collection
+                <p className="text-xs font-medium uppercase tracking-[0.06em] text-[#d4af37]">Collections</p>
+                <h3 className="mt-1 font-headline-lg text-2xl font-medium text-pure-white md:text-3xl">For Men</h3>
+                <span className="mt-3.5 inline-flex rounded-control border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-pure-white backdrop-blur-sm transition-colors hover:bg-white/20">
+                  Explore collection
                 </span>
               </div>
             </div>
           </Link>
-          <Link className="group relative aspect-[1.95/1] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" to="/products?gender=women">
+          <Link className="group relative aspect-[1.95/1] overflow-hidden rounded-card border border-stone-200/90 bg-onyx-black shadow-xs transition-colors duration-150" to="/products?gender=women">
             <HomePageMedia
               alt="For Women collection"
               autoPlay
-              className="h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover opacity-70 transition-opacity duration-300 group-hover:opacity-80"
               loop
               muted
               src={womenSectionImage}
             />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-8">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-7">
               <div>
-                <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">Collections</p>
-                <h3 className="mt-2 font-headline-lg text-headline-lg text-pure-white">For Women</h3>
-                <span className="mt-4 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-pure-white backdrop-blur-sm">
-                  Explore Collection
+                <p className="text-xs font-medium uppercase tracking-[0.06em] text-[#d4af37]">Collections</p>
+                <h3 className="mt-1 font-headline-lg text-2xl font-medium text-pure-white md:text-3xl">For Women</h3>
+                <span className="mt-3.5 inline-flex rounded-control border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-pure-white backdrop-blur-sm transition-colors hover:bg-white/20">
+                  Explore collection
                 </span>
               </div>
             </div>

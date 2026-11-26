@@ -59,9 +59,9 @@ export function AdminSidebar({ mobileOpen, onClose, collapsed, onToggleCollapsed
       >
         <div className={`mb-8 flex items-center ${collapsed ? 'flex-col gap-4' : 'justify-between gap-4'}`}>
           <div className={collapsed ? 'text-center' : ''}>
-            <p className="text-sm uppercase tracking-[0.4em] text-slate-600 dark:text-slate-400">SIORA</p>
+            <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">Siora</p>
             {!collapsed ? (
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight">Admin Studio</h1>
+              <h1 className="mt-1 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">Admin Studio</h1>
             ) : null}
           </div>
           <button
@@ -69,11 +69,11 @@ export function AdminSidebar({ mobileOpen, onClose, collapsed, onToggleCollapsed
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={onToggleCollapsed}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:border-slate-300 hover:bg-slate-200 hover:text-slate-950 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
             <ChevronLeft
               size={16}
-              className={`transition-transform duration-300 ${collapsed ? 'rotate-180' : ''}`}
+              className={`transition-transform duration-200 ${collapsed ? 'rotate-180' : ''}`}
             />
           </button>
         </div>
@@ -86,12 +86,12 @@ export function AdminSidebar({ mobileOpen, onClose, collapsed, onToggleCollapsed
                 to={item.to}
                 title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
-                  `flex items-center rounded-3xl py-2.5 text-sm font-medium transition-all duration-200 ${
+                  `flex items-center rounded-lg py-2 text-sm font-medium transition-colors duration-150 ${
                     collapsed ? 'justify-center px-0' : 'gap-3 px-3'
                   } ${
                     isActive
-                      ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/10 dark:bg-slate-100 dark:text-slate-950'
-                      : 'text-slate-700 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                      ? 'bg-slate-900 text-white shadow-xs dark:bg-slate-100 dark:text-slate-950'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
                   }`
                 }
               >
@@ -115,16 +115,16 @@ export function AdminSidebar({ mobileOpen, onClose, collapsed, onToggleCollapsed
             mobileOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="mb-8 flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-slate-600 dark:text-slate-400">SIORA</p>
-              <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">Admin Menu</h2>
+              <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">Siora</p>
+              <h2 className="mt-1 text-lg font-semibold tracking-tight text-slate-950 dark:text-slate-100">Admin Menu</h2>
             </div>
-            <button type="button" onClick={onClose} className="rounded-full p-2 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+            <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
               <ChevronLeft size={18} />
             </button>
           </div>
-          <nav className="flex flex-col gap-2">
+          <nav className="flex flex-col gap-1">
             {items.map((item) => {
               const Icon = item.icon
               return (
@@ -133,10 +133,10 @@ export function AdminSidebar({ mobileOpen, onClose, collapsed, onToggleCollapsed
                   to={item.to}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-3xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                       isActive
-                        ? 'bg-slate-900 text-white shadow-lg dark:bg-slate-100 dark:text-slate-950'
-                        : 'text-slate-700 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                        ? 'bg-slate-900 text-white shadow-xs dark:bg-slate-100 dark:text-slate-950'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
                     }`
                   }
                 >

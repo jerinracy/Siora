@@ -1,0 +1,73 @@
+name: Deploy Siora (VM)
+
+on:
+  push:
+    branches: [feature/multiple_page_update, main]
+  workflow_dispatch:
+
+jobs:
+  build-push-deploy:
+    runs-on: [self-hosted, Linux, sifat-server]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set version
+        id: version
+        run: |
+          # Short SHA is immutable; DOCKER.md says do not rely on "latest" alone.
+          # Compose on the VM is pinned to this tag via APP_VERSION in ~/siora/.env.docker.
+          VERSION=$(git rev-parse --short HEAD)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building siora images at $VERSION"
+
+      - name: Login to Docker Hub
+        run: |
+          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Build images
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          docker compose --env-file .env.docker build || true
+          # .env.docker is gitignored and does not exist in CI workspace;
+          # build with explicit env vars instead when missing.
+          if [ ! -f .env.docker ]; then
+            export DOCKERHUB_USERNAME="${{ secrets.DOCKERHUB_USERNAME }}"
+            export APP_VERSION="${{ steps.version.outputs.version }}"
+            export VITE_API_BASE_URL=/api
+            docker build -f Dockerfile -t "${DOCKERHUB_USERNAME}/siora-backend:${APP_VERSION}" ./Backend
+            docker build -f Frondend/Dockerfile -t "${DOCKERHUB_USERNAME}/siora-frontend:${APP_VERSION}" ./Frondend
+          fi
+
+      - name: Push images
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          docker push "${DOCKERHUB_USERNAME}/siora-backend:${APP_VERSION}"
+          docker push "${DOCKERHUB_USERNAME}/siora-frontend:${APP_VERSION}"
+          docker tag "${DOCKERHUB_USERNAME}/siora-backend:${APP_VERSION}" "${DOCKERHUB_USERNAME}/siora-backend:latest"
+          docker tag "${DOCKERHUB_USERNAME}/siora-frontend:${APP_VERSION}" "${DOCKERHUB_USERNAME}/siora-frontend:latest"
+          docker push "${DOCKERHUB_USERNAME}/siora-backend:latest"
+          docker push "${DOCKERHUB_USERNAME}/siora-frontend:latest"
+
+      - name: Deploy on VM (runner *is* the VM)
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd ~/siora
+          cp "$GITHUB_WORKSPACE/compose.prod.yaml" ./compose.prod.yaml
+          # Pin the deployment to the just-built version; secrets stay in ~/siora/.env.docker.
+          sed -i "s/^APP_VERSION=.*/APP_VERSION=${APP_VERSION}/" .env.docker
+          docker compose -f compose.prod.yaml --env-file .env.docker pull
+          docker compose -f compose.prod.yaml --env-file .env.docker up -d
+          docker compose -f compose.prod.yaml --env-file .env.docker ps
+          # Host nginx already proxies https://siora.store -> 127.0.0.1:8080;
+          # no nginx change is needed unless compose ports/hosts change.
+          sleep 10
+          curl -fsS http://127.0.0.1:8080/healthz
+          curl -fsS http://127.0.0.1:8080/api/categories >/dev/null
+          echo "Deploy OK: https://siora.store (host nginx -> :8080)"

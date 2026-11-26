@@ -164,20 +164,20 @@ const loginForm = useForm<LoginValues>({
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[#111111]/70 px-4 py-6 backdrop-blur-[2px]">
-      <div className="relative my-auto max-h-[calc(100vh-3rem)] w-full max-w-md overflow-y-auto rounded-[28px] border border-white/10 bg-[#2b2b2b] p-7 shadow-[0_30px_80px_rgba(0,0,0,0.45)] md:p-8">
+    <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-stone-900/60 px-4 py-6 backdrop-blur-[2px]">
+      <div className="relative my-auto max-h-[calc(100vh-3rem)] w-full max-w-md overflow-y-auto rounded-modal border border-stone-700/60 bg-[#181715] p-6 shadow-2xl md:p-8">
         <button
           aria-label="Close auth modal"
-          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-lg text-white/80 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-control bg-white/5 text-lg text-white/70 transition hover:bg-white/10 hover:text-white"
           onClick={onClose}
           type="button"
         >
           ×
         </button>
 
-        <div className="mb-7 text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.38em] text-champagne-gold">Siora</p>
-          <h2 className="mt-3 text-3xl font-semibold text-white">
+        <div className="mb-6 text-center">
+          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#d4af37]">Siora</p>
+          <h2 className="mt-2 text-2xl font-medium text-white">
             {showForgotPassword
               ? forgotPasswordSent
                 ? 'Email sent'
@@ -190,20 +190,20 @@ const loginForm = useForm<LoginValues>({
 
         {showForgotPassword ? (
           forgotPasswordSent ? (
-            <div className="space-y-6 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-champagne-gold/10">
-                <MaterialIcon className="text-3xl text-champagne-gold" name="mark_email_read" />
+            <div className="space-y-5 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-control bg-[#d4af37]/10">
+                <MaterialIcon className="text-2xl text-[#d4af37]" name="mark_email_read" />
               </div>
-              <div className="space-y-3">
-                <p className="text-sm leading-relaxed text-white/70">
-                  An password reset email is send to you email. Check inbox.
+              <div className="space-y-2">
+                <p className="text-sm leading-relaxed text-white/80">
+                  A password reset email has been sent to your email. Please check your inbox.
                 </p>
                 <p className="text-xs text-white/50">
                   Didn&apos;t receive it? Check your spam folder or try again with the correct email address.
                 </p>
               </div>
               <button
-                className="w-full rounded-xl bg-champagne-gold px-4 py-3 text-sm font-medium uppercase tracking-[0.2em] text-onyx-black transition hover:bg-[#d9ba78]"
+                className="w-full rounded-control bg-[#d4af37] px-4 py-2.5 text-sm font-medium text-onyx-black transition hover:bg-[#e0be4d]"
                 onClick={onClose}
                 type="button"
               >
@@ -507,18 +507,18 @@ export function StorefrontHeader() {
           <div className="flex items-center justify-end gap-3 sm:gap-4 md:gap-6">
             {isAuthenticated ? (
               <>
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
+                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
                   <MaterialIcon name="favorite" className="text-[22px] sm:text-[23px]" />
                   {favoriteItems.length > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
+                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {favoriteItems.length}
                     </span>
                   ) : null}
                 </Link>
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
+                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
                   <MaterialIcon name="shopping_bag" className="text-[22px] sm:text-[23px]" />
                   {itemCount > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
+                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {itemCount}
                     </span>
                   ) : null}
@@ -526,7 +526,7 @@ export function StorefrontHeader() {
                 <div className="relative flex items-center justify-end">
                   <button
                     aria-label="Profile menu"
-                    className="relative transition-all duration-300 hover:text-champagne-gold"
+                    className="relative transition-colors duration-150 hover:text-champagne-gold"
                     onClick={() => setShowUserMenu((current) => !current)}
                     type="button"
                   >
@@ -534,14 +534,14 @@ export function StorefrontHeader() {
                   </button>
 
                   {showUserMenu ? (
-                    <div className="absolute -right-2 top-full z-50 mt-3 w-56 overflow-hidden rounded-[22px] border border-[#e7ddcf] bg-pure-white shadow-[0_20px_45px_rgba(17,17,17,0.12)]">
-                      <div className="border-b border-[#f1e7dc] px-4 py-3">
+                    <div className="absolute -right-2 top-full z-50 mt-2 w-56 overflow-hidden rounded-card border border-stone-200 bg-pure-white shadow-md">
+                      <div className="border-b border-stone-100 px-4 py-3">
                         <p className="text-sm font-medium text-onyx-black">{user?.name ?? 'Customer'}</p>
                         <p className="text-xs text-on-surface-variant">{user?.email ?? 'customer@siora.com'}</p>
                       </div>
-                      <div className="py-2">
+                      <div className="py-1.5">
                         <Link
-                          className="flex items-center gap-3 px-4 py-3 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                          className="flex items-center gap-3 px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           to="/profile"
                           onClick={() => setShowUserMenu(false)}
                         >
@@ -549,7 +549,7 @@ export function StorefrontHeader() {
                           <span>Profile</span>
                         </Link>
                         <Link
-                          className="flex items-center gap-3 px-4 py-3 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                          className="flex items-center gap-3 px-4 py-2 text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           to="/settings"
                           onClick={() => setShowUserMenu(false)}
                         >
@@ -557,7 +557,7 @@ export function StorefrontHeader() {
                           <span>Settings</span>
                         </Link>
                         <button
-                          className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                          className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-on-surface-variant transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           onClick={() => {
                             logout()
                             setShowUserMenu(false)
@@ -574,24 +574,24 @@ export function StorefrontHeader() {
               </>
             ) : (
               <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4">
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
+                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
                   <MaterialIcon name="favorite" className="text-[22px] sm:text-[23px]" />
                   {favoriteItems.length > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
+                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {favoriteItems.length}
                     </span>
                   ) : null}
                 </Link>
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
+                <Link className="relative transition-colors duration-150 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
                   <MaterialIcon name="shopping_bag" className="text-[22px] sm:text-[23px]" />
                   {itemCount > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
+                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white tabular-nums">
                       {itemCount}
                     </span>
                   ) : null}
                 </Link>
                 <button
-                  className="rounded-full border border-[#d8d3c8] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-onyx-black transition-colors duration-300 hover:border-champagne-gold hover:text-champagne-gold sm:px-4 sm:py-2 sm:text-xs"
+                  className="rounded-control border border-stone-200 px-3.5 py-1.5 text-xs font-medium text-onyx-black transition-colors duration-150 hover:border-stone-400 sm:px-4 sm:py-2"
                   onClick={() => {
                     setAuthMode('login')
                     setShowAuthModal(true)
@@ -646,29 +646,29 @@ export function StorefrontHeader() {
               return (
                 <li className="group relative" key={item.label}>
                   <Link
-                    className={`flex items-center gap-2 border-b-2 pb-1.5 font-label-sm text-label-sm uppercase tracking-[0.18em] transition-colors duration-300 ${
+                    className={`flex items-center gap-1.5 border-b-2 pb-1.5 text-xs font-medium uppercase tracking-[0.04em] transition-colors duration-150 ${
                       active
                         ? 'border-champagne-gold text-onyx-black'
-                        : 'border-transparent text-on-surface-variant hover:border-champagne-gold hover:text-onyx-black'
+                        : 'border-transparent text-stone-600 hover:border-stone-400 hover:text-onyx-black'
                     }`}
                     to={item.to}
                   >
                     <span>{item.label}</span>
-                    {hasChildren ? <MaterialIcon name="expand_more" className="text-[18px]" /> : null}
+                    {hasChildren ? <MaterialIcon name="expand_more" className="text-[16px]" /> : null}
                   </Link>
                   {hasChildren ? (
-                    <div className="invisible absolute left-0 top-full z-20 mt-3 w-52 rounded-[22px] border border-[#e7ddcf] bg-gradient-to-br from-[#fffdf9] via-[#fcf7ef] to-[#f8efe2] p-2.5 opacity-0 shadow-[0_20px_45px_rgba(17,17,17,0.12)] transition-all duration-300 group-hover:visible group-hover:opacity-100">
-                      {categoriesQuery.isLoading ? <p className="px-3 py-2 text-xs text-on-surface-variant">Loading categories...</p> : null}
+                    <div className="invisible absolute left-0 top-full z-20 mt-2 w-52 rounded-card border border-stone-200 bg-white p-2 opacity-0 shadow-md transition-opacity duration-150 group-hover:visible group-hover:opacity-100">
+                      {categoriesQuery.isLoading ? <p className="px-3 py-2 text-xs text-stone-500">Loading categories...</p> : null}
                       {categoriesQuery.isError ? <p className="px-3 py-2 text-xs text-red-600">Unable to load categories.</p> : null}
-                      {!categoriesQuery.isLoading && !categoriesQuery.isError && categoryItems.length === 0 ? <p className="px-3 py-2 text-xs text-on-surface-variant">No categories available.</p> : null}
+                      {!categoriesQuery.isLoading && !categoriesQuery.isError && categoryItems.length === 0 ? <p className="px-3 py-2 text-xs text-stone-500">No categories available.</p> : null}
                       {categoryItems.map((child) => (
                         <Link
-                          className="flex items-center justify-between rounded-2xl px-3 py-3 text-sm uppercase tracking-[0.18em] text-on-surface-variant transition-all duration-200 hover:bg-[#f2e6d8] hover:text-onyx-black"
+                          className="flex items-center justify-between rounded-control px-3 py-2 text-xs font-medium uppercase tracking-[0.03em] text-stone-700 transition-colors hover:bg-stone-50 hover:text-onyx-black"
                           key={child.id}
                           to={child.to}
                         >
                           <span>{child.label}</span>
-                          <MaterialIcon name="arrow_forward" className="text-[15px] opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100" />
+                          <MaterialIcon name="arrow_forward" className="text-[14px] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
                         </Link>
                       ))}
                     </div>

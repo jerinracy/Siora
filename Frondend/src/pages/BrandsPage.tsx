@@ -19,8 +19,8 @@ export function BrandsPage() {
         </div>
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
-            <div key={index} className="rounded-[28px] border border-stone-200 bg-white p-5">
-              <Skeleton className="mb-5 h-20 w-20 rounded-2xl" />
+            <div key={index} className="rounded-card border border-stone-200 bg-white p-5">
+              <Skeleton className="mb-5 h-20 w-20 rounded-xl" />
               <Skeleton className="mb-3 h-6 w-2/3" />
               <Skeleton className="mb-2 h-3 w-full" />
               <Skeleton className="h-3 w-4/5" />
@@ -59,18 +59,18 @@ export function BrandsPage() {
           <Link
             key={brand.name}
             to={brand.route}
-            className="group rounded-[28px] border border-stone-200 bg-white p-5 shadow-[0_10px_24px_rgba(17,17,17,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-[0_18px_35px_rgba(17,17,17,0.06)]"
+            className="group rounded-card border border-stone-200 bg-white p-5 shadow-xs transition-colors duration-150 hover:border-stone-300 hover:bg-stone-50/40"
           >
-            <div className={`mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br ${brand.accent} text-xl font-semibold tracking-[0.14em] text-white`}>
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-lg font-medium text-stone-800">
               {brand.initials}
             </div>
 
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-xl font-semibold text-stone-900">{brand.name}</h2>
-              <span className="text-sm text-stone-400 transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <h2 className="text-lg font-medium text-stone-900">{brand.name}</h2>
+              <span className="text-sm text-stone-400 transition-opacity duration-150 group-hover:text-stone-700">→</span>
             </div>
 
-            <p className="text-sm leading-6 text-stone-600">{brand.description}</p>
+            <p className="text-sm leading-relaxed text-stone-600">{brand.description}</p>
           </Link>
         ))}
       </div>

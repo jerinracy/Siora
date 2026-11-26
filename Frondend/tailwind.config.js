@@ -34,10 +34,14 @@ export default {
         'on-surface-variant': '#444748',
       },
       borderRadius: {
-        DEFAULT: '0.125rem',
-        lg: '0.25rem',
-        xl: '0.5rem',
-        full: '0.75rem',
+        control: '8px',
+        card: '12px',
+        panel: '16px',
+        modal: '18px',
+      },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        siora: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       spacing: {
         'margin-desktop': '64px',
@@ -60,14 +64,14 @@ export default {
         'label-sm': ['Inter', 'Poppins', 'sans-serif'],
       },
       fontSize: {
-        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.02em', fontWeight: '500' }],
         'headline-lg': ['40px', { lineHeight: '48px', fontWeight: '500' }],
         'headline-lg-mobile': ['32px', { lineHeight: '40px', fontWeight: '500' }],
         'headline-md': ['28px', { lineHeight: '36px', fontWeight: '500' }],
         'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
         'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1em', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
       },
       boxShadow: {
         siora: '0 4px 20px rgba(17,17,17,0.04)',

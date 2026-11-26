@@ -64,26 +64,13 @@ export function AdminDashboardPage() {
   const { metrics, revenueSeries, statusBreakdown, lowStockProducts, recentOrders } =
     summaryQuery.data
 
-  // Map metric labels to the 4 prominent pastel card variants from the reference image:
-  // Card 1: Purple (Total Sales / Revenue)
-  // Card 2: Blue (Total Customers)
-  // Card 3: Peach (Daily Revenue / Products)
-  // Card 4: Green (Total Orders / Volume)
-  const getMetricConfig = (index: number, label: string): { icon: React.ReactNode; variant: StatCardVariant } => {
+  const getMetricIcon = (label: string): React.ReactNode => {
     const lower = label.toLowerCase()
-    if (lower.includes('total revenue') || index === 0) {
-      return { icon: <TrendingUp />, variant: 'purple' }
-    }
-    if (lower.includes('customer') || lower.includes('user') || index === 3) {
-      return { icon: <Users />, variant: 'blue' }
-    }
-    if (lower.includes('daily revenue') || lower.includes('payment') || index === 2) {
-      return { icon: <CreditCard />, variant: 'peach' }
-    }
-    if (lower.includes('total sales') || lower.includes('orders') || index === 1) {
-      return { icon: <ShoppingBag />, variant: 'green' }
-    }
-    return { icon: <Package />, variant: 'slate' }
+    if (lower.includes('total revenue')) return <TrendingUp />
+    if (lower.includes('customer') || lower.includes('user')) return <Users />
+    if (lower.includes('daily revenue') || lower.includes('payment')) return <CreditCard />
+    if (lower.includes('total sales') || lower.includes('orders')) return <ShoppingBag />
+    return <Package />
   }
 
   const totalOrdersCount = statusBreakdown.reduce((acc, item) => acc + item.value, 0)
@@ -131,21 +118,17 @@ export function AdminDashboardPage() {
         </div>
       </AdminPageHeader>
 
-      {/* ── Top Metric Cards Grid (Vibrant, high-contrast, easily visible) ─── */}
+      {/* ── Top Metric Cards Grid ─── */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((metric, idx) => {
-          const { icon, variant } = getMetricConfig(idx, metric.label)
-          return (
-            <AdminStatCard
-              key={metric.label}
-              label={metric.label}
-              value={metric.value}
-              trend={metric.trend}
-              icon={icon}
-              variant={variant}
-            />
-          )
-        })}
+        {metrics.map((metric) => (
+          <AdminStatCard
+            key={metric.label}
+            label={metric.label}
+            value={metric.value}
+            trend={metric.trend}
+            icon={getMetricIcon(metric.label)}
+          />
+        ))}
       </div>
 
       {/* ── Analytics & Charts Grid ────────────────────────────────────────── */}
