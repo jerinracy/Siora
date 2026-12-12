@@ -35,9 +35,11 @@ from app.modules.products.schemas import (
     ProductVariantUpdate,
     ReviewCreate,
 )
+from app.modules.media.service import delete_remote_media_if_unreferenced, lookup_media_metadata
 from app.modules.users.models import User
 from app.utils.html_sanitize import sanitize_html
 from app.utils.slugify import slugify
+from app.utils.storage import normalize_media_url
 
 _PRODUCT_OPTIONS = (
     selectinload(Product.brand),
@@ -79,11 +81,15 @@ def create_brand(db: Session, data: BrandCreate) -> Brand:
         raise ValueError("Brand with this name already exists")
 
     slug = _unique_slug(db, Brand, data.name, data.slug or "")
+    logo_url = normalize_media_url(data.logo_url)
+    logo_file_id, logo_file_path = lookup_media_metadata(db, logo_url)
     brand = Brand(
         name=data.name,
         slug=slug,
         description=data.description,
-        logo_url=data.logo_url or None,
+        logo_url=logo_url,
+        logo_file_id=logo_file_id,
+        logo_file_path=logo_file_path,
     )
     db.add(brand)
     db.commit()
@@ -107,20 +113,32 @@ def update_brand(db: Session, brand: Brand, data: BrandUpdate) -> Brand:
             values.get("slug", "") or "",
             exclude_id=brand.id,
         )
+    stale_file_id: str | None = None
     if "description" in values:
         brand.description = values["description"]
     if "logo_url" in values:
-        brand.logo_url = values["logo_url"] or None
+        new_logo_url = normalize_media_url(values["logo_url"])
+        if new_logo_url != brand.logo_url and brand.logo_file_id:
+            stale_file_id = brand.logo_file_id
+        new_file_id, new_file_path = lookup_media_metadata(db, new_logo_url)
+        brand.logo_url = new_logo_url
+        brand.logo_file_id = new_file_id
+        brand.logo_file_path = new_file_path
 
     db.add(brand)
     db.commit()
     db.refresh(brand)
+    if stale_file_id:
+        delete_remote_media_if_unreferenced(db, [stale_file_id])
     return brand
 
 
 def delete_brand(db: Session, brand: Brand) -> None:
+    stale_file_id = brand.logo_file_id
     db.delete(brand)
     db.commit()
+    if stale_file_id:
+        delete_remote_media_if_unreferenced(db, [stale_file_id])
 
 
 # ---------- Categories ----------
@@ -426,9 +444,13 @@ def create_product(db: Session, data: ProductCreate) -> Product:
 
     for position, url in enumerate(data.image_urls):
         alt = data.alt_texts[position] if position < len(data.alt_texts) else None
+        cleaned_url = normalize_media_url(url) or url
+        file_id, file_path = lookup_media_metadata(db, cleaned_url)
         product.images.append(
             ProductImage(
-                image_url=url,
+                image_url=cleaned_url,
+                file_id=file_id,
+                file_path=file_path,
                 alt_text=alt,
                 position=position,
             )
@@ -481,14 +503,25 @@ def update_product(db: Session, product: Product, data: ProductUpdate) -> Produc
     if "collection_ids" in values:
         product.collections = resolve_collections(db, values["collection_ids"] or [])
 
+    stale_file_ids: list[str | None] = []
     if "image_urls" in values:
+        existing_by_url = {img.image_url: (img.file_id, img.file_path) for img in product.images}
+        new_urls = [normalize_media_url(url) or url for url in (values["image_urls"] or [])]
+        new_url_set = set(new_urls)
         for old in list(product.images):
+            if old.file_id and old.image_url not in new_url_set:
+                stale_file_ids.append(old.file_id)
             db.delete(old)
         product.images.clear()
-        for position, url in enumerate(values["image_urls"] or []):
+        for position, cleaned_url in enumerate(new_urls):
+            file_id, file_path = existing_by_url.get(cleaned_url, (None, None))
+            if not file_id:
+                file_id, file_path = lookup_media_metadata(db, cleaned_url)
             product.images.append(
                 ProductImage(
-                    image_url=url,
+                    image_url=cleaned_url,
+                    file_id=file_id,
+                    file_path=file_path,
                     position=position,
                 )
             )
@@ -496,6 +529,8 @@ def update_product(db: Session, product: Product, data: ProductUpdate) -> Produc
     db.add(product)
     db.commit()
     db.refresh(product)
+    if stale_file_ids:
+        delete_remote_media_if_unreferenced(db, stale_file_ids)
 
     return db.scalar(
         select(Product).options(*_PRODUCT_OPTIONS).where(Product.id == product.id)
@@ -503,8 +538,12 @@ def update_product(db: Session, product: Product, data: ProductUpdate) -> Produc
 
 
 def delete_product(db: Session, product: Product) -> None:
+    stale_file_ids: list[str | None] = [img.file_id for img in product.images if img.file_id]
+    stale_file_ids.extend(v.file_id for v in product.variants if v.file_id)
     db.delete(product)
     db.commit()
+    if stale_file_ids:
+        delete_remote_media_if_unreferenced(db, stale_file_ids)
 
 
 # ---------- Reviews ----------
@@ -577,6 +616,8 @@ def create_variant(
     if db.get(Product, product_id) is None:
         raise ValueError("Product not found")
 
+    variant_image_url = normalize_media_url(data.image_url)
+    variant_file_id, variant_file_path = lookup_media_metadata(db, variant_image_url)
     variant = ProductVariant(
         product_id=product_id,
         name=data.name.strip(),
@@ -584,7 +625,9 @@ def create_variant(
         stock=data.stock,
         price=data.price,
         compare_at_price=data.compare_at_price,
-        image_url=data.image_url.strip() if data.image_url else None,
+        image_url=variant_image_url,
+        file_id=variant_file_id,
+        file_path=variant_file_path,
         description=sanitize_html(data.description) if data.description else None,
         is_active=data.is_active,
     )
@@ -611,8 +654,15 @@ def update_variant(
         variant.price = values["price"]
     if "compare_at_price" in values:
         variant.compare_at_price = values["compare_at_price"]
+    stale_file_id: str | None = None
     if "image_url" in values:
-        variant.image_url = values["image_url"].strip() if values["image_url"] else None
+        new_image_url = normalize_media_url(values["image_url"])
+        if new_image_url != variant.image_url and variant.file_id:
+            stale_file_id = variant.file_id
+        new_file_id, new_file_path = lookup_media_metadata(db, new_image_url)
+        variant.image_url = new_image_url
+        variant.file_id = new_file_id
+        variant.file_path = new_file_path
     if "description" in values:
         variant.description = sanitize_html(values["description"]) if values["description"] else None
     if "is_active" in values and values["is_active"] is not None:
@@ -621,9 +671,14 @@ def update_variant(
     db.add(variant)
     db.commit()
     db.refresh(variant)
+    if stale_file_id:
+        delete_remote_media_if_unreferenced(db, [stale_file_id])
     return variant
 
 
 def delete_variant(db: Session, variant: ProductVariant) -> None:
+    stale_file_id = variant.file_id
     db.delete(variant)
     db.commit()
+    if stale_file_id:
+        delete_remote_media_if_unreferenced(db, [stale_file_id])

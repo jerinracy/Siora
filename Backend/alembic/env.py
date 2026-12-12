@@ -19,6 +19,7 @@ from app.modules.products.models import (  # noqa: F401
     Review,
 )
 from app.modules.auth.models import EmailVerificationToken  # noqa: F401
+from app.modules.media.models import MediaAsset  # noqa: F401
 from app.modules.notifications.models import (  # noqa: F401
     Notification,
     NotificationRead,

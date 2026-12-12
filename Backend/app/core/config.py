@@ -73,8 +73,12 @@ class Settings(BaseSettings):
     rate_limit_enabled: bool = True
 
     media_dir: str = "media"
-    media_storage_backend: str = "local"
+    media_storage_backend: str = "imagekit"
     media_max_size_bytes: int = 5 * 1024 * 1024
+
+    imagekit_public_key: str = ""
+    imagekit_private_key: str = ""
+    imagekit_url_endpoint: str = ""
 
     # Delivery charges are per delivery area and live in the database so the
     # admin dashboard owns them - see `app/modules/addresses/`.

@@ -27,6 +27,8 @@ class Brand(Base):
     slug: Mapped[str] = mapped_column(String(120), unique=True, index=True, nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     logo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    logo_file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    logo_file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
@@ -179,6 +181,8 @@ class ProductImage(Base):
         ForeignKey("products.id", ondelete="CASCADE"), nullable=False, index=True
     )
     image_url: Mapped[str] = mapped_column(String(500), nullable=False)
+    file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     alt_text: Mapped[str | None] = mapped_column(String(255), nullable=True)
     position: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
 
@@ -225,6 +229,8 @@ class ProductVariant(Base):
     price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     compare_at_price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=True, server_default="true"

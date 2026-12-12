@@ -26,6 +26,8 @@ class Homepage(Base):
     promo_banner_title: Mapped[str | None] = mapped_column(String(255), nullable=True)
     promo_banner_description: Mapped[str | None] = mapped_column(Text, nullable=True)
     promo_banner_image: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    promo_banner_file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    promo_banner_file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     promo_banner_link: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     featured_product_ids: Mapped[list[int]] = mapped_column(
@@ -33,7 +35,11 @@ class Homepage(Base):
     )
 
     men_section_image: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    men_section_file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    men_section_file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     women_section_image: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    women_section_file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    women_section_file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     footer_content: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
@@ -69,6 +75,8 @@ class HeroSlide(Base):
     eyebrow: Mapped[str | None] = mapped_column(String(255), nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     image: Mapped[str] = mapped_column(String(500), nullable=False)
+    file_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     link: Mapped[str | None] = mapped_column(String(500), nullable=True)
     position: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     is_active: Mapped[bool] = mapped_column(

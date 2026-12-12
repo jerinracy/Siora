@@ -6,3 +6,5 @@ class MediaUploadOut(BaseModel):
     filename: str
     content_type: str | None
     size: int
+    file_id: str | None = None
+    file_path: str | None = None

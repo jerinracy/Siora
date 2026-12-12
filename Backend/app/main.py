@@ -67,13 +67,15 @@ def create_app() -> FastAPI:
 
     app.include_router(notifications_ws_router)
 
+    # Mount legacy local media directory only if it already exists on disk so
+    # historical /media/... URLs continue to resolve without creating local storage.
     media_path = Path(settings.media_dir)
-    media_path.mkdir(parents=True, exist_ok=True)
-    app.mount(
-        "/media",
-        ImmutableStaticFiles(directory=media_path),
-        name="media",
-    )
+    if media_path.exists():
+        app.mount(
+            "/media",
+            ImmutableStaticFiles(directory=media_path),
+            name="media",
+        )
 
     app.add_middleware(
         CORSMiddleware,

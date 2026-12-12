@@ -28,6 +28,7 @@ redis==8.1.0
 
 # --- Media handling ---
 pillow==12.3.0
+imagekitio==5.13.0
 
 # --- HTML sanitisation (admin rich text descriptions) ---
 # The `css` extra is required: app/utils/html_sanitize.py imports
