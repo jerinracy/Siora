@@ -1,3 +1,5 @@
+import json
+import os
 from pathlib import Path
 
 from pydantic import field_validator
@@ -25,10 +27,42 @@ class Settings(BaseSettings):
 
     database_url: str
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: object) -> object:
+        if isinstance(value, str):
+            url = value.strip()
+            if url.startswith("postgres://"):
+                return "postgresql+psycopg://" + url[len("postgres://") :]
+            if url.startswith("postgresql://"):
+                return "postgresql+psycopg://" + url[len("postgresql://") :]
+            return url
+        return value
+
     api_prefix: str = "/api"
 
     cors_origins: list[str] = ["http://localhost:5173"]
     trusted_hosts: list[str] = ["localhost", "127.0.0.1", ".localhost", "testserver"]
+
+    @field_validator("cors_origins", "trusted_hosts", mode="before")
+    @classmethod
+    def parse_str_list(cls, value: object) -> object:
+        if isinstance(value, str):
+            raw = value.strip()
+            if not raw:
+                return []
+            if raw.startswith("["):
+                return json.loads(raw)
+            return [item.strip() for item in raw.split(",") if item.strip()]
+        return value
+
+    @field_validator("trusted_hosts", mode="after")
+    @classmethod
+    def include_render_host(cls, value: list[str]) -> list[str]:
+        render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+        if render_host and render_host not in value:
+            return [*value, render_host]
+        return value
 
     rate_limit_enabled: bool = True
 
@@ -77,6 +111,7 @@ class Settings(BaseSettings):
     brevo_api_key: str = ""
     brevo_sender_email: str = ""
     brevo_sender_name: str = "Siora"
+    celery_enabled: bool = True
     redis_url: str = "redis://localhost:6379/0"
     frontend_url: str = "http://localhost:5173"
     email_verify_expire_minutes: int = 60

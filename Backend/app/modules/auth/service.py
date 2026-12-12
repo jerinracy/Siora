@@ -1,6 +1,7 @@
 import hashlib
 import logging
 import secrets
+import threading
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -113,22 +114,33 @@ def invalidate_unused_password_reset_tokens(db: Session, user_id: uuid.UUID) -> 
         token.used_at = now
 
 
+def _dispatch_email_task(task, email: str, name: str, raw_token: str, label: str) -> None:
+    if settings.celery_enabled:
+        try:
+            task.delay(email, name, raw_token)
+        except Exception:
+            logger.exception("Failed to queue %s", label)
+        return
+
+    def _run() -> None:
+        try:
+            task.run(email, name, raw_token)
+        except Exception:
+            logger.exception("Failed to send %s", label)
+
+    threading.Thread(target=_run, daemon=True).start()
+
+
 def queue_verification_email(email: str, name: str, raw_token: str) -> None:
     from app.modules.auth.tasks import send_verification_email
 
-    try:
-        send_verification_email.delay(email, name, raw_token)
-    except Exception:
-        logger.exception("Failed to queue verification email")
+    _dispatch_email_task(send_verification_email, email, name, raw_token, "verification email")
 
 
 def queue_password_reset_email(email: str, name: str, raw_token: str) -> None:
     from app.modules.auth.tasks import send_password_reset_email
 
-    try:
-        send_password_reset_email.delay(email, name, raw_token)
-    except Exception:
-        logger.exception("Failed to queue password reset email")
+    _dispatch_email_task(send_password_reset_email, email, name, raw_token, "password reset email")
 
 
 def register_user(
