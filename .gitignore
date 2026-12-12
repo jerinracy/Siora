@@ -141,7 +141,9 @@ alembic.log
 
 #----------------------------------------------------------------------------
 
-# Uploaded media — keep folder structure, ignore uploaded files
+# Uploaded media — ignore project root media/ and keep Backend/media/ folder structure
+
+/media/
 
 /Backend/media/*
 !/Backend/media/.gitkeep
