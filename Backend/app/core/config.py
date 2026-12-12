@@ -1,9 +1,10 @@
 import json
 import os
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -41,8 +42,13 @@ class Settings(BaseSettings):
 
     api_prefix: str = "/api"
 
-    cors_origins: list[str] = ["http://localhost:5173"]
-    trusted_hosts: list[str] = ["localhost", "127.0.0.1", ".localhost", "testserver"]
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173"]
+    trusted_hosts: Annotated[list[str], NoDecode] = [
+        "localhost",
+        "127.0.0.1",
+        ".localhost",
+        "testserver",
+    ]
 
     @field_validator("cors_origins", "trusted_hosts", mode="before")
     @classmethod
