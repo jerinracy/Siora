@@ -3,6 +3,7 @@ import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '../constants/storage'
 import { AuthService } from '../api/services/AuthService'
 import { User } from '../types/models'
 import { useToast } from './ToastContext'
+import { DEMO_SESSION_KEY } from '../api/demo'
 
 interface AuthContextValue {
   user: User | null
@@ -20,6 +21,17 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    const demoRole = localStorage.getItem(DEMO_SESSION_KEY)
+    if (demoRole) {
+      const demoUser: User = demoRole === 'admin'
+        ? { id: 1, name: 'Siora Admin', email: 'admin@siora.demo', role: 'super_admin' }
+        : { id: 101, name: 'Amina Rahman', email: 'amina.rahman@example.com', role: 'customer' }
+      queueMicrotask(() => {
+        setUser(demoUser)
+        setIsLoading(false)
+      })
+      return
+    }
     const token = localStorage.getItem(ACCESS_TOKEN_KEY)
     if (!token) {
       queueMicrotask(() => setIsLoading(false))
@@ -53,6 +65,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         } catch {
           // Ignore network errors during logout.
         } finally {
+          localStorage.removeItem(DEMO_SESSION_KEY)
           localStorage.removeItem(ACCESS_TOKEN_KEY)
           localStorage.removeItem(REFRESH_TOKEN_KEY)
           setUser(null)

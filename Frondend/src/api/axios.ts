@@ -3,6 +3,7 @@ import { ACCESS_TOKEN_KEY, CART_SESSION_KEY, REFRESH_TOKEN_KEY } from '../consta
 import { getApiBaseUrl } from './utils/mediaUrl'
 import { endpoints } from './endpoints'
 import { getAccessTokenRole, isAdminRole } from '../utils/auth'
+import { demoAdapter, isDemoSession } from './demo'
 
 const baseURL = getApiBaseUrl()
 
@@ -93,6 +94,13 @@ export const api = axios.create({
     indexes: null,
   },
 })
+
+// Demo sessions are fully local: every API call is answered by the fixture
+// adapter, so even writes can never reach the configured production API.
+api.defaults.adapter = async (config) => {
+  if (isDemoSession()) return demoAdapter(config)
+  return axios.getAdapter(axios.defaults.adapter)(config)
+}
 
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = localStorage.getItem(ACCESS_TOKEN_KEY)

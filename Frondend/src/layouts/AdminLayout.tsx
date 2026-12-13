@@ -7,6 +7,7 @@ import { AdminSidebar } from '../components/admin/AdminSidebar'
 import { AdminTopBar } from '../components/admin/AdminTopBar'
 import { AdminPageSkeleton } from '../components/ui/Skeleton'
 import { useAdminSidebar } from '../hooks/useAdminSidebar'
+import { isDemoSession } from '../api/demo'
 
 export function AdminLayout() {
   const { user, logout } = useAuth()
@@ -35,6 +36,7 @@ export function AdminLayout() {
             <AdminSidebar {...sidebarProps} />
             <div className="flex min-w-0 flex-1 flex-col">
               <AdminTopBar user={user} onLogout={logout} onOpenSidebar={() => setMobileSidebarOpen(true)} />
+              {isDemoSession() ? <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900">Demo workspace · changes are simulated and never saved</div> : null}
               <main className="flex-1 overflow-y-auto px-3.5 py-4 sm:px-5 sm:py-5">
                 <Suspense fallback={<AdminPageSkeleton />}>
                   <div className="siora-page-enter" key={location.pathname}>

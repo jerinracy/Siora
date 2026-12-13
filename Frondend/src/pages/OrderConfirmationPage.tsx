@@ -22,7 +22,7 @@ export function OrderConfirmationPage() {
 
   const { data: order, isLoading, isError } = useQuery({
     queryKey: ['order', orderId],
-    queryFn: () => OrderService.getById(orderId ?? ''),
+    queryFn: () => OrderService.getMyOrder(orderId ?? ''),
     initialData:
       initialOrder && String(initialOrder.id) === String(orderId)
         ? initialOrder

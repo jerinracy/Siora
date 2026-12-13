@@ -7,6 +7,7 @@ import { RegisterPage } from '../pages/RegisterPage'
 import { VerifyEmailPage } from '../pages/VerifyEmailPage'
 import { ResetPasswordPage } from '../pages/ResetPasswordPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { DemoModePage } from '../pages/DemoModePage'
 import { AdminPageSkeleton } from '../components/ui/Skeleton'
 import {
   CHECKOUT_AUTH_MESSAGE,
@@ -183,6 +184,7 @@ function RedirectAdminAwayFromStorefront({ children }: { children: ReactElement 
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="demo" element={<DemoModePage />} />
       <Route element={<StorefrontLayout />}>
         <Route
           index

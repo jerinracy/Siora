@@ -11,6 +11,7 @@ import {
 
 import { NotificationService, getNotificationsWsUrl } from '../api/services/NotificationService'
 import { useAuth } from './AuthContext'
+import { isDemoSession } from '../api/demo'
 import type { Notification } from '../types/models'
 import { isAdminRole } from '../utils/auth'
 import { ACCESS_TOKEN_KEY } from '../constants/storage'
@@ -183,6 +184,10 @@ export function NotificationProvider({ children }: PropsWithChildren) {
     }
 
     const open = async () => {
+      if (isDemoSession()) {
+        setConnectionState('offline')
+        return
+      }
       if (disposedRef.current || !localStorage.getItem(ACCESS_TOKEN_KEY)) return
 
       try {

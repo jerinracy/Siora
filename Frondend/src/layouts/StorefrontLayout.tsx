@@ -18,6 +18,7 @@ import { useCart } from '../context/CartContext'
 import { useFavorites } from '../context/FavoritesContext'
 import { useHomePageContent } from '../context/HomePageContentContext'
 import { useApiQuery } from '../hooks/useApiQuery'
+import { isDemoSession } from '../api/demo'
 
 const navItems = [
   { to: '/', label: 'Home' },
@@ -422,6 +423,7 @@ export function StorefrontHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const demoMode = isDemoSession()
   const categoriesQuery = useApiQuery({
     queryKey: ['categories'],
     queryFn: () => CategoryService.getAll(),
@@ -505,6 +507,9 @@ export function StorefrontHeader() {
 
           {/* User / Bag / Wishlist Actions */}
           <div className="flex items-center justify-end gap-3 sm:gap-4 md:gap-6">
+            <Link className="rounded-full border border-champagne-gold px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-onyx-black transition hover:bg-champagne-gold/10 sm:px-4 sm:py-2 sm:text-xs" to="/demo">
+              {demoMode ? 'Demo mode' : 'Try Demo'}
+            </Link>
             {isAuthenticated ? (
               <>
                 <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
@@ -678,6 +683,7 @@ export function StorefrontHeader() {
             })}
           </ul>
         </nav>
+        {demoMode ? <div className="bg-[#f5eddf] px-4 py-1.5 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-[#705c37]">Demo session · changes are simulated and never saved</div> : null}
       </div>
 
       {/* Mobile Slide-Out Navigation Drawer */}
