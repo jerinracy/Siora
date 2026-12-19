@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { isAxiosError } from 'axios'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Location } from 'react-router-dom'
@@ -422,7 +422,9 @@ export function StorefrontHeader() {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const userMenuRef = useRef<HTMLDivElement>(null)
   const demoMode = isDemoSession()
   const categoriesQuery = useApiQuery({
     queryKey: ['categories'],
@@ -448,6 +450,47 @@ export function StorefrontHeader() {
     }
   }, [])
 
+  // Close menus on route change
+  useEffect(() => {
+    setMobileMenuOpen(false)
+    setMobileSearchOpen(false)
+    setShowUserMenu(false)
+  }, [location.pathname, location.search])
+
+  // Lock background scroll and allow Escape to close mobile drawer
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [mobileMenuOpen])
+
+  // Close user profile dropdown on outside click or Escape
+  useEffect(() => {
+    if (!showUserMenu) return
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!userMenuRef.current?.contains(event.target as Node)) {
+        setShowUserMenu(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowUserMenu(false)
+    }
+    document.addEventListener('mousedown', handlePointerDown)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [showUserMenu])
+
   const handleSearchSubmit = (term: string) => {
     const query = term.trim()
     if (!query) return
@@ -461,7 +504,7 @@ export function StorefrontHeader() {
   return (
     <header className="fixed top-0 z-50 w-full border-b border-outline-variant/50 bg-pure-white shadow-sm">
       <div className="flex w-full flex-col">
-        <div className="grid min-h-[68px] grid-cols-[auto_1fr_auto] items-center border-b border-[#d8d3c8] px-margin-mobile md:grid-cols-[1fr_auto_1fr] md:px-margin-desktop">
+        <div className="grid min-h-[60px] grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[#d8d3c8] px-3 sm:min-h-[64px] sm:px-margin-mobile md:min-h-[68px] md:px-margin-desktop">
           {/* Desktop Search Bar */}
           <ProductSearchField
             className="hidden w-full max-w-[310px] rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-[0_1px_0_rgba(17,17,17,0.04)] md:flex"
@@ -473,130 +516,143 @@ export function StorefrontHeader() {
           />
 
           {/* Mobile Menu & Search Buttons */}
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-0.5 sm:gap-1 md:hidden">
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream sm:h-10 sm:w-10"
               aria-label="Open navigation menu"
-              onClick={() => setMobileMenuOpen(true)}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => {
+                setMobileSearchOpen(false)
+                setMobileMenuOpen(true)
+              }}
               type="button"
             >
-              <MaterialIcon name="menu" className="text-[24px]" />
+              <MaterialIcon name="menu" className="text-[22px] sm:text-[24px]" />
             </button>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream sm:h-10 sm:w-10"
               aria-label="Toggle search bar"
+              aria-expanded={mobileSearchOpen}
               onClick={() => setMobileSearchOpen((prev) => !prev)}
               type="button"
             >
-              <MaterialIcon name="search" className="text-[22px]" />
+              <MaterialIcon name={mobileSearchOpen ? 'close' : 'search'} className="text-[21px] sm:text-[22px]" />
             </button>
           </div>
 
           {/* Logo */}
           <Link className="flex items-center justify-center justify-self-center" to="/">
-            <img 
-              alt="SIORA Logo" 
-              className="h-auto w-[90px] object-contain sm:w-[100px] md:w-[120px]" 
+            <img
+              alt="SIORA Logo"
+              className="h-auto w-[78px] object-contain sm:w-[96px] md:w-[120px]"
               decoding="async"
               fetchPriority="high"
               height={340}
-              src={logoUrl} 
+              src={logoUrl}
               width={962}
             />
           </Link>
 
           {/* User / Bag / Wishlist Actions */}
-          <div className="flex items-center justify-end gap-3 sm:gap-4 md:gap-6">
-            <Link className="rounded-full border border-champagne-gold px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-onyx-black transition hover:bg-champagne-gold/10 sm:px-4 sm:py-2 sm:text-xs" to="/demo">
+          <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:gap-5">
+            <Link
+              className="hidden whitespace-nowrap rounded-full border border-champagne-gold px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-onyx-black transition hover:bg-champagne-gold/10 lg:inline-flex"
+              to="/demo"
+            >
               {demoMode ? 'Demo mode' : 'Try Demo'}
             </Link>
-            {isAuthenticated ? (
-              <>
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
-                  <MaterialIcon name="favorite" className="text-[22px] sm:text-[23px]" />
-                  {favoriteItems.length > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
-                      {favoriteItems.length}
-                    </span>
-                  ) : null}
-                </Link>
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
-                  <MaterialIcon name="shopping_bag" className="text-[22px] sm:text-[23px]" />
-                  {itemCount > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
-                      {itemCount}
-                    </span>
-                  ) : null}
-                </Link>
-                <div className="relative flex items-center justify-end">
-                  <button
-                    aria-label="Profile menu"
-                    className="relative transition-all duration-300 hover:text-champagne-gold"
-                    onClick={() => setShowUserMenu((current) => !current)}
-                    type="button"
-                  >
-                    <MaterialIcon name="person" className="text-[22px] sm:text-[23px]" />
-                  </button>
 
-                  {showUserMenu ? (
-                    <div className="absolute -right-2 top-full z-50 mt-3 w-56 overflow-hidden rounded-[22px] border border-[#e7ddcf] bg-pure-white shadow-[0_20px_45px_rgba(17,17,17,0.12)]">
-                      <div className="border-b border-[#f1e7dc] px-4 py-3">
-                        <p className="text-sm font-medium text-onyx-black">{user?.name ?? 'Customer'}</p>
-                        <p className="text-xs text-on-surface-variant">{user?.email ?? 'customer@siora.com'}</p>
-                      </div>
-                      <div className="py-2">
-                        <Link
-                          className="flex items-center gap-3 px-4 py-3 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
-                          to="/profile"
-                          onClick={() => setShowUserMenu(false)}
-                        >
-                          <MaterialIcon name="person" className="text-[18px]" />
-                          <span>Profile</span>
-                        </Link>
-                        <Link
-                          className="flex items-center gap-3 px-4 py-3 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
-                          to="/settings"
-                          onClick={() => setShowUserMenu(false)}
-                        >
-                          <MaterialIcon name="settings" className="text-[18px]" />
-                          <span>Settings</span>
-                        </Link>
-                        <button
-                          className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
-                          onClick={() => {
-                            logout()
-                            setShowUserMenu(false)
-                          }}
-                          type="button"
-                        >
-                          <MaterialIcon name="logout" className="text-[18px]" />
-                          <span>Logout</span>
-                        </button>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              </>
-            ) : (
-              <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4">
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/favorites" aria-label="Wishlist">
-                  <MaterialIcon name="favorite" className="text-[22px] sm:text-[23px]" />
-                  {favoriteItems.length > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
-                      {favoriteItems.length}
-                    </span>
-                  ) : null}
-                </Link>
-                <Link className="relative transition-all duration-300 hover:text-champagne-gold" to="/cart" aria-label="Shopping bag">
-                  <MaterialIcon name="shopping_bag" className="text-[22px] sm:text-[23px]" />
-                  {itemCount > 0 ? (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
-                      {itemCount}
-                    </span>
-                  ) : null}
-                </Link>
+            <Link
+              className="relative flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 hover:bg-ivory-cream hover:text-champagne-gold sm:h-10 sm:w-10"
+              to="/favorites"
+              aria-label="Wishlist"
+            >
+              <MaterialIcon name="favorite" className="text-[21px] sm:text-[22px]" />
+              {favoriteItems.length > 0 ? (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
+                  {favoriteItems.length}
+                </span>
+              ) : null}
+            </Link>
+
+            <Link
+              className="relative flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 hover:bg-ivory-cream hover:text-champagne-gold sm:h-10 sm:w-10"
+              to="/cart"
+              aria-label="Shopping bag"
+            >
+              <MaterialIcon name="shopping_bag" className="text-[21px] sm:text-[22px]" />
+              {itemCount > 0 ? (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-champagne-gold px-1 text-[10px] font-bold text-pure-white">
+                  {itemCount}
+                </span>
+              ) : null}
+            </Link>
+
+            {isAuthenticated ? (
+              <div className="relative flex items-center justify-end" ref={userMenuRef}>
                 <button
-                  className="rounded-full border border-[#d8d3c8] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-onyx-black transition-colors duration-300 hover:border-champagne-gold hover:text-champagne-gold sm:px-4 sm:py-2 sm:text-xs"
+                  aria-label="Profile menu"
+                  aria-expanded={showUserMenu}
+                  className="relative flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 hover:bg-ivory-cream hover:text-champagne-gold sm:h-10 sm:w-10"
+                  onClick={() => setShowUserMenu((current) => !current)}
+                  type="button"
+                >
+                  <MaterialIcon name="person" className="text-[22px] sm:text-[23px]" />
+                </button>
+
+                {showUserMenu ? (
+                  <div className="absolute right-0 top-full z-50 mt-2.5 w-56 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[22px] border border-[#e7ddcf] bg-pure-white shadow-[0_20px_45px_rgba(17,17,17,0.12)]">
+                    <div className="border-b border-[#f1e7dc] px-4 py-3">
+                      <p className="truncate text-sm font-medium text-onyx-black">{user?.name ?? 'Customer'}</p>
+                      <p className="truncate text-xs text-on-surface-variant">{user?.email ?? 'customer@siora.com'}</p>
+                    </div>
+                    <div className="py-2">
+                      <Link
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                        to="/profile"
+                        onClick={() => setShowUserMenu(false)}
+                      >
+                        <MaterialIcon name="person" className="text-[18px]" />
+                        <span>Profile</span>
+                      </Link>
+                      <Link
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                        to="/settings"
+                        onClick={() => setShowUserMenu(false)}
+                      >
+                        <MaterialIcon name="settings" className="text-[18px]" />
+                        <span>Settings</span>
+                      </Link>
+                      <button
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                        onClick={() => {
+                          logout()
+                          setShowUserMenu(false)
+                        }}
+                        type="button"
+                      >
+                        <MaterialIcon name="logout" className="text-[18px]" />
+                        <span>Logout</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ) : (
+              <>
+                <button
+                  aria-label="Login or create account"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-onyx-black transition hover:bg-ivory-cream hover:text-champagne-gold md:hidden"
+                  onClick={() => {
+                    setAuthMode('login')
+                    setShowAuthModal(true)
+                  }}
+                  type="button"
+                >
+                  <MaterialIcon name="person" className="text-[22px]" />
+                </button>
+                <button
+                  className="hidden whitespace-nowrap rounded-full border border-[#d8d3c8] px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-onyx-black transition-colors duration-300 hover:border-champagne-gold hover:text-champagne-gold md:inline-flex"
                   onClick={() => {
                     setAuthMode('login')
                     setShowAuthModal(true)
@@ -605,7 +661,7 @@ export function StorefrontHeader() {
                 >
                   Login
                 </button>
-              </div>
+              </>
             )}
           </div>
         </div>
@@ -695,15 +751,16 @@ export function StorefrontHeader() {
           onClick={() => setMobileMenuOpen(false)}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-full max-w-xs flex-col bg-[#fffdfa] shadow-2xl transition-transform duration-300 ${
+          aria-label="Mobile navigation"
+          className={`absolute inset-y-0 left-0 flex w-[86vw] max-w-[320px] flex-col bg-[#fffdfa] shadow-2xl transition-transform duration-300 ${
             mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[#e7ddcf] p-5">
+          <div className="flex items-center justify-between border-b border-[#e7ddcf] px-5 py-4">
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>
               <img
                 alt="SIORA Logo"
-                className="h-7 w-auto object-contain"
+                className="h-6 w-auto object-contain"
                 decoding="async"
                 height={340}
                 src={logoUrl}
@@ -720,7 +777,7 @@ export function StorefrontHeader() {
             </button>
           </div>
 
-          <div className="flex-1 space-y-6 overflow-y-auto p-5 custom-scrollbar">
+          <div className="custom-scrollbar flex-1 space-y-5 overflow-y-auto p-5">
             {/* Search in Drawer */}
             <ProductSearchField
               className="rounded-full border border-[#d8d3c8] bg-pure-white px-4 py-2.5 shadow-sm"
@@ -742,19 +799,35 @@ export function StorefrontHeader() {
 
                 return (
                   <div key={item.label} className="space-y-1">
-                    <Link
-                      to={item.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 font-label-sm text-sm uppercase tracking-[0.16em] transition-colors ${
-                        active
-                          ? 'bg-champagne-gold/15 font-semibold text-onyx-black'
-                          : 'text-on-surface-variant hover:bg-[#f6efe5] hover:text-onyx-black'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <MaterialIcon name="chevron_right" className="text-sm opacity-50" />
-                    </Link>
-                    {hasChildren ? (
+                    <div className="flex items-center gap-1">
+                      <Link
+                        to={item.to}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex flex-1 items-center justify-between rounded-2xl px-4 py-3 font-label-sm text-sm uppercase tracking-[0.16em] transition-colors ${
+                          active
+                            ? 'bg-champagne-gold/15 font-semibold text-onyx-black'
+                            : 'text-on-surface-variant hover:bg-[#f6efe5] hover:text-onyx-black'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {!hasChildren ? <MaterialIcon name="chevron_right" className="text-sm opacity-50" /> : null}
+                      </Link>
+                      {hasChildren ? (
+                        <button
+                          type="button"
+                          aria-label={mobileCategoriesOpen ? 'Collapse categories' : 'Expand categories'}
+                          aria-expanded={mobileCategoriesOpen}
+                          onClick={() => setMobileCategoriesOpen((prev) => !prev)}
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                        >
+                          <MaterialIcon
+                            name="expand_more"
+                            className={`text-[20px] transition-transform duration-200 ${mobileCategoriesOpen ? 'rotate-180' : ''}`}
+                          />
+                        </button>
+                      ) : null}
+                    </div>
+                    {hasChildren && mobileCategoriesOpen ? (
                       <div className="ml-3 space-y-1 border-l-2 border-[#e7ddcf] pl-3">
                         {categoriesQuery.isLoading ? <p className="px-3 py-2 text-xs text-on-surface-variant">Loading categories...</p> : null}
                         {categoriesQuery.isError ? <p className="px-3 py-2 text-xs text-red-600">Unable to load categories.</p> : null}
@@ -764,7 +837,7 @@ export function StorefrontHeader() {
                             key={child.id}
                             to={child.to}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center justify-between rounded-xl px-3 py-2 text-xs uppercase tracking-[0.16em] text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+                            className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs uppercase tracking-[0.16em] text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
                           >
                             <span>{child.label}</span>
                           </Link>
@@ -775,6 +848,48 @@ export function StorefrontHeader() {
                 )
               })}
             </nav>
+
+            {/* Mobile Quick Utilities */}
+            <div className="space-y-1.5 border-t border-[#e7ddcf] pt-4">
+              <Link
+                to="/favorites"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+              >
+                <span className="flex items-center gap-3">
+                  <MaterialIcon name="favorite" className="text-[19px]" />
+                  <span>Wishlist</span>
+                </span>
+                {favoriteItems.length > 0 ? (
+                  <span className="rounded-full bg-champagne-gold px-2 py-0.5 text-[11px] font-semibold text-pure-white">
+                    {favoriteItems.length}
+                  </span>
+                ) : null}
+              </Link>
+              <Link
+                to="/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm text-on-surface-variant transition hover:bg-[#f6efe5] hover:text-onyx-black"
+              >
+                <span className="flex items-center gap-3">
+                  <MaterialIcon name="shopping_bag" className="text-[19px]" />
+                  <span>Shopping Bag</span>
+                </span>
+                {itemCount > 0 ? (
+                  <span className="rounded-full bg-champagne-gold px-2 py-0.5 text-[11px] font-semibold text-pure-white">
+                    {itemCount}
+                  </span>
+                ) : null}
+              </Link>
+              <Link
+                to="/demo"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-champagne-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-onyx-black transition hover:bg-champagne-gold/10"
+              >
+                <MaterialIcon name="auto_awesome" className="text-[16px] text-champagne-gold" />
+                <span>{demoMode ? 'Demo mode active' : 'Try Demo'}</span>
+              </Link>
+            </div>
           </div>
 
           {/* Drawer Bottom Actions */}
@@ -841,10 +956,12 @@ export function StorefrontLayout() {
   const footerSections = footer.sections && footer.sections.length > 0 ? footer.sections : emptyHomePageContent.footer.sections
   const location = useLocation()
 
+  const demoMode = isDemoSession()
+
   return (
-    <div className="min-h-screen bg-ivory-cream text-onyx-black">
+    <div className="min-h-screen overflow-x-clip bg-ivory-cream text-onyx-black">
       <StorefrontHeader />
-      <div className="pt-[120px]" key={location.pathname}>
+      <div className={demoMode ? 'pt-[88px] md:pt-[144px]' : 'pt-[64px] md:pt-[118px]'} key={location.pathname}>
         <Suspense fallback={<PageSkeleton />}>
           <div className="siora-page-enter">
             <Outlet />

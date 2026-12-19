@@ -62,7 +62,7 @@ export function HomePage() {
   return (
     <main>
       <section className="mx-auto max-w-container-max px-margin-mobile pt-4 md:px-margin-desktop md:pt-6">
-        <div className="siora-hero-frame relative aspect-[1.91/1] w-full max-h-[582px] min-h-[322px] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-siora md:min-h-[462px]">
+        <div className="siora-hero-frame relative aspect-[4/3] w-full max-h-[582px] min-h-[260px] overflow-hidden rounded-[22px] border border-[#d8d3c8] bg-onyx-black shadow-siora sm:aspect-[1.91/1] sm:min-h-[340px] sm:rounded-[28px] md:min-h-[462px]">
           <Swiper
             autoplay={{ delay: 5500, disableOnInteraction: true, pauseOnMouseEnter: true }}
             className="h-full"
@@ -86,14 +86,14 @@ export function HomePage() {
                     muted
                     src={slide.image}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-onyx-black/70 via-onyx-black/15 to-transparent" />
-                  <div className="absolute inset-y-0 left-0 flex w-full items-center px-8 md:px-14">
-                    <div className="max-w-xl space-y-5">
-                      <span className="block font-label-lg text-label-lg uppercase tracking-[0.32em] text-champagne-gold">{slide.eyebrow}</span>
-                      <h1 className="font-display-lg text-4xl leading-tight text-pure-white md:text-6xl">{slide.title}</h1>
+                  <div className="absolute inset-0 bg-gradient-to-r from-onyx-black/75 via-onyx-black/25 to-transparent" />
+                  <div className="absolute inset-y-0 left-0 flex w-full items-center px-5 sm:px-8 md:px-14">
+                    <div className="max-w-xl space-y-3 sm:space-y-5">
+                      <span className="block font-label-lg text-xs uppercase tracking-[0.24em] text-champagne-gold sm:text-label-lg sm:tracking-[0.32em]">{slide.eyebrow}</span>
+                      <h1 className="font-display-lg text-2xl leading-tight text-pure-white sm:text-4xl md:text-6xl">{slide.title}</h1>
                       {hasSliderCta(slide) ? (
                         <Link
-                          className="inline-block bg-pure-white px-8 py-3 font-label-lg text-label-lg uppercase tracking-widest text-onyx-black transition-all duration-300 hover:bg-champagne-gold hover:text-pure-white"
+                          className="inline-block bg-pure-white px-5 py-2.5 font-label-lg text-xs uppercase tracking-widest text-onyx-black transition-all duration-300 hover:bg-champagne-gold hover:text-pure-white sm:px-8 sm:py-3 sm:text-label-lg"
                           to={resolveSliderDestination(slide, slideLookup).to}
                         >
                           {resolveSliderDestination(slide, slideLookup).label}
@@ -135,13 +135,13 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-container-max px-margin-mobile py-section-gap md:px-margin-desktop">
+      <section className="mx-auto max-w-container-max px-margin-mobile py-12 md:px-margin-desktop md:py-section-gap">
         <div className="mb-stack-lg border-b border-outline-variant/30 pb-stack-md">
-          <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">Featured Collections</p>
-          <h2 className="mt-2 font-headline-lg text-headline-lg text-onyx-black">Curated for every signature mood</h2>
+          <p className="font-label-lg text-xs uppercase tracking-[0.26em] text-champagne-gold sm:text-label-lg sm:tracking-[0.3em]">Featured Collections</p>
+          <h2 className="mt-2 font-headline-lg text-headline-lg-mobile text-onyx-black md:text-headline-lg">Curated for every signature mood</h2>
         </div>
-        <div className="grid gap-gutter md:grid-cols-2">
-          <Link className="group relative aspect-[1.95/1] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" to="/products?gender=men">
+        <div className="grid gap-5 sm:gap-gutter md:grid-cols-2">
+          <Link className="group relative aspect-[4/3] overflow-hidden rounded-[22px] border border-[#d8d3c8] bg-onyx-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:aspect-[1.95/1] sm:rounded-[28px]" to="/products?gender=men">
             <HomePageMedia
               alt="For Men collection"
               autoPlay
@@ -150,17 +150,17 @@ export function HomePage() {
               muted
               src={menSectionImage}
             />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-8">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-5 sm:p-8">
               <div>
-                <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">Collections</p>
-                <h3 className="mt-2 font-headline-lg text-headline-lg text-pure-white">For Men</h3>
-                <span className="mt-4 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-pure-white backdrop-blur-sm">
+                <p className="font-label-lg text-xs uppercase tracking-[0.26em] text-champagne-gold sm:text-label-lg sm:tracking-[0.3em]">Collections</p>
+                <h3 className="mt-1.5 font-headline-lg text-2xl text-pure-white sm:mt-2 sm:text-headline-lg">For Men</h3>
+                <span className="mt-3 inline-flex rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-pure-white backdrop-blur-sm sm:mt-4 sm:px-4 sm:py-2 sm:text-sm sm:tracking-[0.24em]">
                   Explore Collection
                 </span>
               </div>
             </div>
           </Link>
-          <Link className="group relative aspect-[1.95/1] overflow-hidden rounded-[28px] border border-[#d8d3c8] bg-onyx-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" to="/products?gender=women">
+          <Link className="group relative aspect-[4/3] overflow-hidden rounded-[22px] border border-[#d8d3c8] bg-onyx-black shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:aspect-[1.95/1] sm:rounded-[28px]" to="/products?gender=women">
             <HomePageMedia
               alt="For Women collection"
               autoPlay
@@ -169,11 +169,11 @@ export function HomePage() {
               muted
               src={womenSectionImage}
             />
-            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-8">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-onyx-black/80 via-onyx-black/20 to-transparent p-5 sm:p-8">
               <div>
-                <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">Collections</p>
-                <h3 className="mt-2 font-headline-lg text-headline-lg text-pure-white">For Women</h3>
-                <span className="mt-4 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-pure-white backdrop-blur-sm">
+                <p className="font-label-lg text-xs uppercase tracking-[0.26em] text-champagne-gold sm:text-label-lg sm:tracking-[0.3em]">Collections</p>
+                <h3 className="mt-1.5 font-headline-lg text-2xl text-pure-white sm:mt-2 sm:text-headline-lg">For Women</h3>
+                <span className="mt-3 inline-flex rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-pure-white backdrop-blur-sm sm:mt-4 sm:px-4 sm:py-2 sm:text-sm sm:tracking-[0.24em]">
                   Explore Collection
                 </span>
               </div>
@@ -183,12 +183,18 @@ export function HomePage() {
       </section>
 
 
-      <section className="mx-auto max-w-container-max px-margin-mobile pb-section-gap md:px-margin-desktop">
-        <div className="mb-stack-lg flex items-end justify-between border-b border-outline-variant/30 pb-stack-md">
+      <section className="mx-auto max-w-container-max px-margin-mobile pb-14 md:px-margin-desktop md:pb-section-gap">
+        <div className="mb-stack-lg flex flex-wrap items-end justify-between gap-3 border-b border-outline-variant/30 pb-stack-md">
           <div>
-            <p className="font-label-lg text-label-lg uppercase tracking-[0.3em] text-champagne-gold">New Arrivals</p>
-            <h2 className="font-headline-lg text-headline-lg text-onyx-black">Signature Fragrances</h2>
+            <p className="font-label-lg text-xs uppercase tracking-[0.26em] text-champagne-gold sm:text-label-lg sm:tracking-[0.3em]">New Arrivals</p>
+            <h2 className="mt-1 font-headline-lg text-headline-lg-mobile text-onyx-black md:text-headline-lg">Signature Fragrances</h2>
           </div>
+          <Link
+            className="font-label-sm text-label-sm uppercase tracking-widest text-onyx-black underline underline-offset-4 transition-colors hover:text-champagne-gold md:hidden"
+            to={NEW_ARRIVAL_PATH}
+          >
+            View All
+          </Link>
           <Button
             className="hidden md:inline-flex"
             onClick={() => navigate(NEW_ARRIVAL_PATH)}
@@ -209,13 +215,13 @@ export function HomePage() {
           <Swiper
             autoplay={{ delay: 4500, disableOnInteraction: true, pauseOnMouseEnter: true }}
             breakpoints={{
-              640: { slidesPerView: 2 },
-              1024: { slidesPerView: 4 },
+              640: { slidesPerView: 2, spaceBetween: 24 },
+              1024: { slidesPerView: 4, spaceBetween: 32 },
             }}
             loop
             modules={[Autoplay]}
             slidesPerView={1}
-            spaceBetween={32}
+            spaceBetween={16}
             speed={650}
           >
             {products.map((product) => (
@@ -227,7 +233,7 @@ export function HomePage() {
         ) : null}
       </section>
 
-      <section className="mx-auto max-w-container-max px-margin-mobile pb-section-gap md:px-margin-desktop">
+      <section className="mx-auto max-w-container-max px-margin-mobile pb-14 md:px-margin-desktop md:pb-section-gap">
         <div className="mb-stack-lg flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/30 pb-stack-md">
           <h2 className="font-body-md text-2xl font-semibold tracking-tight text-onyx-black md:text-3xl">
             Featured Brands

@@ -98,7 +98,7 @@ export function ProductDetailsPage() {
 
   if (productQuery.isError || !product) {
     return (
-      <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
+      <main className="mx-auto max-w-container-max px-margin-mobile pb-16 pt-4 md:px-margin-desktop md:pb-section-gap md:pt-6">
         <StateView title="Product not found" description="This product could not be loaded from the catalog." actionLabel="Retry" onAction={() => void productQuery.refetch()} icon="error" />
       </main>
     )
@@ -261,7 +261,7 @@ export function ProductDetailsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
+    <main className="mx-auto max-w-container-max px-margin-mobile pb-16 pt-4 md:px-margin-desktop md:pb-section-gap md:pt-6">
       <nav className="mb-8 md:mb-10">
         <ol className="flex flex-wrap items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
           <li>Home</li>

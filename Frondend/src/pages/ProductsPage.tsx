@@ -119,7 +119,7 @@ export function ProductsPage() {
   )
 
   return (
-    <main className="mx-auto max-w-container-max px-margin-mobile pb-section-gap pt-4 md:px-margin-desktop md:pt-6">
+    <main className="mx-auto max-w-container-max px-margin-mobile pb-16 pt-4 md:px-margin-desktop md:pb-section-gap md:pt-6">
       <section className="mb-stack-lg">
         <nav className="mb-4 flex flex-wrap" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center space-x-2">
@@ -210,7 +210,7 @@ export function ProductsPage() {
             onClick={() => setMobileFiltersOpen(false)}
           />
           <aside
-            className={`absolute inset-y-0 right-0 flex w-full max-w-xs flex-col bg-pure-white shadow-2xl transition-transform duration-300 sm:max-w-sm ${
+            className={`absolute inset-y-0 right-0 flex w-[86vw] max-w-xs flex-col bg-pure-white shadow-2xl transition-transform duration-300 sm:max-w-sm ${
               mobileFiltersOpen ? 'translate-x-0' : 'translate-x-full'
             }`}
           >
