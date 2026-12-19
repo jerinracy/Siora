@@ -231,6 +231,11 @@ graphify-out/
 *.[hH][eE][iI][cC]
 *.[hH][eE][iI][fF]
 
+# Keep essential static storefront brand assets tracked for Vercel builds
+!/Frondend/public/new_logo.png
+!/Frondend/public/favicon.svg
+!/Frondend/public/icons.svg
+
 
 # ----------------------------------------------------------------------------
 # Keep environment example files tracked
