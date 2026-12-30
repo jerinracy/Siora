@@ -11,6 +11,7 @@ import { MaterialIcon } from '../components/ui/MaterialIcon'
 import { SocialIcon } from '../components/ui/SocialIcon'
 import { PageSkeleton } from '../components/ui/Skeleton'
 import { ProductSearchField } from '../components/search/ProductSearchField'
+import { AISupportWidget } from '../components/support/AISupportWidget'
 import { AuthService } from '../api/services/AuthService'
 import { CategoryService } from '../api/services/CategoryService'
 import { useAuth } from '../context/AuthContext'
@@ -1048,6 +1049,7 @@ export function StorefrontLayout() {
           </div>
         </div>
       </footer>
+      <AISupportWidget />
     </div>
   )
 }

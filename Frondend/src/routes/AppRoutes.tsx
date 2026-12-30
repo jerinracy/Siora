@@ -125,6 +125,15 @@ const AdminSettingsPage = lazy(() =>
 const AdminPagesPage = lazy(() =>
   import('../pages/AdminPagesPage').then((module) => ({ default: module.AdminPagesPage })),
 )
+const AdminSupportSettingsPage = lazy(() =>
+  import('../pages/AdminSupportSettingsPage').then((module) => ({ default: module.AdminSupportSettingsPage })),
+)
+const AdminSupportApiKeyPage = lazy(() =>
+  import('../pages/AdminSupportApiKeyPage').then((module) => ({ default: module.AdminSupportApiKeyPage })),
+)
+const AdminSupportTicketsPage = lazy(() =>
+  import('../pages/AdminSupportTicketsPage').then((module) => ({ default: module.AdminSupportTicketsPage })),
+)
 
 function SuperAdminRouteGuard({ children }: { children: ReactElement }) {
   const { user, isLoading } = useAuth()
@@ -292,6 +301,10 @@ export function AppRoutes() {
         <Route path="pages" element={<AdminPagesPage />} />
         <Route path="reports" element={<AdminReportsPage />} />
         <Route path="delivery-charges" element={<AdminDeliverySettingsPage />} />
+        <Route path="support" element={<Navigate to="/admin/support/settings" replace />} />
+        <Route path="support/settings" element={<AdminSupportSettingsPage />} />
+        <Route path="support/api-key" element={<AdminSupportApiKeyPage />} />
+        <Route path="support/tickets" element={<AdminSupportTicketsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
       </Route>
       <Route path="reset-password" element={<ResetPasswordPage />} />

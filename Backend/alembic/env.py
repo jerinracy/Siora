@@ -7,6 +7,7 @@ from app.core.database import Base
 # Import all models that Alembic should detect.
 # This import is required for autogenerate.
 from app.modules.addresses.models import Address, DeliveryChargeSetting  # noqa: F401
+from app.modules.ai_support.models import AISupportConfig, SupportTicket  # noqa: F401
 from app.modules.cart.models import Cart, CartItem, Favorite  # noqa: F401
 from app.modules.coupons.models import Coupon  # noqa: F401
 from app.modules.homepage.models import HeroSlide, Homepage  # noqa: F401

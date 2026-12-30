@@ -53,5 +53,27 @@ def create_refresh_token(user_id: str) -> str:
     )
 
 
+def create_ai_support_token(
+    user_id: str,
+    name: str,
+    email: str,
+    expire_minutes: int = 30,
+) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(minutes=expire_minutes)
+    payload = {
+        "sub": user_id,
+        "name": name,
+        "email": email,
+        "type": "ai_support",
+        "scope": "ai_support",
+        "exp": expire,
+    }
+    return jwt.encode(
+        payload,
+        settings.jwt_secret_key,
+        algorithm=settings.jwt_algorithm,
+    )
+
+
 def decode_token(token: str) -> dict:
-    return jwt.decode(token, settings.jwt_secret_key, algorithms=settings.jwt_algorithm)
+    return jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])

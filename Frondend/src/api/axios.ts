@@ -28,6 +28,7 @@ function isAdminApiRequest(config: InternalAxiosRequestConfig) {
   const path = normalizeApiPath(config.url)
 
   if (path.startsWith('/admin/')) return true
+  if (path.startsWith('/v1/admin/')) return true
   if (path.startsWith('/superadmin/')) return true
   if (path.startsWith('/customers')) return true
   if (path.startsWith('/orders')) return true

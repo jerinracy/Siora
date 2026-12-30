@@ -118,6 +118,11 @@ export const demoAdapter: AxiosAdapter = async (config) => {
   else if (path === '/admin/pages' || path === '/pages') data = [{ id: 1, slug: 'about', title: 'About SIORA', meta_description: 'Our story', is_published: true, updated_at: stamp }]
   else if (path.startsWith('/admin/pages/')) data = { id: 1, slug: 'about', title: 'About SIORA', content: '<p>Thoughtful fragrance, selected for you.</p>', meta_description: 'Our story', is_published: true, created_at: stamp, updated_at: stamp }
   else if (path === '/superadmin/admins') data = [{ id: 1, first_name: 'Demo', last_name: 'Administrator', email: 'admin@siora.demo', phone: '+880 1700-000000', role: 'super_admin', is_active: true, created_at: stamp }]
+  else if (path === '/v1/support/public-config') data = { is_ai_enabled: true, ai_system_base_url: '', enable_logged_in_chat: true, enable_logged_in_call: true, enable_guest_chat: true, enable_guest_call: false }
+  else if (path === '/v1/support/widget-session') data = { token: 'demo-support-token', expires_in: 1800 }
+  else if (path === '/v1/admin/support/config') data = { ai_system_base_url: 'https://ai-support.example.com', api_key_prefix: 'ecom_live_demo...', has_api_key: true, is_ai_enabled: true, enable_logged_in_chat: true, enable_logged_in_call: true, enable_guest_chat: true, enable_guest_call: false, updated_at: stamp }
+  else if (path === '/v1/admin/support/api-key/generate') data = { api_key: 'ecom_live_demo_simulated_key_123456', api_key_prefix: 'ecom_live_demo...', updated_at: stamp }
+  else if (path === '/v1/admin/support/tickets') data = { items: [{ id: 1, ticket_number: 'TKT-2026-0001', customer_id: null, customer_name: null, customer_email: null, guest_name: 'Amina Rahman', guest_email: 'amina@example.com', order_id: null, order_number: null, subject: 'Delivery window inquiry', note: 'Customer asked for evening delivery.', status: 'OPEN', priority: 'MEDIUM', created_by_type: 'AI', created_by_name: 'AI Support Agent', created_at: stamp, updated_at: stamp }], total: 1, page: 1, limit: 20 }
   else if (path === '/notifications') data = { items: [], total: 0, unread_count: 0, skip: 0, limit: 20 }
   else if (path.startsWith('/')) data = method === 'get' ? [] : { success: true, message: 'Simulated in demo mode' }
   const result = response(config, data)

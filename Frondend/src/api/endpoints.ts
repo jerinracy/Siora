@@ -70,4 +70,10 @@ export const endpoints = {
   adminInquiries: '/admin/pages/inquiries',
   adminInquiryDetails: (id: number | string) => `/admin/pages/inquiries/${id}`,
   adminInquiryToggleRead: (id: number | string) => `/admin/pages/inquiries/${id}/read`,
+  supportPublicConfig: '/v1/support/public-config',
+  supportWidgetSession: '/v1/support/widget-session',
+  adminSupportConfig: '/v1/admin/support/config',
+  adminSupportApiKeyGenerate: '/v1/admin/support/api-key/generate',
+  adminSupportTickets: '/v1/admin/support/tickets',
+  adminSupportTicketDetails: (id: number | string) => `/v1/admin/support/tickets/${id}`,
 }
