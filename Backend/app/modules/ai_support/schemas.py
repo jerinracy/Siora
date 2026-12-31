@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 from app.modules.ai_support.models import TicketCreatorType, TicketPriority, TicketStatus
 
@@ -59,9 +59,37 @@ class GeneratedApiKeyOut(BaseModel):
 # ---------- AI-Facing Lean Product & Customer Schemas ----------
 
 
+class AICategorySummaryOut(BaseModel):
+    id: int
+    name: str
+    slug: str
+    product_count: int
+
+
+class AIBrandSummaryOut(BaseModel):
+    id: int
+    name: str
+    slug: str
+
+
+class AICollectionSummaryOut(BaseModel):
+    id: int
+    name: str
+    slug: str
+
+
+class AICatalogOverviewOut(BaseModel):
+    categories: list[AICategorySummaryOut]
+    brands: list[AIBrandSummaryOut]
+    collections: list[AICollectionSummaryOut]
+
+
 class AIProductSummaryOut(BaseModel):
     id: int
     name: str
+    category: str | None = None
+    brand: str | None = None
+    collections: list[str] = []
     price: Decimal
     discount_price: Decimal | None = None
     stock_quantity: int
@@ -165,6 +193,23 @@ class AITicketCreate(BaseModel):
     guest_name: str | None = Field(default=None, max_length=150)
     guest_email: EmailStr | None = None
     created_by_name: str = Field(default="AI Support Agent", min_length=1, max_length=150)
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_aliases(cls, data):
+        if isinstance(data, dict):
+            normalized = dict(data)
+            if not normalized.get("note") and normalized.get("description"):
+                normalized["note"] = normalized["description"]
+            if not normalized.get("guest_email") and normalized.get("contact_email"):
+                normalized["guest_email"] = normalized["contact_email"]
+            if isinstance(normalized.get("priority"), str):
+                prio = normalized["priority"].strip().upper()
+                if prio == "URGENT":
+                    prio = "HIGH"
+                normalized["priority"] = prio
+            return normalized
+        return data
 
 
 class AdminTicketCreate(BaseModel):

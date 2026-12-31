@@ -14,6 +14,7 @@ from app.modules.ai_support.dependencies import (
 )
 from app.modules.ai_support.models import TicketCreatorType, TicketStatus
 from app.modules.ai_support.schemas import (
+    AICatalogOverviewOut,
     AICustomerOrderDetailOut,
     AICustomerOrderListOut,
     AICustomerPaymentOut,
@@ -38,6 +39,13 @@ ai_support_router = APIRouter(
     tags=["AI Support (External API)"],
     dependencies=[Depends(verify_ai_api_key)],
 )
+
+
+@ai_support_router.get("/catalog/overview", response_model=AICatalogOverviewOut)
+def ai_catalog_overview(
+    db: Session = Depends(get_db),  # noqa: B008
+):
+    return service.get_catalog_overview_for_ai(db)
 
 
 @ai_support_router.get("/products/search", response_model=AIProductSearchOut)

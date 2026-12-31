@@ -209,6 +209,7 @@ def test_ai_product_search_and_detail_return_lean_plaintext(client):
     assert "<p>" not in item["short_description"]
     assert "Smoky oud" in item["short_description"]
     assert item["product_url"].endswith(f"/products/{prod['slug']}")
+    assert item["category"] is not None
 
     detail = client.get(
         f"/api/v1/ai-support/products/{prod['id']}",

@@ -19,6 +19,10 @@ from app.modules.ai_support.models import (
     TicketStatus,
 )
 from app.modules.ai_support.schemas import (
+    AIBrandSummaryOut,
+    AICatalogOverviewOut,
+    AICategorySummaryOut,
+    AICollectionSummaryOut,
     AICustomerOrderDetailOut,
     AICustomerOrderItemOut,
     AICustomerOrderSummaryOut,
@@ -36,12 +40,141 @@ from app.modules.ai_support.schemas import (
     SupportTicketOut,
 )
 from app.modules.orders.models import Order
-from app.modules.products.models import Category, Product
+from app.modules.products.models import Brand, Category, Collection, Product
 from app.modules.users.models import User
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
 _LONG_DIGITS_RE = re.compile(r"\d{6,}")
+_TOKEN_SPLIT_RE = re.compile(r"[^\w\u0980-\u09FF]+")
+
+_MEN_SYNONYMS = {
+    "man",
+    "men",
+    "mens",
+    "male",
+    "gents",
+    "gent",
+    "boy",
+    "boys",
+    "homme",
+    "masculine",
+    "chele",
+    "cheleder",
+    "ছেলে",
+    "ছেলেদের",
+    "পুরুষ",
+    "পুরুষদের",
+}
+_WOMEN_SYNONYMS = {
+    "woman",
+    "women",
+    "womens",
+    "female",
+    "lady",
+    "ladies",
+    "girl",
+    "girls",
+    "femme",
+    "feminine",
+    "meye",
+    "meyeder",
+    "মেয়ে",
+    "মেয়ে",
+    "মেয়েদের",
+    "মেয়েদের",
+    "নারী",
+    "নারীদের",
+    "মহিলা",
+}
+_UNISEX_SYNONYMS = {
+    "unisex",
+    "both",
+    "ইউনিসেক্স",
+}
+_GENERIC_STORE_STOPWORDS = {
+    "perfume",
+    "perfumes",
+    "parfum",
+    "fragrance",
+    "fragrances",
+    "scent",
+    "scents",
+    "product",
+    "products",
+    "item",
+    "items",
+    "collection",
+    "collections",
+    "for",
+    "the",
+    "and",
+    "with",
+    "der",
+    "er",
+    "jonno",
+    "ki",
+    "ache",
+    "ase",
+    "পারফিউম",
+    "সুগন্ধি",
+    "আতর",
+    "দের",
+    "জন্য",
+    "কি",
+    "কী",
+    "আছে",
+    "সব",
+    "দেখান",
+    "দেখাও",
+}
+
+
+def _extract_tokens(text: str) -> list[str]:
+    return [tok for tok in _TOKEN_SPLIT_RE.split(text.lower()) if tok]
+
+
+def _detect_gender_intent(text: str) -> str | None:
+    tokens = set(_extract_tokens(text))
+    if tokens & _UNISEX_SYNONYMS:
+        return "unisex"
+    if tokens & _WOMEN_SYNONYMS:
+        return "women"
+    if tokens & _MEN_SYNONYMS:
+        return "men"
+    return None
+
+
+def _matches_gender_label(label: str | None, intent: str) -> bool:
+    if not label:
+        return False
+    tokens = set(_extract_tokens(label))
+    if intent == "women":
+        return bool(tokens & {"woman", "women", "womens", "female", "ladies", "lady", "girls", "femme"})
+    if intent == "men":
+        if tokens & {"woman", "women", "womens", "female", "ladies", "lady", "girls", "femme"}:
+            return False
+        return bool(tokens & {"man", "men", "mens", "male", "gents", "gent", "boys", "homme"})
+    if intent == "unisex":
+        return "unisex" in tokens
+    return False
+
+
+def _product_matches_category(prod: Product, raw_category: str) -> bool:
+    cat_clean = raw_category.strip().lower()
+    if not cat_clean:
+        return True
+    labels = []
+    if prod.category:
+        labels.extend([prod.category.name, prod.category.slug])
+    for col in prod.collections or []:
+        labels.extend([col.name, col.slug])
+
+    gender_intent = _detect_gender_intent(cat_clean)
+    if gender_intent:
+        return any(_matches_gender_label(lbl, gender_intent) for lbl in labels)
+
+    return any(cat_clean in (lbl or "").lower() for lbl in labels)
 
 
 def _html_to_plain_text(raw: str | None, max_len: int | None = None) -> str:
@@ -163,6 +296,45 @@ def rotate_api_key(db: Session) -> GeneratedApiKeyOut:
 # ---------- AI-Facing Live Data Queries ----------
 
 
+def get_catalog_overview_for_ai(db: Session) -> AICatalogOverviewOut:
+    """Return active categories (with product counts), brands, and collections for AI discovery."""
+    cat_rows = db.execute(
+        select(
+            Category.id,
+            Category.name,
+            Category.slug,
+            func.count(Product.id).label("product_count"),
+        )
+        .join(Product, Product.category_id == Category.id)
+        .where(Product.is_active.is_(True))
+        .group_by(Category.id, Category.name, Category.slug)
+        .order_by(func.count(Product.id).desc(), Category.name.asc())
+    ).all()
+
+    brands = list(db.scalars(select(Brand).order_by(Brand.name.asc())).all())
+    collections = list(
+        db.scalars(
+            select(Collection).where(Collection.is_active.is_(True)).order_by(Collection.name.asc())
+        ).all()
+    )
+
+    return AICatalogOverviewOut(
+        categories=[
+            AICategorySummaryOut(
+                id=row.id,
+                name=row.name,
+                slug=row.slug,
+                product_count=int(row.product_count),
+            )
+            for row in cat_rows
+        ],
+        brands=[AIBrandSummaryOut(id=b.id, name=b.name, slug=b.slug) for b in brands],
+        collections=[
+            AICollectionSummaryOut(id=c.id, name=c.name, slug=c.slug) for c in collections
+        ],
+    )
+
+
 def search_products_for_ai(
     db: Session,
     *,
@@ -173,23 +345,58 @@ def search_products_for_ai(
 ) -> list[AIProductSummaryOut]:
     stmt = (
         select(Product)
-        .options(selectinload(Product.variants), selectinload(Product.category))
-        .where(Product.is_active.is_(True))
-    )
-    if q and q.strip():
-        like = f"%{q.strip()}%"
-        stmt = stmt.where(or_(Product.name.ilike(like), Product.description.ilike(like)))
-    if category and category.strip():
-        cat_val = category.strip()
-        stmt = stmt.join(Category, Product.category_id == Category.id).where(
-            or_(Category.slug.ilike(cat_val), Category.name.ilike(f"%{cat_val}%"))
+        .options(
+            selectinload(Product.variants),
+            selectinload(Product.category),
+            selectinload(Product.brand),
+            selectinload(Product.collections),
         )
+        .where(Product.is_active.is_(True))
+        .order_by(Product.created_at.desc())
+    )
 
-    stmt = stmt.order_by(Product.created_at.desc()).limit(max(limit * 3, 25))
+    effective_category = (category or "").strip()
+    raw_q = (q or "").strip()
+
+    # Extract implicit gender/category intent from q when category is omitted (e.g. "ছেলেদের পারফিউম")
+    if raw_q and not effective_category:
+        inferred = _detect_gender_intent(raw_q)
+        if inferred:
+            effective_category = inferred
+
+    # Remove generic perfume/store filler words & gender words already captured by category
+    meaningful_tokens: list[str] = []
+    if raw_q:
+        drop_words = set(_GENERIC_STORE_STOPWORDS)
+        if effective_category:
+            drop_words |= _MEN_SYNONYMS | _WOMEN_SYNONYMS | _UNISEX_SYNONYMS
+        for tok in _extract_tokens(raw_q):
+            if tok not in drop_words and len(tok) >= 2:
+                meaningful_tokens.append(tok)
+
     products = list(db.scalars(stmt).all())
 
     results: list[AIProductSummaryOut] = []
     for prod in products:
+        if effective_category and not _product_matches_category(prod, effective_category):
+            continue
+
+        if meaningful_tokens:
+            haystack = " ".join(
+                filter(
+                    None,
+                    [
+                        prod.name,
+                        _html_to_plain_text(prod.description),
+                        prod.category.name if prod.category else None,
+                        prod.brand.name if prod.brand else None,
+                        " ".join(c.name for c in (prod.collections or [])),
+                    ],
+                )
+            ).lower()
+            if not all(tok in haystack for tok in meaningful_tokens):
+                continue
+
         stock_qty = _product_stock(prod)
         is_available = stock_qty > 0
         if in_stock is True and not is_available:
@@ -201,6 +408,9 @@ def search_products_for_ai(
             AIProductSummaryOut(
                 id=prod.id,
                 name=prod.name,
+                category=prod.category.name if prod.category else None,
+                brand=prod.brand.name if prod.brand else None,
+                collections=[c.name for c in (prod.collections or [])],
                 price=base_price,
                 discount_price=discount_price,
                 stock_quantity=stock_qty,
